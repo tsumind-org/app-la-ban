@@ -253,6 +253,7 @@ crash-*.log
 
 # --- Mở lại tệp của repo bị mẫu chuẩn che nhầm ---
 !packages/core/
+!packages/core/lib/core.dart
 !.secretlintignore
 !.secretlintrc.json
 !tools/build/goc-tin-cay/*.pem
