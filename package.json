@@ -26,7 +26,7 @@
     "eslint": "^10.17.0",
     "opentype.js": "^2.0.2",
     "prettier": "^3.10.3",
-    "secretlint": "^13.1.0",
+    "secretlint": "^15.1.0",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.76.0"
   },
