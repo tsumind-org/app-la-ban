@@ -1,0 +1,6 @@
+# <đường dẫn> | <lý do> | <hạn>
+tools/build/goc-tin-cay/GTS_Root_R1.pem | Chứng chỉ CA gốc công khai (gói ca-certificates), không có khoá riêng | 31/12/2027
+tools/build/goc-tin-cay/GTS_Root_R3.pem | Chứng chỉ CA gốc công khai (gói ca-certificates), không có khoá riêng | 31/12/2027
+tools/build/goc-tin-cay/GTS_Root_R4.pem | Chứng chỉ CA gốc công khai (gói ca-certificates), không có khoá riêng | 31/12/2027
+tools/build/goc-tin-cay/ISRG_Root_X1.pem | Chứng chỉ CA gốc công khai (gói ca-certificates), không có khoá riêng | 31/12/2027
+tools/build/goc-tin-cay/ISRG_Root_X2.pem | Chứng chỉ CA gốc công khai (gói ca-certificates), không có khoá riêng | 31/12/2027

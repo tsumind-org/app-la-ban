@@ -1,6 +1,6 @@
-# HẠ TẦNG 0 ĐỒNG - nhà cung cấp và hạn mức được duyệt (v2.1.0)
+# HẠ TẦNG 0 ĐỒNG - nhà cung cấp và hạn mức được duyệt (v2.3.0)
 
-> Hệ sinh thái tsudev xây dựng và phát triển theo hướng **chi phí 0 đồng**. Mọi
+> Hệ sinh thái TsuMIND xây dựng và phát triển theo hướng **chi phí 0 đồng**. Mọi
 > project/tool/phần mềm `MUST` chọn giải pháp miễn phí phù hợp nhất. Đề xuất trả
 > phí chỉ được xem xét khi đã chứng minh gói miễn phí không đủ, **kèm số liệu đo
 > được**, và phải qua quy trình tại mục 6.
@@ -93,29 +93,31 @@ chính thức trước khi ra quyết định kiến trúc.
 - **Đặt cảnh báo hạn mức.** `MUST` bật thông báo khi dùng tới 80% hạn mức của bất
   kỳ dịch vụ nào, để không bị dừng dịch vụ bất ngờ.
 
-### 3.1. Đồng bộ và sao lưu đám mây (từ v3.9.0)
+### 3.0. Cron Trigger của Workers Free: 5 cho CẢ tài khoản (KN-0068, 23/12/2026)
 
-Áp cho mọi máy chủ đồng bộ của sản phẩm và dịch vụ dùng chung TsuDEV Sync
-([`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) mục 7, nguyên tắc N5 + N7):
+Hạn mức tính theo tài khoản, không theo Worker. Hết suất thì `wrangler deploy` báo `[code: 10072]` và hỏng **nửa chừng**: mã và tên miền đã lên, cron thì không,
+không tự hoàn tác.
 
-- **Người dùng miễn phí không tốn dung lượng máy chủ.** Dữ liệu chỉ lên máy chủ
-  khi tài khoản có Pro; chi phí lưu trữ chỉ tăng theo số người dùng Pro.
-- **Hạn mức mặc định** mỗi tài khoản Pro mỗi sản phẩm: **100 MiB** dữ liệu +
-  **1 GiB** tệp. Khác mức này ⇒ ghi ADR của repo. Vượt hạn mức ⇒ `413` hoặc
-  `402` có mã lý do, không âm thầm cắt dữ liệu.
-- **Đồng bộ phần thay đổi** theo con trỏ `rev`, gộp lô, ghi lặp lại không tạo
-  bản sao (idempotent); không gửi lại toàn bộ dữ liệu mỗi lần.
-- **Không poll dày:** đồng bộ khi mở app, khi sửa, khi quay lại app; chạy nền
-  không quá mỗi 10 phút.
-- **Chịu lỗi:** thử lại lùi theo luỹ thừa có jitter, tôn trọng `Retry-After`.
-  Máy chủ trả `429`/`5xx` ⇒ app vẫn chạy cục bộ bình thường.
-- **Giới hạn ở máy chủ:** tần suất theo tài khoản + IP, kích thước thân yêu cầu,
-  dung lượng - đặt trước khi chạm hạn mức miễn phí của nhà cung cấp.
-- **Xoá có xác minh:** dữ liệu của tài khoản hết Pro chỉ bị xoá sau khi hỏi
-  kênh trạng thái của tsudev.com ([`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) mục
-  7.4); không hỏi được ⇒ hoãn (tốn dung lượng thêm vài ngày, không xoá nhầm).
-- Tính năng nào ước lượng vượt hạn mức miễn phí ⇒ dừng lại, hỏi chủ dự án theo
-  mục 6, không tự bật gói trả phí.
+- Việc định kỳ gắn với một thực thể (mỗi đơn vị, mỗi phòng) `MUST` dùng **Alarm của Durable Object**. Cron chỉ cho việc toàn hệ.
+- Thêm hoặc bỏ cron `MUST` sửa bảng dưới trong cùng đợt (repo con gửi phiếu `HD`). Hết suất thì gộp vào cron đang có hoặc dùng Alarm; Workers Paid là quyết định của chủ dự án.
+- Nghiệm thu deploy `MUST` kiểm mã thoát của `wrangler deploy` và không có dòng `only partially updated`.
+
+| Repo | Worker | Số cron |
+| --- | --- | --- |
+| `app-la-ban` | `la-ban-api`, `la-ban-api-staging` | 2 |
+| `tsumind` | `tsumind-canh-site-cron` | 2 |
+| `tsumind-nuicam3d` | `ban-do-3d-api` | 1 |
+
+Bảng lập từ `wrangler.*` trên nhánh mặc định các repo (23/12/2026), tổng đúng 5; chưa đối chiếu qua API Cloudflare. `ubnd` và `qlld` cũng khai cron nhưng không thuộc
+hệ TsuMIND, chưa xác nhận chúng deploy vào tài khoản nào.
+
+### 3.1. Không máy chủ lưu dữ liệu người dùng (từ bộ quy ước v7.0.0)
+
+Đồng bộ/sao lưu đám mây và TsuDEV Sync **đã bỏ** ([`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) mục 7): dữ liệu người dùng
+chỉ ở thiết bị, đồng bộ trực tiếp giữa thiết bị qua [`LOCAL_SYNC.md`](LOCAL_SYNC.md) - không máy chủ, không băng thông
+internet, 0 đồng. Máy chủ chỉ còn tài khoản/quyền lợi (tsumind.com) và bản kê phiên bản/chứng thực
+([`APP_INTEGRITY.md`](APP_INTEGRITY.md)): giới hạn tần suất theo khoá thiết bị + tài khoản + IP, giới hạn thân yêu cầu,
+đặt trước khi chạm hạn mức miễn phí của nhà cung cấp.
 
 ## 4. Trước khi thêm một dịch vụ mới
 
@@ -139,7 +141,7 @@ chính thức trước khi ra quyết định kiến trúc.
 
 ## 6. Khi cần đề xuất trả phí
 
-Mở Issue tại `tsudev-standards` theo mẫu `Đề xuất quy ước`, nội dung `MUST` có:
+Mở Issue tại `tsumind-standards` theo mẫu `Đề xuất quy ước`, nội dung `MUST` có:
 
 1. **Số đo thực tế** cho thấy đã chạm hạn mức: biểu đồ mức dùng, thời điểm, tần suất.
 2. **Các phương án 0 đồng đã thử** và vì sao không đạt.
