@@ -72,6 +72,16 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await tester.pump(const Duration(milliseconds: 10));
     }
+    // TepJson.ghi chạy bất đồng bộ (ghi `.tam` rồi đổi tên): chờ hết tệp `.tam`
+    // qua ba lượt liền rồi tearDown mới xoá thư mục, không thì xoá trượt.
+    for (var yen = 0, luot = 0; yen < 3 && luot < 100; luot++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+      final conGhi = tm.listSync().any((t) => t.path.endsWith('.tam'));
+      yen = conGhi ? 0 : yen + 1;
+    }
   }
 
   ProviderContainer chua(WidgetTester tester) =>
