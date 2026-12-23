@@ -35,6 +35,10 @@
     "workerd@1.20261023.1": true
   },
   "overrides": {
-    "minimatch": "^11.0.4"
+    "minimatch": "^11.0.4",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "ws": "^8.23.0"
   }
 }
