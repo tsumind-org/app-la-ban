@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,17 +15,21 @@ const _goi = [
   ),
 ];
 
-/// Điều khoản nguyên văn của PRODUCT_POLICY 7.5 trong bản bộ quy ước đã đồng
-/// bộ (`.standards/`, gốc repo) - không chép tay vào test.
-String dieuKhoanPolicy(String ngonNgu) {
-  final md = File('../../.standards/docs/PRODUCT_POLICY.md').readAsStringSync();
-  final mau = ngonNgu == 'vi'
-      ? RegExp(r'nguyên văn \(vi\): "([^"]+)"')
-      : RegExp(r'\(en\): "([^"]+)"');
-  final m = mau.firstMatch(md);
-  if (m == null) throw StateError('Không thấy điều khoản $ngonNgu');
-  return m.group(1)!.replaceAll(RegExp(r'\s*\n\s*-?\s*'), ' ').trim();
-}
+/// Điều khoản nguyên văn của PRODUCT_POLICY 7.5 ở bộ quy ước v5.0.0. Mục đó đã
+/// bị bỏ khi gỡ Pro toàn hệ (ADR-0030), nên giữ bản chốt ở đây tới khi repo này
+/// gỡ màn Pro.
+const _dieuKhoanVi =
+    'TsuDEV Pro {giá} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng '
+    'thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, ứng dụng trở'
+    ' về bản miễn phí và ngừng đồng bộ lên đám mây; dữ liệu trên thiết bị '
+    'vẫn giữ nguyên, bản sao trên đám mây còn tải về được 90 ngày rồi bị '
+    'xoá.';
+const _dieuKhoanEn =
+    'TsuDEV Pro {price} for 1 year, does NOT renew automatically. Renewing '
+    'early adds 1 year to your remaining time. If it expires without '
+    'renewal, the app returns to the free version and stops syncing to the '
+    'cloud; data on your device stays intact, and your cloud copy can be '
+    'downloaded for 90 days before it is deleted.';
 
 void main() {
   setUpAll(napFontThat);
@@ -85,7 +87,7 @@ void main() {
     final dk = find.byKey(const ValueKey('dieu-khoan-pro'));
     expect(
       tester.widget<Text>(dk).data,
-      dieuKhoanPolicy('vi').replaceAll('{giá}', '490.000 ₫'),
+      _dieuKhoanVi.replaceAll('{giá}', '490.000 ₫'),
     );
     final nut = find.byKey(const ValueKey('mua-pro'));
     expect(tester.getTopLeft(dk).dy, lessThan(tester.getTopLeft(nut).dy));
@@ -94,10 +96,7 @@ void main() {
 
   test('ARB en khớp PRODUCT_POLICY 7.5 (en) nguyên văn', () async {
     final en = await LbL10n.delegate.load(const Locale('en'));
-    expect(
-      en.m1TermsPrepaid('X'),
-      dieuKhoanPolicy('en').replaceAll('{price}', 'X'),
-    );
+    expect(en.m1TermsPrepaid('X'), _dieuKhoanEn.replaceAll('{price}', 'X'));
   });
 
   testWidgets('mua -> Play -> máy chủ xác minh -> thành công', (tester) async {
