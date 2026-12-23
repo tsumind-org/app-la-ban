@@ -394,36 +394,50 @@ export async function quetQuyenLoi(env: Env, bayGio = Date.now()): Promise<Recor
   return kq;
 }
 
+/** XK2: số trang tối đa mỗi lượt cron. Mỗi trang 2 truy vấn (đọc + một batch) nên cả lượt <= 11, còn chỗ cho việc khác cùng lượt (D1 gói Free: 50). */
+const TRANG_TOI_DA = 5;
+
 /**
- * XK2 - cron hằng ngày: mã hoá lại bản mã purchase token chưa thuộc khoá hiện tại (v1 hoặc v2 của khoá cũ), tối đa `toiDa`
- * dòng / lượt. `conLai` = số dòng còn chưa thuộc khoá hiện tại sau lượt này (0 -> gỡ được KHOA_QUYEN_LOI_CU). Dòng không giải
- * mã được bằng khoá nào chỉ đếm `khongGiaiMa`, không xoá (cần người xem).
+ * XK2 - cron hằng ngày: mã hoá lại bản mã purchase token chưa thuộc khoá hiện tại (v1 hoặc v2 của khoá cũ). Duyệt theo id nên
+ * dòng hỏng không chiếm chỗ dòng tốt phía sau; mỗi trang `coTrang` dòng, ghi bằng một `batch`.
+ * - `khongGiaiMa`: dòng không giải được bằng khoá nào - chỉ đếm, không sửa, không xoá (cần người xem).
+ * - `conLai`: số dòng chưa thuộc khoá hiện tại sau lượt này (gồm cả dòng hỏng).
+ * - `quetHet`: lượt này đã đi hết bảng. Gỡ được KHOA_QUYEN_LOI_CU khi `quetHet` và `conLai` = `khongGiaiMa` (đã xem tay các dòng đó).
  */
-export async function maHoaLaiQuyenLoi(env: Env, toiDa = 200): Promise<Record<string, unknown>> {
+export async function maHoaLaiQuyenLoi(env: Env, coTrang = 200): Promise<Record<string, unknown>> {
   const db = env.DB;
   if (!db || !env.KHOA_QUYEN_LOI) return { boQua: 'chua-cau-hinh' };
   const khoa = env.KHOA_QUYEN_LOI;
   const tienTo = `v2.${await kidKhoaQl(khoa)}.`;
   const dsKhoa = dsKhoaGiaiMa(env);
-  const { results } = await db
-    .prepare('SELECT id, token_enc FROM quyen_loi WHERE token_enc IS NOT NULL AND substr(token_enc, 1, ?) <> ? LIMIT ?')
-    .bind(tienTo.length, tienTo, toiDa)
-    .all<{ id: string; token_enc: string }>();
   let daMaHoaLai = 0;
   let khongGiaiMa = 0;
-  for (const d of results) {
-    const token = await giaiMaTokenQl(dsKhoa, d.token_enc);
-    if (token === null) {
-      khongGiaiMa++;
-      continue;
+  let quetHet = false;
+  let sauId = '';
+  for (let trang = 0; trang < TRANG_TOI_DA && !quetHet; trang++) {
+    const { results } = await db
+      .prepare('SELECT id, token_enc FROM quyen_loi WHERE id > ? AND token_enc IS NOT NULL AND substr(token_enc, 1, ?) <> ? ORDER BY id LIMIT ?')
+      .bind(sauId, tienTo.length, tienTo, coTrang)
+      .all<{ id: string; token_enc: string }>();
+    quetHet = results.length < coTrang;
+    sauId = results.at(-1)?.id ?? sauId;
+    const lenh: D1PreparedStatement[] = [];
+    for (const d of results) {
+      const token = await giaiMaTokenQl(dsKhoa, d.token_enc);
+      if (token === null) {
+        khongGiaiMa++;
+        continue;
+      }
+      // So lại bản mã cũ: app hoặc RTDN vừa ghi token mới thì không đè.
+      lenh.push(
+        db.prepare('UPDATE quyen_loi SET token_enc = ? WHERE id = ? AND token_enc = ?').bind(await maHoaToken(khoa, token), d.id, d.token_enc),
+      );
     }
-    const moi = await maHoaToken(khoa, token);
-    const r = await db.prepare('UPDATE quyen_loi SET token_enc = ? WHERE id = ? AND token_enc = ?').bind(moi, d.id, d.token_enc).run();
-    if (r.meta.changes) daMaHoaLai++;
+    if (lenh.length) for (const r of await db.batch(lenh)) if (r.meta.changes) daMaHoaLai++;
   }
   const dem = await db
     .prepare('SELECT count(*) AS n FROM quyen_loi WHERE token_enc IS NOT NULL AND substr(token_enc, 1, ?) <> ?')
     .bind(tienTo.length, tienTo)
     .first<{ n: number }>();
-  return { daMaHoaLai, khongGiaiMa, conLai: dem?.n ?? 0, coKhoaCu: tachDs(env.KHOA_QUYEN_LOI_CU).length > 0 };
+  return { daMaHoaLai, khongGiaiMa, conLai: dem?.n ?? 0, quetHet, coKhoaCu: tachDs(env.KHOA_QUYEN_LOI_CU).length > 0 };
 }

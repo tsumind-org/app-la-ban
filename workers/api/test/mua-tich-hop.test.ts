@@ -376,6 +376,20 @@ describe('XK2 xoay KHOA_QUYEN_LOI (cron mã hoá lại)', () => {
     // Lượt sau: không còn gì để mã hoá lại.
     expect((await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: moi, cu: KHOA_QL }) })).du).toMatchObject({ daMaHoaLai: 0, conLai: 1 });
     await db.prepare("DELETE FROM quyen_loi WHERE id IN ('xk2-v1', 'xk2-hong')").run();
+
+    // Dòng hỏng đứng đầu bảng không được chặn dòng tốt phía sau (trang 2 dòng: hỏng, hỏng | tốt).
+    const hong = 'v2.AAAAAAAA.AAAAAAAAAAAAAAAA.AAAA';
+    await chen('!hong-1', hong);
+    await chen('!hong-2', hong);
+    await chen('!tot-3', await maHoaV1(KHOA_QL, 'token-sau-dong-hong'));
+    const nhieuTrang = await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: moi, cu: KHOA_QL, coTrang: 2 }) });
+    expect(nhieuTrang.du).toMatchObject({ daMaHoaLai: 1, khongGiaiMa: 2, conLai: 2, quetHet: true });
+    expect(await giaiMaTokenQl(moi, (await encMoi('!tot-3'))?.e ?? '')).toBe('token-sau-dong-hong');
+    // Hết số trang mà chưa đi hết bảng: phải báo quetHet = false, không được hiểu là xong.
+    for (let i = 0; i < 6; i++) await chen(`!hong-9${i}`, hong);
+    const dangDo = await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: moi, cu: KHOA_QL, coTrang: 1 }) });
+    expect(dangDo.du).toMatchObject({ khongGiaiMa: 5, conLai: 8, quetHet: false });
+    await db.prepare("DELETE FROM quyen_loi WHERE id LIKE '!%'").run();
     // Trả mọi dòng về khoá binding để không ảnh hưởng test khác chạy sau.
     expect((await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: KHOA_QL, cu: moi }) })).du).toMatchObject({ conLai: 0 });
   });
