@@ -256,4 +256,8 @@ crash-*.log
 !packages/core/lib/core.dart
 !.secretlintignore
 !.secretlintrc.json
-!tools/build/goc-tin-cay/*.pem
+!tools/build/goc-tin-cay/GTS_Root_R1.pem
+!tools/build/goc-tin-cay/GTS_Root_R3.pem
+!tools/build/goc-tin-cay/GTS_Root_R4.pem
+!tools/build/goc-tin-cay/ISRG_Root_X1.pem
+!tools/build/goc-tin-cay/ISRG_Root_X2.pem
