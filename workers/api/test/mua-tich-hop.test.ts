@@ -360,9 +360,19 @@ describe('XK2 xoay KHOA_QUYEN_LOI (cron mã hoá lại)', () => {
     expect(thieu.du).toMatchObject({ daMaHoaLai: 0, coKhoaCu: false });
     expect(Number(thieu.du.conLai)).toBeGreaterThanOrEqual(3);
 
+    // Khoá cũ đặt SAI: không mã hoá lại được gì, conLai > 0 nên không đủ điều kiện gỡ; kid trong log lộ ra chỗ sai.
+    const nham = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
+    const sai = await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: moi, cu: nham }) });
+    expect(sai.du).toMatchObject({ daMaHoaLai: 0, quetHet: true, coKhoaCu: true, kidKhoaCu: [await kidKhoaQl(nham)] });
+    expect(sai.du.kidKhoaCu).not.toEqual([await kidKhoaQl(KHOA_QL)]);
+    expect(Number(sai.du.conLai)).toBeGreaterThanOrEqual(3);
+    const rac = await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: moi, cu: 'khong-phai-base64!' }) });
+    expect(rac.status).toBe(200);
+    expect(rac.du).toMatchObject({ daMaHoaLai: 0, kidKhoaCu: ['sai-dinh-dang'] });
+
     const kq = await goi('/thu/ma-hoa-lai-quyen-loi', { body: JSON.stringify({ khoa: moi, cu: KHOA_QL }) });
     expect(kq.status).toBe(200);
-    expect(kq.du).toMatchObject({ khongGiaiMa: 1, conLai: 1, coKhoaCu: true });
+    expect(kq.du).toMatchObject({ khongGiaiMa: 1, conLai: 1, coKhoaCu: true, kidKhoaCu: [await kidKhoaQl(KHOA_QL)] });
     expect(Number(kq.du.daMaHoaLai)).toBeGreaterThanOrEqual(2);
     const encMoi = (ma: string | undefined) => db.prepare('SELECT token_enc AS e FROM quyen_loi WHERE id = ?').bind(ma).first<{ e: string }>();
     const e1 = (await encMoi(id))?.e ?? '';

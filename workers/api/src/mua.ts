@@ -402,7 +402,9 @@ const TRANG_TOI_DA = 5;
  * dòng hỏng không chiếm chỗ dòng tốt phía sau; mỗi trang `coTrang` dòng, ghi bằng một `batch`.
  * - `khongGiaiMa`: dòng không giải được bằng khoá nào - chỉ đếm, không sửa, không xoá (cần người xem).
  * - `conLai`: số dòng chưa thuộc khoá hiện tại sau lượt này (gồm cả dòng hỏng).
- * - `quetHet`: lượt này đã đi hết bảng. Gỡ được KHOA_QUYEN_LOI_CU khi `quetHet` và `conLai` = `khongGiaiMa` (đã xem tay các dòng đó).
+ * - `quetHet`: lượt này đã đi hết bảng. Chỉ gỡ KHOA_QUYEN_LOI_CU khi `quetHet` và `conLai` = 0.
+ *   Còn dòng không giải được thì có thể do khoá cũ đặt SAI, không phải dòng hỏng: theo runbook `xoay-khoa.md`.
+ * - `kidKhoaCu`: mã nhận dạng (không phải bí mật) của khoá cũ đang đặt, để đối chiếu với khoá cũ đã lưu.
  */
 export async function maHoaLaiQuyenLoi(env: Env, coTrang = 200): Promise<Record<string, unknown>> {
   const db = env.DB;
@@ -410,6 +412,9 @@ export async function maHoaLaiQuyenLoi(env: Env, coTrang = 200): Promise<Record<
   const khoa = env.KHOA_QUYEN_LOI;
   const tienTo = `v2.${await kidKhoaQl(khoa)}.`;
   const dsKhoa = dsKhoaGiaiMa(env);
+  const dsCu = tachDs(env.KHOA_QUYEN_LOI_CU);
+  // Khoá cũ sai định dạng (dán nhầm) không được làm hỏng cả lượt cron: báo 'sai-dinh-dang' thay cho kid.
+  const kidKhoaCu = await Promise.all(dsCu.map((k) => kidKhoaQl(k).catch(() => 'sai-dinh-dang')));
   let daMaHoaLai = 0;
   let khongGiaiMa = 0;
   let quetHet = false;
@@ -439,5 +444,5 @@ export async function maHoaLaiQuyenLoi(env: Env, coTrang = 200): Promise<Record<
     .prepare('SELECT count(*) AS n FROM quyen_loi WHERE token_enc IS NOT NULL AND substr(token_enc, 1, ?) <> ?')
     .bind(tienTo.length, tienTo)
     .first<{ n: number }>();
-  return { daMaHoaLai, khongGiaiMa, conLai: dem?.n ?? 0, quetHet, coKhoaCu: tachDs(env.KHOA_QUYEN_LOI_CU).length > 0 };
+  return { daMaHoaLai, khongGiaiMa, conLai: dem?.n ?? 0, quetHet, coKhoaCu: dsCu.length > 0, kidKhoaCu };
 }
