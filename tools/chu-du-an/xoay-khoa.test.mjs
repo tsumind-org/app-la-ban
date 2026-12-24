@@ -82,6 +82,8 @@ test('bản sao cũ chỉ bị huỷ khi trùng khoá đã mã hoá', () => {
   thayBanCu(chinh, BIEN);
   assert.match(huyBanSao(khac, chinh), /KHÁC/);
   assert.ok(existsSync(khac));
+  ghi(khac, 'hỏng');
+  assert.match(huyBanSao(khac, chinh), /cần xem tay/);
   huyBanSao(sao, chinh);
   assert.ok(!existsSync(sao));
 });
@@ -99,6 +101,23 @@ test('chặn: hai lượt chạy cùng lúc, cụm mật khẩu rỗng, chỗ c�
 
   assert.throws(() => kiemOCat('/dev/shm', () => 'USB'), /không phải ổ lưu trữ thật/);
   assert.throws(() => kiemOCat(homedir(), () => 'USB'), /không phải ổ/);
+});
+
+test('câu hỏi xác nhận đọc được trong terminal thật, kể cả khi chưa ai gõ', () => {
+  const js = `import { hoi } from ${JSON.stringify(SCRIPT)}; if (!process.stdin.isTTY) process.exit(9); console.log('NHAN=' + hoi('hỏi: '));`;
+  const py = `import os,pty,sys,time
+pid,fd=pty.fork()
+if pid==0: os.execv(sys.argv[1],[sys.argv[1],'--input-type=module','-e',sys.argv[2]])
+time.sleep(1.5); os.write(fd,b'usb\\n'); ra=b''
+while True:
+    try: x=os.read(fd,4096)
+    except OSError: break
+    if not x: break
+    ra+=x
+print(ra.decode()); sys.exit(os.waitstatus_to_exitcode(os.waitpid(pid,0)[1]))`;
+  const kq = spawnSync('python3', ['-I', '-c', py, process.execPath, js], { encoding: 'utf8' });
+  assert.equal(kq.status, 0, kq.stdout + kq.stderr);
+  assert.match(kq.stdout, /NHAN=usb/);
 });
 
 test('--thu đạt; lệnh thật từ chối khi agent chạy; không in khoá riêng', () => {

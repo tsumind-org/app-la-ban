@@ -111,8 +111,13 @@ export function thayBanCu(tep, bien) {
 /** Huỷ bản sao cũ của khoá sao lưu, chỉ khi nó đúng là khoá đã có bản mã hoá đọc lại được. */
 export function huyBanSao(tep, banChinh) {
   if (laMaHoa(tep)) return 'đã mã hoá, giữ nguyên';
-  const pem = readFileSync(tep, 'utf8');
-  if (!spki(createPrivateKey(pem)).equals(spki(napKhoaMaHoa(banChinh, BIEN.saoLuu)))) return 'là khoá KHÁC, giữ nguyên, cần xem tay';
+  let khoa;
+  try {
+    khoa = createPrivateKey(readFileSync(tep, 'utf8'));
+  } catch {
+    return `không đọc được, giữ nguyên, cần xem tay: ${tep}`;
+  }
+  if (!spki(khoa).equals(spki(napKhoaMaHoa(banChinh, BIEN.saoLuu)))) return 'là khoá KHÁC, giữ nguyên, cần xem tay';
   execFileSync('shred', ['-u', tep]);
   return 'trùng khoá đã mã hoá, đã huỷ';
 }
@@ -151,10 +156,16 @@ export function ghiCongKhai(tepToml, congKhai) {
   writeFileSync(tepToml, readFileSync(tepToml, 'utf8').replace(MAU_CONG_KHAI, `KHOA_SAO_LUU = "${congKhai}"`));
 }
 
-function hoi(cau) {
+/** Đọc từ /dev/tty: Node đặt stdin ở chế độ không chặn nên đọc thẳng fd 0 lỗi EAGAIN khi chưa ai gõ. */
+export function hoi(cau) {
   process.stdout.write(cau);
-  const dem = Buffer.alloc(200);
-  return dem.toString('utf8', 0, readSync(0, dem, 0, dem.length, null)).trim();
+  const fd = openSync('/dev/tty', 'r');
+  try {
+    const dem = Buffer.alloc(200);
+    return dem.toString('utf8', 0, readSync(fd, dem, 0, dem.length, null)).trim();
+  } finally {
+    closeSync(fd);
+  }
 }
 
 /** Thư mục cất gói: không ở RAM, không ở ổ của máy. Ổ Windows gắn ngoài không tự phân biệt chắc được nên hỏi. */
@@ -185,7 +196,7 @@ function catGoi(oCat) {
       rmSync(tam, { force: true });
     }
     execFileSync('sync', ['-f', tepRa]);
-    console.log(`3/4 đã cất và mở thử gói: ${tepRa}`);
+    console.log(`3/4 đã cất và mở thử gói: ${tepRa}\n    Trong gói, tệp nào có đuôi .moi thì bỏ đuôi đó khi khôi phục.`);
   };
 }
 
@@ -220,9 +231,9 @@ function lam({ nha, tepToml, soBit, cat }) {
     console.log(`2/4 khoá sao lưu ${kq.moi ? 'mới' : 'đã xoay từ trước'}: kid ${kq.kid}`);
     cat(nha, [...banMaHoa, kq.tep, tepEnv], kq);
     for (const [tep, bien] of ds) thayBanCu(tep, bien);
+    if (kq.moi) ghiCongKhai(tepToml, kq.congKhai);
     const banSao = join(nha, '.config/tsumind/khoa-ky/app-la-ban-pem/khoa-rieng.pem');
     if (existsSync(banSao)) console.log(`4/4 bản sao cũ của khoá sao lưu: ${huyBanSao(banSao, join(saoLuu, 'khoa-rieng.pem'))}`);
-    if (kq.moi) ghiCongKhai(tepToml, kq.congKhai);
     console.log('4/4 đã thay bản cũ bằng bản mã hoá');
     return kq;
   } finally {
@@ -262,7 +273,7 @@ function main() {
   if (!process.stdin.isTTY || !process.stdout.isTTY) dung('chạy trong cửa sổ terminal thật, không qua ống');
   const oCat = kiemOCat(doi[1]);
   const kq = lam({ nha: homedir(), tepToml: join(GOC, 'workers/api/wrangler.toml'), cat: catGoi(oCat) });
-  console.log(`\nXONG. Gửi agent nguyên dòng sau (khoá CÔNG KHAI, không bí mật):\nKHOA_SAO_LUU=${kq.congKhai}`);
+  console.log(`\nXONG. Bấm Eject USB trong Windows trước khi rút. Gửi agent nguyên dòng sau (khoá CÔNG KHAI, không bí mật):\nKHOA_SAO_LUU=${kq.congKhai}`);
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
