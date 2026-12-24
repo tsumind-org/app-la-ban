@@ -5,7 +5,6 @@ environment:
   sdk: ^3.13.0
 workspace:
   - app
-  - app_pro
   - packages/app_shell
   - packages/core
   - packages/design_system
@@ -20,7 +19,6 @@ workspace:
   - packages/network
   - packages/storage
   - packages/i18n
-  - packages/quyen_loi
   - packages/test_kit
 dev_dependencies:
   very_good_analysis: ^11.0.0

@@ -1,9 +1,7 @@
 import 'package:app_shell/src/ar.dart';
 import 'package:app_shell/src/bang_an_toan.dart';
-import 'package:app_shell/src/chuyen_pro.dart';
 import 'package:app_shell/src/luu_tru.dart';
 import 'package:app_shell/src/phien_ban.dart';
-import 'package:app_shell/src/pro.dart';
 import 'package:compass_feature/compass_feature.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
@@ -50,13 +48,7 @@ final dsTabProvider = Provider<List<TabApp>>((ref) {
       duongDan: '/cai-dat',
       icon: LbIcons.caiDat,
       nhan: (l) => l.tabSettings,
-      man: ManCaiDat(
-        phienBan: phienBanApp,
-        mucPro: const Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [MucProApp(), MucChuyenPro()],
-        ),
-      ),
+      man: ManCaiDat(phienBan: phienBanApp),
     ),
   ];
 });

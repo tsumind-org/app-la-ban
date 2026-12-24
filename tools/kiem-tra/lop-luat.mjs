@@ -17,11 +17,9 @@ export const TANG = {
   map_feature: 2,
   ar_feature: 2,
   settings_feature: 2,
-  quyen_loi: 2,
   // M2 (Q56): vỏ app dùng chung; hai app chỉ còn main + Android.
   app_shell: 3,
   la_ban: 4,
-  la_ban_pro: 4,
 };
 
 /**

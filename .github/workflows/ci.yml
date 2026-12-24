@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           flutter pub get
-          for goi in packages/* app app_pro; do
+          for goi in packages/* app; do
             [ -f "$goi/pubspec.yaml" ] || continue
             echo "::group::$goi"
             (cd "$goi" && flutter analyze --fatal-infos --fatal-warnings)

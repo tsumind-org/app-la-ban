@@ -37,36 +37,20 @@ enum Flavor {
   static const List<String> chungChiHopLe = [chungChiUpload, chungChiPlay];
 }
 
-/// Sản phẩm trên Play (M2, QUYET_DINH Q56): cùng mã nguồn, hai listing.
-enum LoaiApp {
-  /// `app/` - La bàn miễn phí (gói Pro mua trong app, M1).
-  mienPhi,
-
-  /// `app_pro/` - La bàn Pro trả phí một lần, không SDK quảng cáo; quyền lợi
-  /// `pro_app` do Worker cấp khi Play Integrity báo `LICENSED`.
-  pro,
-}
-
-/// Cấu hình của một bản build: môi trường x sản phẩm x phiên bản. `main` của
-/// `app/` và `app_pro/` truyền vào `khoiDong`.
+/// Cấu hình của một bản build: môi trường x phiên bản. `main` của
+/// `app/` truyền vào `khoiDong`.
 final class CauHinhSanPham {
-  const new({required this.flavor, required this.loai, required this.phienBan});
+  const new({required this.flavor, required this.phienBan});
 
   /// Môi trường (API, chứng chỉ ký).
   final Flavor flavor;
 
-  /// Bản miễn phí hay bản Pro.
-  final LoaiApp loai;
-
   /// `version:` trong pubspec.yaml của app đó (test của từng app kiểm khớp).
   final String phienBan;
 
-  /// Đây là app "La bàn Pro".
-  bool get laPro => loai == LoaiApp.pro;
-
-  /// applicationId (build.gradle.kts: gốc theo sản phẩm + hậu tố flavor).
+  /// applicationId (build.gradle.kts: gốc + hậu tố flavor).
   String get goi {
-    final goc = laPro ? 'com.tsudev.laban.pro' : 'com.tsudev.laban';
+    const goc = 'com.tsudev.laban';
     return switch (flavor) {
       Flavor.dev => '$goc.dev',
       Flavor.staging => '$goc.stg',
@@ -75,9 +59,9 @@ final class CauHinhSanPham {
   }
 
   /// Tên launcher của flavor dev / staging (prod lấy chuỗi ARB theo ngôn
-  /// ngữ - `appTitle` / `appTitlePro`).
+  /// ngữ - `appTitle`).
   String get appName {
-    final goc = laPro ? 'La bàn Pro' : 'La bàn';
+    const goc = 'La bàn';
     return switch (flavor) {
       Flavor.dev => '$goc DEV',
       Flavor.staging => '$goc STG',

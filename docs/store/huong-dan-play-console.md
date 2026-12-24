@@ -3,7 +3,7 @@
 Cập nhật 04/11/2026 (bản 2: khoá ký Play, trang Được bảo vệ bằng Play, E0-E2 từng bước) theo ảnh chụp Play Console tiếng Việt của tài khoản cá nhân **TsuDev** (mã 6673606179625007616,
 app 4973918380597875482). Người dùng bấm trong Play Console; agent chuẩn bị AAB, nội dung và bật / tắt kill-switch.
 Nguồn nội dung dán: `docs/store/play-listing.md` (listing), `docs/store/data-safety.md` (An toàn dữ liệu),
-`docs/store/ghi-chu-reviewer.md` (người duyệt), runbook `docs/runbook/phat-hanh-play.md` (PEPK, Pro, RTDN).
+`docs/store/ghi-chu-reviewer.md` (người duyệt), runbook `docs/runbook/phat-hanh-play.md` (PEPK).
 
 > **06/11/2026: đối chiếu trạng thái thật + thứ tự làm + chỗ đang lệch ở `docs/store/doi-chieu-play-console.md`** (đọc tệp đó TRƯỚC).
 
@@ -18,7 +18,7 @@ Thứ tự làm đề xuất: Phần A (9 mục còn lại) -> Phần B (thử n
 >    TRƯỚC mỗi lần gửi duyệt (thử kín, công khai, bản cập nhật) làm E0 + E1; duyệt xong làm E2.
 > 2. **Miễn trừ ASN Google ở SOC** (runbook phat-hanh-play mục 4) - để thiết bị duyệt không bị Threat Engine cấm.
 > 3. **Khai báo phải khớp bản AAB.** Mục nào khai "Không" (quảng cáo, mã quảng cáo...) thì AAB không được có SDK / quyền
->    tương ứng (`build-aab.sh` đã kiểm quyền + lớp quảng cáo). Không bao giờ có quảng cáo (Q69); khi bán Pro (R4) -> sửa khai báo TRƯỚC khi gửi bản đó.
+>    tương ứng (`build-aab.sh` đã kiểm quyền + lớp quảng cáo). Không bao giờ có quảng cáo (Q69).
 
 ---
 
@@ -32,7 +32,6 @@ Kiểm lại URL đã nhập là `https://compass.tsudev.com/quyen-rieng-tu` (đ
 
 ### A2. Thông tin đăng nhập (trước là "Quyền truy cập vào ứng dụng") - ĐÃ XONG, giữ nguyên
 - "Có phần nào trong ứng dụng của bạn bị hạn chế không?" -> **Không** (đúng: không tài khoản, không đăng nhập).
-- Gói Pro (R4) KHÔNG làm đổi câu này: mua qua Google Play, không cần thông tin đăng nhập.
 - Màn chặn chế độ Nhà phát triển KHÔNG khai ở đây (không phải "quyền truy cập bị hạn chế") - xử lý bằng kill-switch E1.
 
 ### A3. Quảng cáo (ảnh 03)
@@ -56,7 +55,7 @@ Bấm **Bắt đầu trả lời bộ câu hỏi**.
    |---|---|---|
    | Người dùng có thể tương tác / trao đổi nội dung với nhau trong ứng dụng? | **Không** | không chat, không bình luận; chia sẻ điểm mốc là link gửi qua bảng chia sẻ của hệ thống |
    | Ứng dụng chia sẻ vị trí thực tế HIỆN TẠI của người dùng với người khác? | **Không** | không tự gửi vị trí; người dùng chủ động chia sẻ một điểm mốc qua app khác |
-   | Ứng dụng cho phép mua hàng kỹ thuật số? | **Có** | gói La bàn Pro (Play Billing) đã có trong mã, bán từ R4 - khai sẵn để khỏi làm lại |
+   | Ứng dụng cho phép mua hàng kỹ thuật số? | **Không** | app không bán gì (ADR-0003); đã khai Có trước 24/12/2026 thì sửa lại |
    | Ứng dụng là trình duyệt web / công cụ tìm kiếm? | **Không** | |
    | Ứng dụng chủ yếu là tin tức / giáo dục? | **Không** | |
 
@@ -97,7 +96,6 @@ nhân, Danh bạ, Hoạt động ứng dụng, Tệp và tài liệu.
 | Loại | Thu thập | Chia sẻ | Xử lý tạm thời? | Bắt buộc / tuỳ chọn | Mục đích |
 |---|---|---|---|---|---|
 | Vị trí gần đúng | Có | Không | Không | **Người dùng có thể chọn** | Ngăn chặn gian lận, bảo mật và tuân thủ |
-| Nhật ký mua hàng | Có | Không | Không | **Bắt buộc** (chỉ phát sinh khi mua Pro) | Chức năng ứng dụng |
 | Nhật ký sự cố | Có | Không | Không | **Người dùng có thể chọn** (công tắc "Gửi báo cáo sự cố", mặc định tắt) | Chức năng ứng dụng |
 | Thông tin chẩn đoán | Có | **Có** (Talsec - freeRASP) | Không | **Người dùng có thể chọn** | Ngăn chặn gian lận, bảo mật và tuân thủ |
 | Mã thiết bị hoặc mã khác | Có | **Có** (Talsec - freeRASP) | Không | **Người dùng có thể chọn** | Ngăn chặn gian lận, bảo mật và tuân thủ |
@@ -113,8 +111,7 @@ Chọn **Không** -> **Lưu**.
 
 ### A8. Tính năng tài chính (ảnh 08)
 Cuộn xuống CUỐI danh sách, tích **"Ứng dụng của tôi không cung cấp bất kỳ tính năng tài chính nào"** (không tích ô nào
-ở Ngân hàng / Thanh toán / Tiền mã hoá...) -> **Tiếp theo** -> **Lưu**. Bán gói Pro qua Play Billing KHÔNG phải tính năng
-tài chính.
+ở Ngân hàng / Thanh toán / Tiền mã hoá...) -> **Tiếp theo** -> **Lưu**.
 
 ### A9. Sức khoẻ (ảnh 09)
 Cuộn xuống cuối, tích **"Ứng dụng của tôi không có bất kỳ tính năng nào liên quan đến sức khoẻ"** -> **Tiếp theo** ->
@@ -196,7 +193,6 @@ Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự t�
 | Tự động bảo vệ (1/1) | Đang bật | **Giữ bật.** Play chèn kiểm tra nguồn cài vào bản phân phối qua Play; không ảnh hưởng APK tải trực tiếp. |
 | API Tính toàn vẹn của Play (0/7) | Chưa liên kết | **Bắt đầu** -> **Liên kết dự án trên Cloud** -> chọn `app-la-ban` (930761930572) -> **Liên kết**. Các mục "Phản hồi" / "Phân loại" khác để mặc định (Worker tự đọc phán quyết, không dùng tính năng thiết bị lặp lại / mã cảnh báo). Sau đó chờ ~10 phút rồi mở app trên M32 -> agent kiểm SOC `PLAY_RECOGNIZED`. |
 | Dịch vụ bảo vệ của Cửa hàng Play (6/7) | Gần đủ | Mục còn thiếu thường là "Gói giải mã mã nguồn bị làm rối / ký hiệu gỡ lỗi" - không bắt buộc (cảnh báo vàng). |
-| Dịch vụ bảo vệ của Play Billing (0/4) | Chưa | Để sau M1a bước 1 (khi tạo sản phẩm Pro); không ảnh hưởng duyệt. |
 
 ### B3. Tạo bản phát hành nội bộ
 1. **Tạo bản phát hành mới** -> **Tải lên** -> chọn AAB
@@ -274,8 +270,6 @@ Google trả lời trong ~7 ngày. Bị từ chối -> kéo dài thử kín thê
 4. Làm **E1** -> **Tổng quan về việc xuất bản** -> bật **Quản lý việc xuất bản** (để tự bấm xuất bản sau khi duyệt) ->
    **Gửi để xem xét**.
 5. Duyệt xong: agent đổi nút "Google Play - sắp có" ở `/tai-ve` thành link Play; làm **E2**.
-6. Nếu R4 bật bán Pro: trước đó kiểm A6 (Lịch sử mua hàng), A4 (mua hàng kỹ thuật số), tạo sản
-   phẩm `pro_thang` / `pro_nam` / `pro_tron_doi` (Q67) + RTDN theo runbook phat-hanh-play mục 6.
 
 ---
 
@@ -296,8 +290,7 @@ Mục tiêu: máy của người duyệt / pre-launch report (luôn bật ADB, n
 2. **Tổng quan về việc xuất bản**: không còn lỗi đỏ; cảnh báo vàng đọc hết (thiếu ký hiệu gỡ lỗi = chấp nhận được).
 3. **Chính sách quyền riêng tư** mở được: `https://compass.tsudev.com/quyen-rieng-tu` (agent đo `curl -sL`).
 4. **Bản AAB** là bản mới nhất agent build (versionCode cao hơn mọi bản đã tải), targetSdk 36, đã có chứng chỉ Play (>= beta.17).
-5. **An toàn dữ liệu (A6)** và **Quảng cáo (A3)** khớp bản AAB: "Không có quảng cáo" (Q69 - vĩnh viễn); chưa mở bán Pro
-   trong prod (`moBanProTrongProd = false`) -> giữ khai báo như A4 / A6.
+5. **An toàn dữ liệu (A6)** và **Quảng cáo (A3)** khớp bản AAB: "Không có quảng cáo" (Q69 - vĩnh viễn); không có mua trong ứng dụng (ADR-0003).
 6. **Thông tin đăng nhập (A2)**: "Không cần đăng nhập" - app không có tài khoản; mọi tính năng mở ngay.
 7. **Ghi chú cho người duyệt** (`docs/store/ghi-chu-reviewer.md`, dán vào ô ghi chú bản phát hành nếu Play hỏi): giải thích
    app cần cảm biến từ trường / vị trí, chạy ngoại tuyến, cơ chế bảo mật chỉ chặn máy root / bị can thiệp.
@@ -342,48 +335,6 @@ gửi lại (không cần bản AAB mới).
 6. Agent ghi `AGENTS_LOG.md` thời điểm bật / tắt. Mỗi bản cập nhật gửi duyệt sau này lặp lại E0 -> E1 -> E2.
 
 ---
-
-## Phần F - App "La bàn Pro" `com.tsudev.laban.pro` (M2, Q56, Q65) - NGƯỜI DÙNG làm, agent hướng dẫn theo ảnh chụp
-
-Mã nguồn sẵn sàng (M2a): `app_pro/`, Worker đã nhận gói Pro (`PI_GOI`), SOC lọc theo ứng dụng. Làm SAU khi app miễn phí
-ổn định kỳ duyệt (không làm hai app cùng lúc nếu Google còn đang duyệt app miễn phí).
-
-### F1. Tạo ứng dụng
-- Play Console -> **Tạo ứng dụng**: tên `La bàn Pro - TsuDev Compass`, ngôn ngữ mặc định Tiếng Việt, **Ứng dụng**,
-  **Có phí** (KHÔNG đổi sang miễn phí được về sau - chọn đúng ngay), tick 2 cam kết -> Tạo.
-- Giá: Kiếm tiền -> **Giá ứng dụng** -> 99.000 đ (Q56), để Play quy đổi các nước khác. Cần hồ sơ thanh toán (đã làm ở M1a bước 1).
-
-### F2. Khoá ký ứng dụng - DÙNG CHUNG với La bàn (BẮT BUỘC chọn đúng ở lần tải AAB đầu)
-- Thử nghiệm nội bộ -> Tạo bản phát hành -> mục **Khoá ký ứng dụng** -> **Chọn khoá ký** ->
-  **"Dùng cùng khoá với một ứng dụng khác trong tài khoản nhà phát triển"** (Use the same key as another app) -> chọn
-  `La bàn` (`com.tsudev.laban`). KHÔNG chọn "Google tạo khoá mới".
-- Lý do: M2b chuyển điểm mốc từ app miễn phí sang Pro qua permission `signature` (hai app phải cùng chữ ký), và Worker
-  (`PI_CHUNG_CHI`) + app (`Flavor.chungChiHopLe`) đã có sẵn chứng chỉ này. Nếu Play không hiện lựa chọn -> chụp ảnh gửi
-  agent (agent thêm chứng chỉ mới và chuyển M2b sang phương án tệp xuất mã hoá).
-
-### F3. Bản AAB đầu tiên
-- Agent build: `./tools/build/build-aab.sh --pro` -> `build/phat-hanh/pro/<pb>/la-ban-pro-<pb>.aab` (script tự kiểm không có
-  lớp / quyền quảng cáo). Người dùng tải lên kênh **Thử nghiệm nội bộ**, thêm cùng danh sách tester với app miễn phí.
-
-### F4. Liên kết Play Integrity + quyền service account
-- **Được bảo vệ bằng Play** / Tính toàn vẹn của ứng dụng -> Play Integrity API -> **Liên kết dự án Cloud** `930761930572`
-  (giống B2b của app miễn phí). Thiếu bước này -> Worker không giải mã được token -> app Pro không nhận quyền lợi `pro_app`.
-- Trang **Người dùng và quyền** (cấp tài khoản) -> service account Play Integrity / Play Developer API hiện có -> **Quyền đối với
-  ứng dụng** -> thêm `La bàn Pro` (xem thông tin ứng dụng). Không cần quyền tài chính cho app Pro (không bán trong app).
-
-### F5. Thiết lập app (giống Phần A) - khác biệt so với app miễn phí
-- A3 Quảng cáo: **Không, ứng dụng không chứa quảng cáo**. A6 An toàn dữ liệu: KHÔNG khai Advertising ID, KHÔNG khai lịch sử
-  mua hàng (mua app trả phí do Google xử lý, app không xử lý dữ liệu mua) - điền đúng theo `docs/store/data-safety-pro.md`.
-- A2 Thông tin đăng nhập / ghi chú người duyệt: `docs/store/ghi-chu-reviewer.md` mục "La bàn Pro".
-- A11 Trang thông tin: dán `docs/store/play-listing-pro.md` (vi-VN mặc định + bản dịch en-US; nêu rõ quan hệ bản miễn
-  phí / Pro - tránh vi phạm chính sách nội dung lặp lại). Biểu tượng `design/store/pro/play-icon-512.png`, ảnh nổi bật dùng
-  chung `design/store/play-feature-1024x500.png`, ảnh điện thoại `design/store/pro/<vi|en>/light-*.png`.
-- Thử kín >= 12 người x 14 ngày RIÊNG cho app này (dùng chung 12 tester, chạy cùng lúc với app miễn phí - Q56).
-
-### F6. Kiểm sau khi cài từ Play (agent làm cùng người dùng)
-- Cài từ link thử nội bộ -> mở app -> Cài đặt -> **Bản quyền La bàn Pro** phải hiện "Đã xác minh qua Google Play" sau lần
-  đồng bộ đầu; SOC -> Thiết bị -> lọc **Ứng dụng: La bàn Pro** thấy máy; SOC -> Quyền lợi Pro thấy `pro_app:<thiết bị>`.
-- Bản sideload (APK tự build) phải hiện "Chưa xác minh", chạm -> hộp thoại "Tải từ Google Play" của Play.
 
 ## Phụ lục - đối chiếu ảnh chụp (`ky-ung-dung-la-ban/`, thư mục cục bộ, không commit)
 
