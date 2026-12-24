@@ -18,9 +18,13 @@ Nhận bí mật mới (phiếu SEC1): KHÔNG dán vào chat / tệp / lệnh `!
 | `KHOA_QUYEN_LOI` (AES-GCM purchase token, M1a) | `wrangler secret` + `~/.config/la-ban/quyen-loi/<moi-truong>.env` (`KHOA_QUYEN_LOI=...`, 600) | XK2 - hai khoá song song, không gián đoạn: (0) deploy bản mã hỗ trợ hai khoá TRƯỚC khi đụng secret; (1) `KHOA_QUYEN_LOI_CU` = khoá đang dùng; (2) `KHOA_QUYEN_LOI` = khoá mới (cả hai qua stdin, đúng thứ tự); (3) cron hằng ngày `quyen-loi-ma-hoa-lai` mã hoá lại tối đa 1000 dòng/lượt; (4) log có `quetHet: true` và `conLai: 0` -> `wrangler secret delete KHOA_QUYEN_LOI_CU`. `khongGiaiMa` khác 0 thì KHÔNG gỡ: so `kidKhoaCu` trong log với kid của khoá cũ đã lưu (kid nằm ở phần thứ hai của bản mã `v2.<kid>.…`); lệch hoặc `sai-dinh-dang` là đặt nhầm khoá cũ, đặt lại rồi chờ lượt sau. Kid khớp mà vẫn còn dòng: thử giải từng dòng bằng khoá cũ đã lưu, ghi id và kết quả vào phiếu, chủ dự án duyệt rồi mới gỡ; (5) giữ khoá cũ dạng mã hoá `age` 90 ngày để đọc được bản sao lưu D1 cũ, hết hạn mới `shred` | đọc purchase token từ bản sao lưu D1 |
 | `TURNSTILE_SECRET` | secret | Turnstile -> Rotate secret -> secret mới | bỏ qua Turnstile ở form khiếu nại |
 | `PLAY_INTEGRITY_SA_JSON` | secret | Cloud Console: tạo key mới cho service account -> secret -> xoá key cũ | giải mã phán quyết Play Integrity |
-| Sao lưu `KHOA_SAO_LUU` (RSA-OAEP) | công khai trong `wrangler.toml`, riêng ở `~/.config/la-ban/sao-luu/` | sinh cặp mới, đổi biến công khai, deploy; GIỮ khoá riêng cũ tới khi bản cũ hết hạn (90 ngày) - tiêu đề tệp có `kid` | lộ khoá riêng = đọc được bản sao lưu: xoay ngay, xoá các bản cũ khi hết khoá R2 |
-| Khoá upload Android | `~/.config/la-ban/android/` | Play Console -> yêu cầu đặt lại khoá upload (Play App Signing giữ khoá ký ứng dụng) | phát hành bản giả lên Play (cần cả tài khoản Play) |
+| Sao lưu `KHOA_SAO_LUU` (RSA-OAEP) | công khai trong `wrangler.toml`, riêng ở `~/.config/la-ban/sao-luu/` | chủ dự án chạy `node tools/chu-du-an/xoay-khoa.mjs --ban-cat <ổ rời>` (thử trước bằng `--thu`), gộp PR đổi biến công khai, deploy; GIỮ khoá riêng cũ tới khi bản cũ hết hạn (90 ngày) - tiêu đề tệp có `kid` | lộ khoá riêng = đọc được bản sao lưu: xoay ngay, xoá các bản cũ khi hết khoá R2 |
+| Khoá upload Android | `~/.config/la-ban/android/upload.jks` + `key.properties` (chỉ `storeFile`, `keyAlias`); mật khẩu ở `~/.config/tsumind/app-la-ban-android.env` (`LA_BAN_STORE_PASSWORD`, `LA_BAN_KEY_PASSWORD`, 600 - MH1) | Play Console -> yêu cầu đặt lại khoá upload (Play App Signing giữ khoá ký ứng dụng) | phát hành bản giả lên Play (cần cả tài khoản Play) |
 | `cf.env` (token Cloudflare của agent) | máy dev | dashboard -> Roll token | toàn quyền hạ tầng trong phạm vi token |
+
+Chuyển mật khẩu upload Android (làm tay một lần, trước lần dựng kế tiếp): tạo `~/.config/tsumind/app-la-ban-android.env` quyền 600 với hai dòng
+`LA_BAN_STORE_PASSWORD=...` và `LA_BAN_KEY_PASSWORD=...` chép từ `key.properties`, dựng thử đạt rồi mới xoá hai dòng mật khẩu khỏi `key.properties`.
+`xoay-khoa.mjs` không làm bước này.
 
 ## Gỡ chặn
 
@@ -28,3 +32,11 @@ Nhận bí mật mới (phiếu SEC1): KHÔNG dán vào chat / tệp / lệnh `!
 - Chặn nhầm hàng loạt do rule: SOC -> Luật -> đưa rule về shadow / khôi phục phiên bản trước (four-eyes), rồi thu hồi các
   enforcement rule đã tạo (lọc theo rule ở Can thiệp). Sau đó theo `ung-pho-su-co.md` bước 5.
 - Thiết bị duyệt của Google Play: allow-list ASN có hạn ở SOC -> Danh sách cho phép (R2, không bao giờ tự động chặn).
+
+## Khoá riêng cục bộ mã hoá lúc lưu trữ (MH1, 02/12/2026)
+
+Khoá ký cấu hình (`~/.config/la-ban/cau-hinh/app-1.pem`, `web-1.pem`) và khoá riêng khôi phục sao lưu (`~/.config/la-ban/sao-luu/khoa-rieng.pem`)
+là PKCS#8 **mã hoá** (AES-256-CBC, PBKDF2-HMAC-SHA256 200000 vòng). Passphrase ở `~/.config/tsumind/app-la-ban-khoa.env` (600):
+`LA_BAN_KHOA_CAU_HINH_PASS`, `LA_BAN_KHOA_SAO_LUU_PASS` - hoặc biến môi trường cùng tên. `tools/khoa-rieng.mjs` từ chối khoá bản rõ,
+tệp quyền mở, hoặc nằm trên `/mnt/*`. Sao lưu: tệp khoá và passphrase ở HAI nơi (passphrase vào trình quản lý mật khẩu).
+
