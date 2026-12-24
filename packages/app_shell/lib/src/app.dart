@@ -4,6 +4,7 @@ import 'package:app_shell/src/flavor.dart';
 import 'package:app_shell/src/lam_cung.dart';
 import 'package:app_shell/src/router.dart';
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,8 +53,10 @@ class LaBanApp extends ConsumerWidget {
       localeListResolutionCallback: (ds, _) => LbNgonNgu.chon(ds),
       localizationsDelegates: const [
         LbL10n.delegate,
+        // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
+        // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
         GlobalCupertinoLocalizations.delegate,
       ],
     );

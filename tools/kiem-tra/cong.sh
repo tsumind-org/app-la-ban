@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../.."
 CHE_DO="${1:-nhanh}"
 export PATH="$HOME/tools/flutter/bin:$HOME/tools/bin:$PATH"
 export ASTRO_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false
-# Node theo .nvmrc (repo này dùng Node 24; mặc định máy vẫn là 20 cho repo khác).
+# Node theo .nvmrc (repo này dùng Node 26; mặc định máy vẫn là 20 cho repo khác).
 if [ -s "$HOME/.nvm/nvm.sh" ]; then set +u; . "$HOME/.nvm/nvm.sh"; nvm use >/dev/null; set -u; fi
 
 buoc() { printf '\n\033[1;36m== %s\033[0m\n' "$1"; }

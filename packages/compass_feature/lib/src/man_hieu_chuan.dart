@@ -4,6 +4,7 @@ import 'package:compass_feature/src/bac_thuc_provider.dart';
 import 'package:compass_feature/src/domain/tien_do_hieu_chuan.dart';
 import 'package:compass_feature/src/man_la_ban.dart' show tenMuc;
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:i18n/i18n.dart';

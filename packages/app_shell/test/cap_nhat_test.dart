@@ -1,6 +1,7 @@
 import 'package:app_shell/src/cap_nhat.dart';
 import 'package:app_shell/src/kenh.dart';
 import 'package:app_shell/src/luu_tru.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -115,8 +116,10 @@ void main() {
       MaterialApp(
         localizationsDelegates: const [
           LbL10n.delegate,
+          // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
+          // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: LbNgonNgu.hoTro,

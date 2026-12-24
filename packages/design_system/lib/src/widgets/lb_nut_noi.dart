@@ -1,6 +1,7 @@
 import 'package:design_system/src/icons/lb_icon.dart';
 import 'package:design_system/src/icons/lb_icon_data.dart';
 import 'package:design_system/src/theme/lb_theme.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 
 /// Nút nổi KHÔNG nền (Q60): chỉ icon (+ nhãn), vùng chạm >= 48 dp. Đặt trên

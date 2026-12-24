@@ -4,6 +4,7 @@ import 'package:app_shell/src/kenh.dart';
 import 'package:app_shell/src/lam_cung.dart';
 import 'package:app_shell/src/luu_tru.dart';
 import 'package:core/core.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:design_system/src/tokens/tokens.g.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 
 /// Nội dung đặt giữa màn hình (hình + tiêu đề + mô tả), tự cuộn khi màn

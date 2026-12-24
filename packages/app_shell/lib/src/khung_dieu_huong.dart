@@ -1,6 +1,7 @@
 import 'package:app_shell/src/bang_an_toan.dart';
 import 'package:app_shell/src/tab_app.dart';
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

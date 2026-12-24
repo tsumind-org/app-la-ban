@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:design_system/src/tokens/tokens.g.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

@@ -17,7 +17,7 @@ Mã nguồn độc quyền - xem `LICENSE`.
 
 ## Bắt đầu
 ```bash
-nvm use                                # Node 24 (.nvmrc)
+nvm use                                # Node 26 (.nvmrc)
 npm install                            # web + worker
 export PATH="$HOME/tools/flutter/bin:$PATH"
 flutter pub get                        # pub workspace (app + packages)

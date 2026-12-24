@@ -5,6 +5,7 @@ import 'package:app_shell/src/gioi_thieu.dart';
 import 'package:app_shell/src/khoi_dong.dart';
 import 'package:app_shell/src/phien_ban.dart';
 import 'package:app_shell/src/router.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
