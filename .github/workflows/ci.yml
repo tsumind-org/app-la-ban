@@ -60,7 +60,7 @@ jobs:
           npm run lint
           npm run typecheck
           npm test
-          node --test 'tools/build/*.test.mjs' 'tools/cloudflare/*.test.mjs' 'tools/kiem-tra/*.test.mjs' 'tools/cau-hinh/*.test.mjs' 'tools/sao-luu/*.test.mjs'
+          node --test 'tools/build/*.test.mjs' 'tools/cloudflare/*.test.mjs' 'tools/kiem-tra/*.test.mjs' 'tools/cau-hinh/*.test.mjs' 'tools/sao-luu/*.test.mjs' 'tools/*.test.mjs' 'tools/chu-du-an/*.test.mjs'
       - name: Build web + Worker, vệ sinh bản build
         run: |
           set -euo pipefail

@@ -8,7 +8,7 @@
 //   node tools/sao-luu/sao-luu.mjs kiem-nhat-ky --env staging|prod   tải mọi đoạn nhat-ky/ từ R2, tính lại chuỗi băm,
 //        so với trang-thai/dau-chuoi.json (thiếu / chèn / sửa đoạn -> báo số đoạn)
 import { execFileSync } from 'node:child_process';
-import { createPrivateKey } from 'node:crypto';
+import { napKhoaMaHoa } from '../khoa-rieng.mjs';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -48,15 +48,18 @@ function thamSo(ten) {
   return i > 0 ? process.argv[i + 1] : undefined;
 }
 
-function khoaRieng() {
-  if (!existsSync(KHOA_RIENG)) throw new Error(`Thiếu khoá riêng ${KHOA_RIENG}`);
-  return new Uint8Array(createPrivateKey(readFileSync(KHOA_RIENG)).export({ type: 'pkcs8', format: 'der' }));
+/** Khoá riêng theo `kid` trong tiêu đề bản sao lưu: khoá mới ở khoa-rieng-<kid>.pem, khoá đầu tiên ở khoa-rieng.pem. */
+function khoaRieng(kid) {
+  const theoKid = join(dirname(KHOA_RIENG), `khoa-rieng-${kid}.pem`);
+  const tep = /^[0-9a-f]{16}$/.test(kid) && existsSync(theoKid) ? theoKid : KHOA_RIENG;
+  // MH1: PKCS#8 mã hoá, passphrase LA_BAN_KHOA_SAO_LUU_PASS (biến môi trường / ~/.config/tsumind/app-la-ban-khoa.env).
+  return new Uint8Array(napKhoaMaHoa(tep, 'LA_BAN_KHOA_SAO_LUU_PASS').export({ type: 'pkcs8', format: 'der' }));
 }
 
 /** Giải mã tệp -> { tieuDe, ndjson, sql, dem } và kiểm băm + số dòng khớp tiêu đề. */
 export async function giaiMa(tep, rieng) {
   const sl = await napThuan('sao-luu');
-  const { tieuDe, nen } = await sl.moGoi(tep, rieng);
+  const { tieuDe, nen } = await sl.moGoi(tep, typeof rieng === 'function' ? rieng(sl.docTieuDe(tep).tieuDe.kid) : rieng);
   const ndjson = gunzipSync(nen).toString('utf8');
   const { sha256Hex } = await napThuan('bam');
   if ((await sha256Hex(ndjson)) !== tieuDe.bam) throw new Error('băm nội dung không khớp tiêu đề');
@@ -109,7 +112,7 @@ async function dienTap(env) {
   const khoa = ngay ? `sao-luu/${ngay}.lbsl` : ds.at(-1);
   if (!khoa || !ds.includes(khoa)) throw new Error(`Không có bản sao lưu ${ngay ?? ''} trong ${bucket}`);
   const t0 = Date.now();
-  const { tieuDe, sql, dem } = await giaiMa(await taiR2(bucket, khoa), khoaRieng());
+  const { tieuDe, sql, dem } = await giaiMa(await taiR2(bucket, khoa), khoaRieng);
   console.log(`• ${khoa}: tạo ${new Date(tieuDe.tao).toISOString()} (${tieuDe.moiTruong}), ${Object.values(dem).reduce((a, b) => a + b, 0)} dòng`);
 
   // Thư mục tạm TRỐNG (bẫy WRANGLER AUTOCONFIG) + cấu hình riêng trỏ migrations thật.
@@ -164,7 +167,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [lenh, doi] = process.argv.slice(2);
   try {
     if (lenh === 'giai-ma' && doi) {
-      const { tieuDe, sql, dem } = await giaiMa(readFileSync(doi), khoaRieng());
+      const { tieuDe, sql, dem } = await giaiMa(readFileSync(doi), khoaRieng);
       const ra = thamSo('--ra') ?? 'khoi-phuc.sql';
       writeFileSync(ra, sql, { mode: 0o600 });
       console.log(`✓ ${ra}: ${JSON.stringify(dem)} (bản ${tieuDe.moiTruong} ${new Date(tieuDe.tao).toISOString()}, kid ${tieuDe.kid})`);
