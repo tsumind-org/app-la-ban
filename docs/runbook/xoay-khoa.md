@@ -22,6 +22,10 @@ Nhận bí mật mới (phiếu SEC1): KHÔNG dán vào chat / tệp / lệnh `!
 | Khoá upload Android | `~/.config/la-ban/android/upload.jks` + `key.properties` (chỉ `storeFile`, `keyAlias`); mật khẩu ở `~/.config/tsumind/app-la-ban-android.env` (`LA_BAN_STORE_PASSWORD`, `LA_BAN_KEY_PASSWORD`, 600 - MH1) | Play Console -> yêu cầu đặt lại khoá upload (Play App Signing giữ khoá ký ứng dụng) | phát hành bản giả lên Play (cần cả tài khoản Play) |
 | `cf.env` (token Cloudflare của agent) | máy dev | dashboard -> Roll token | toàn quyền hạ tầng trong phạm vi token |
 
+Chuyển mật khẩu upload Android (làm tay một lần, trước lần dựng kế tiếp): tạo `~/.config/tsumind/app-la-ban-android.env` quyền 600 với hai dòng
+`LA_BAN_STORE_PASSWORD=...` và `LA_BAN_KEY_PASSWORD=...` chép từ `key.properties`, dựng thử đạt rồi mới xoá hai dòng mật khẩu khỏi `key.properties`.
+`xoay-khoa.mjs` không làm bước này.
+
 ## Gỡ chặn
 
 - Một thiết bị / IP: SOC -> Can thiệp -> Thu hồi (lý do + passkey + audit), hoặc duyệt khiếu nại (chấp nhận = gỡ + điểm 0).

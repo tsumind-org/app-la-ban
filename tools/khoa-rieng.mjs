@@ -2,22 +2,31 @@
 // (AES-256-CBC, PBKDF2-HMAC-SHA256 200000 vòng). Passphrase KHÔNG nằm cạnh khoá: biến môi trường hoặc tệp KEY=VALUE
 // ~/.config/tsumind/app-la-ban-khoa.env (600, thư mục 700). Khoá bản rõ / quyền mở / nằm trên ổ Windows (/mnt/*) -> từ chối.
 import { execFileSync } from 'node:child_process';
-import { createPrivateKey } from 'node:crypto';
+import { createHash, createPrivateKey } from 'node:crypto';
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-export const TEP_PASSPHRASE = join(homedir(), '.config/tsumind/app-la-ban-khoa.env');
+export const DUONG_DAN_ENV = join(homedir(), '.config/tsumind/app-la-ban-khoa.env');
 export const VONG_PBKDF2 = 200000;
 
+/** 16 hex đầu SHA-256 của SPKI, cùng cách tính `kid` trong tiêu đề bản sao lưu. */
+export const kidSpki = (der) => createHash('sha256').update(der).digest('hex').slice(0, 16);
+
+/** Cụm rỗng vẫn "mã hoá" được bằng openssl nhưng không bảo vệ gì. */
+function duDai(giaTri, bien) {
+  if (giaTri.length < 16) throw new Error(`${bien} rỗng hoặc ngắn hơn 16 ký tự`);
+  return giaTri;
+}
+
 /** Đọc một biến từ môi trường, nếu thiếu thì từ tệp KEY=VALUE (không in, không đặt vào process.env). */
-export function docPassphrase(bien, tep = TEP_PASSPHRASE) {
-  if (process.env[bien]) return process.env[bien];
+export function docPassphrase(bien, tep = DUONG_DAN_ENV) {
+  if (process.env[bien]) return duDai(process.env[bien], bien);
   if (!existsSync(tep)) throw new Error(`Thiếu passphrase ${bien} (biến môi trường hoặc ${tep})`);
   kiemQuyen(tep);
   for (const dong of readFileSync(tep, 'utf8').split('\n')) {
     const m = /^\s*([A-Z0-9_]+)\s*=\s*(?:'([^']*)'|"([^"]*)"|(\S*))\s*$/.exec(dong);
-    if (m && m[1] === bien) return m[2] ?? m[3] ?? m[4];
+    if (m && m[1] === bien) return duDai(m[2] ?? m[3] ?? m[4], bien);
   }
   throw new Error(`Tệp ${tep} không có ${bien}`);
 }
