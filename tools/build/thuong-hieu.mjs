@@ -28,11 +28,7 @@ const DPI = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 const NHAN = {
   dev: { chu: 'DEV', mau: MAU.coral },
   staging: { chu: 'STG', mau: '#FFB300' },
-  pro: { chu: 'PRO', mau: tokens.color.light.success },
   // Biểu tượng sản phẩm Play (M1a, Q55): mỗi gói một ảnh riêng (Play yêu cầu), cùng viên nhãn xanh lá của Pro.
-  'pro-thang': { chu: 'THÁNG', mau: tokens.color.light.success },
-  'pro-nam': { chu: 'NĂM', mau: tokens.color.light.success },
-  'pro-vinh-vien': { chu: 'VĨNH VIỄN', mau: tokens.color.light.success },
 };
 
 /** PNG RGB không kênh alpha (App Store từ chối icon 1024 có alpha). Ảnh phải phủ kín nền. */
@@ -136,8 +132,7 @@ function xuatLogo() {
 }
 
 function xuatAndroid() {
-  // M2: app_pro dùng chung adaptive XML / nền / monochrome / splash / icon DEV-STG; xuatPro ghi đè icon main bằng bản Pro.
-  for (const res of ['app/android/app/src', 'app_pro/android/app/src']) xuatAndroidVao(res);
+  xuatAndroidVao('app/android/app/src');
   ghi('design/store/play-icon-512.png', pngKhongAlpha(iconKin(512), 512));
 }
 
@@ -285,53 +280,6 @@ function xuatOg() {
   ghi('design/store/og-1200x630.png', png(og, 1200));
 }
 
-/**
- * App "La bàn Pro" (M2, Q56): icon riêng để người dùng phân biệt bản không quảng cáo, ghi thẳng vào
- * `app_pro/android/app/src/main/res` (adaptive XML + nền + monochrome giống bản miễn phí - xuatAndroid chép). Flavor dev /
- * staging của app Pro giữ nhãn DEV / STG như bản miễn phí.
- */
-function xuatPro() {
-  const res = 'app_pro/android/app/src/main/res';
-  for (const [thuMuc, k] of Object.entries(DPI)) {
-    ghi(`${res}/mipmap-${thuMuc}/ic_launcher_foreground.png`, png(tienCanh('pro'), 108 * k));
-    ghi(`${res}/mipmap-${thuMuc}/ic_launcher.png`, png(iconLegacy(false, 'pro'), 48 * k));
-    ghi(`${res}/mipmap-${thuMuc}/ic_launcher_round.png`, png(iconLegacy(true, 'pro'), 48 * k));
-  }
-  ghi('design/logo/pro/bieu-tuong-pro-1024.png', pngKhongAlpha(iconKin(1024, 'pro'), 1024));
-  ghi('design/store/pro/play-icon-512.png', pngKhongAlpha(iconKin(512, 'pro'), 512));
-}
-
-/** Biểu tượng sản phẩm trong Play Console (PNG 32 bit RGBA - Play yêu cầu, 512, 1:1): design/store/san-pham/<mã sản phẩm>.png. */
-function xuatSanPham() {
-  for (const [flavor, ma] of [['pro-thang', 'pro_thang'], ['pro-nam', 'pro_nam'], ['pro-vinh-vien', 'pro_tron_doi']]) {
-    ghi(`design/store/san-pham/${ma}.png`, png(iconKin(512, flavor), 512));
-  }
-  // Play Console ghi "Đừng chèn văn bản" vào biểu tượng sản phẩm: bản thay thế không chữ - phân biệt gói bằng số chấm
-  // trắng trong viên nhãn xanh lá (1 tháng · 2 năm · 3 vĩnh viễn), cùng kích thước / vị trí viên nhãn có chữ.
-  for (const [soCham, ma] of [[1, 'pro_thang'], [2, 'pro_nam'], [3, 'pro_tron_doi']]) {
-    ghi(`design/store/san-pham/khong-chu/${ma}.png`, png(iconKhongChu(512, soCham), 512));
-  }
-}
-
-/** Icon kín nền + viên nhãn xanh lá chứa `soCham` chấm trắng, không ký tự nào (biểu tượng sản phẩm Play). */
-function iconKhongChu(hop, soCham) {
-  const cao = hop * 0.15;
-  const cy = hop * 0.8;
-  const rong = cao * 2.5;
-  const r = cao * 0.2;
-  const buoc = r * 3;
-  const x0 = hop / 2 - ((soCham - 1) * buoc) / 2;
-  const cham = Array.from({ length: soCham }, (_, i) => `<circle cx="${x0 + i * buoc}" cy="${cy}" r="${r}" fill="#FFFFFF"/>`).join('');
-  return svg(
-    hop,
-    hop,
-    nenGradient('n', hop, hop) +
-      datGiua(hop, hop * 0.68, hinh({ id: 'i' })) +
-      `<rect x="${(hop - rong) / 2}" y="${cy - cao / 2}" width="${rong}" height="${cao}" rx="${cao / 2}" fill="${tokens.color.light.success}" stroke="#FFFFFF" stroke-width="${cao * 0.08}"/>` +
-      cham,
-  );
-}
-
 /** Ảnh xem trước icon trên launcher: 3 nền (sáng, tối, ảnh) x mặt nạ tròn / squircle / themed + bản dev, stg, Pro. */
 function xuatXemTruoc() {
   const NEN = [
@@ -375,7 +323,6 @@ function xuatXemTruoc() {
     o.push(o1(3, `<g clip-path="url(#tron)"><rect width="108" height="108" fill="#D6E3FF"/>${mono}</g>`, 'Themed (A13+)'));
     o.push(o1(4, `<g clip-path="url(#tron)">${tienDich('dev')}</g>`, 'Flavor dev'));
     o.push(o1(5, `<g clip-path="url(#tron)">${tienDich('staging')}</g>`, 'Flavor staging'));
-    o.push(o1(6, `<g clip-path="url(#tron)">${tienDich('pro')}</g>`, 'La bàn Pro'));
     o.push('</svg>');
   });
   ghi('design/logo/xem-truoc-launcher.png', png(svg(W, NEN.length * HANG, o.join('')), W));
@@ -390,7 +337,5 @@ if (process.argv.join(' ').includes('--chi og')) {
   xuatIos();
   xuatWeb();
   xuatXemTruoc();
-  xuatPro();
-  xuatSanPham();
 }
 console.log(`ghi logo, icon Android/iOS, splash, favicon/OG, xem trước launcher (wordmark rộng ${Math.round(wordmark(100).rong)})`);

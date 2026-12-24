@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build AAB prod cho Google Play (R2): ./tools/build/build-aab.sh [--pro] [--khong-build]
-#   --pro: app "La bàn Pro" (app_pro/, M2 - Q56, Q65) -> build/phat-hanh/pro/<pb>/la-ban-pro-<pb>.aab. Mọi AAB đều kiểm KHÔNG có quảng cáo (Q69).
+# Build AAB prod cho Google Play (R2): ./tools/build/build-aab.sh [--khong-build]
+#   Mọi AAB đều kiểm KHÔNG có quảng cáo (Q69), không quyền thanh toán (ADR-0003).
 #   1. flutter build appbundle prod release --obfuscate --split-debug-info (3 ABI - Play tự tách theo máy)
 #   2. jarsigner verify + so chứng chỉ với khoá upload ngoài repo (QUYET_DINH Q34: Play App Signing dùng CHÍNH khoá này)
 #   3. quyền trong manifest đã gộp phải khớp docs/store/data-safety.md mục 1
@@ -13,7 +13,7 @@ BUILD=1
 APP=app
 TEN_TEP=la-ban
 for a in "$@"; do
-  case "$a" in --khong-build) BUILD=0 ;; --pro) APP=app_pro; TEN_TEP=la-ban-pro ;; *) echo "tham số lạ: $a" >&2; exit 2 ;; esac
+  case "$a" in --khong-build) BUILD=0 ;; *) echo "tham số lạ: $a" >&2; exit 2 ;; esac
 done
 
 KHOA_DIR="$HOME/.config/la-ban/android"
@@ -26,9 +26,8 @@ BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
 
 DONG=$(grep -E '^version:' "$APP/pubspec.yaml" | awk '{print $2}')
 TEN="${DONG%%+*}"
-PHU=""; [ "$APP" = app_pro ] && PHU="pro/"
-RA="$GOC/build/phat-hanh/$PHU$TEN"
-SYM="$KHOA_DIR/symbols/$PHU$TEN/aab"
+RA="$GOC/build/phat-hanh/$TEN"
+SYM="$KHOA_DIR/symbols/$TEN/aab"
 AAB="$GOC/$APP/build/app/outputs/bundle/prodRelease/app-prod-release.aab"
 mkdir -p "$RA" "$SYM"
 
@@ -64,15 +63,15 @@ bt() { java -cp "$CP" com.android.tools.build.bundletool.BundleToolMain "$@"; }
 
 QUYEN=$(bt dump manifest --bundle "$AAB" | sed -n 's/.*uses-permission[^>]*android:name="\([^"]*\)".*/\1/p' | sort -u)
 echo "Quyền: $(echo $QUYEN)"
-DS=docs/store/data-safety.md; [ "$APP" = app_pro ] && DS=docs/store/data-safety-pro.md
+DS=docs/store/data-safety.md
 for q in $QUYEN; do
   grep -q "\`${q##*.}\`" "$DS" || { echo "Quyền $q chưa khai ở $DS" >&2; exit 1; }
 done
-# M2b: app Pro không bán trong app -> không được còn quyền BILLING (đã gỡ ở manifest app_pro).
-if [ "$APP" = app_pro ] && printf '%s\n' $QUYEN | grep -qx 'com.android.vending.BILLING'; then echo "AAB Pro còn quyền BILLING" >&2; exit 1; fi
+# ADR-0003: app không bán gì -> không được còn quyền BILLING.
+if printf '%s\n' $QUYEN | grep -qx 'com.android.vending.BILLING'; then echo "AAB còn quyền BILLING" >&2; exit 1; fi
 
 TAM=$(mktemp -d); trap 'rm -rf "$TAM"' EXIT
-# Q69 (T4, PRODUCT_POLICY mục 3): KHÔNG app nào (miễn phí lẫn Pro) chứa SDK quảng cáo / Advertising ID.
+# Q69 (T4, PRODUCT_POLICY mục 3): app KHÔNG chứa SDK quảng cáo / Advertising ID.
 (cd "$TAM" && unzip -qo "$AAB" 'base/dex/*' 'base/manifest/*')
 if grep -qaE 'com/google/android/gms/ads|com/applovin|com/unity3d/ads|com/facebook/ads|com/ironsource' "$TAM"/base/dex/*.dex; then
   echo "AAB $TEN có lớp SDK quảng cáo" >&2; exit 1

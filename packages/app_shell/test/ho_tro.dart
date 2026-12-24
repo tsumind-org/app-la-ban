@@ -94,15 +94,7 @@ Widget appThu({
 
 /// Cấu hình bản miễn phí cho test (M2: `LaBanApp` / `dungApp` nhận
 /// `CauHinhSanPham`).
-const cauHinhThuDev = CauHinhSanPham(
-  flavor: Flavor.dev,
-  loai: LoaiApp.mienPhi,
-  phienBan: '0.1.0+1',
-);
+const cauHinhThuDev = CauHinhSanPham(flavor: Flavor.dev, phienBan: '0.1.0+1');
 
 /// Như [cauHinhThuDev] nhưng flavor prod.
-const cauHinhThuProd = CauHinhSanPham(
-  flavor: Flavor.prod,
-  loai: LoaiApp.mienPhi,
-  phienBan: '0.1.0+1',
-);
+const cauHinhThuProd = CauHinhSanPham(flavor: Flavor.prod, phienBan: '0.1.0+1');

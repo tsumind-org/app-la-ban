@@ -1,11 +1,10 @@
 import 'dart:async';
-import 'dart:io' show Platform;
+import 'dart:io' show File, FileSystemException;
 
 import 'package:app_shell/src/app.dart';
 import 'package:app_shell/src/ar.dart';
 import 'package:app_shell/src/ban_do.dart';
 import 'package:app_shell/src/bao_loi.dart';
-import 'package:app_shell/src/chuyen_pro.dart';
 import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/diem.dart';
 import 'package:app_shell/src/dinh_danh.dart';
@@ -15,7 +14,6 @@ import 'package:app_shell/src/lam_cung.dart';
 import 'package:app_shell/src/luu_tru.dart';
 import 'package:app_shell/src/phat_trien.dart';
 import 'package:app_shell/src/phien_ban.dart';
-import 'package:app_shell/src/pro.dart';
 import 'package:app_shell/src/rieng_tu.dart';
 import 'package:compass_feature/compass_feature.dart';
 import 'package:design_system/design_system.dart';
@@ -62,7 +60,10 @@ Future<Widget> dungApp(
   } on Object {
     kho = null;
   }
-  if (kho != null) theoDoiOnDinh(kho.danhDauOnDinh);
+  if (kho != null) {
+    theoDoiOnDinh(kho.danhDauOnDinh);
+    await xoaQuyenLoiCu(kho.thuMuc);
+  }
   final kenh = kho != null && dinhDanh ? KenhApp.tao(flavor, kho) : null;
   final dv = kho != null && kenh != null
       ? taoDichVuDinhDanh(kho, kenh.apiGhim)
@@ -98,16 +99,6 @@ Future<Widget> dungApp(
   if (rasp != null) {
     batDauRasp(rasp, cauHinh.goi, cong!, dinhDanh: dv, kenh: kenh);
   }
-  // M1a bước 2: quyền lợi Pro + Play Billing (Android) - server quyết (Q55).
-  final pro = kho != null && dv != null && Platform.isAndroid
-      ? taoDichVuQuyenLoi(
-          cauHinh: cauHinh,
-          kho: kho,
-          dinhDanh: dv,
-          kenh: kenh!,
-          cong: cong!,
-        )
-      : null;
   return ProviderScope(
     overrides: [
       khoLuuTruProvider.overrideWithValue(kho),
@@ -115,7 +106,6 @@ Future<Widget> dungApp(
       kenhProvider.overrideWithValue(kenh),
       giamSatPhatTrienProvider.overrideWithValue(phatTrien),
       banProdProvider.overrideWithValue(flavor == Flavor.prod),
-      cauHinhSanPhamProvider.overrideWithValue(cauHinh),
       dichVuRaspProvider.overrideWithValue(rasp),
       congTrucTuyenProvider.overrideWithValue(cong),
       // R3b: vị trí giả (Location.isMock) -> tín hiệu MOCK_LOCATION, chỉ báo.
@@ -139,21 +129,18 @@ Future<Widget> dungApp(
       ...noiBanDo(flavor),
       ...noiAr(),
       ...noiRiengTu(kho),
-      // M2b: kênh chuyển dữ liệu bản miễn phí <-> Pro (chỉ Android).
-      if (Platform.isAndroid)
-        nenTangChuyenProProvider.overrideWithValue(
-          const NenTangChuyenProKenh(),
-        ),
-      ...noiPro(
-        pro,
-        cauHinh,
-        dv,
-        lamMoi: kenh == null
-            ? null
-            : () => kenh.lamMoi(dv, phatTrien: phatTrien?.hienTai),
-      ),
       ...ghiDeThem,
     ],
     child: LaBanApp(cauHinh: cauHinh),
   );
+}
+
+/// Xoá tệp quyền lợi của gói Pro đã bỏ (ADR-0003). Không có tệp hay không xoá
+/// được -> bỏ qua, app chạy tiếp.
+Future<void> xoaQuyenLoiCu(String thuMuc) async {
+  try {
+    await File('$thuMuc/quyen_loi.json').delete();
+  } on FileSystemException {
+    return;
+  }
 }

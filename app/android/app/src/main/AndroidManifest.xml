@@ -81,8 +81,6 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
-        <!-- M2b: nhìn thấy đúng MỘT gói app kia (Android 11+ package visibility). -->
-        <package android:name="${goiKia}" />
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

@@ -204,7 +204,7 @@ const vi: NoiDung = {
     trangThaiLoTrinh: { xong: 'Hoàn thành', dang: 'Đang làm', sau: 'Kế hoạch' },
     hoiDapTieuDe: 'Câu hỏi thường gặp',
     hoiDap: [
-      { tieuDe: 'Ứng dụng có miễn phí không?', noiDung: 'Có. La bàn miễn phí và không bao giờ có quảng cáo. Sau khi phát hành chính thức có thể có gói Pro tuỳ chọn và nút Ủng hộ; các tính năng la bàn cơ bản luôn miễn phí.' },
+      { tieuDe: 'Ứng dụng có miễn phí không?', noiDung: 'Có. La bàn miễn phí và không bao giờ có quảng cáo. Không có gói trả tiền.' },
       { tieuDe: 'Vì sao chưa có trên Google Play?', noiDung: 'Ứng dụng đang ở giai đoạn thử nghiệm. Bạn có thể tải APK trực tiếp từ trang này; khi lên Google Play, bản trên Play dùng cùng chữ ký nên cập nhật đè lên được.' },
       { tieuDe: 'Khi nào có bản iPhone?', noiDung: 'Dự kiến đầu năm 2027. Chúng tôi ưu tiên hoàn thiện Android trước.' },
       { tieuDe: 'Cài APK ngoài Google Play có an toàn không?', noiDung: 'Chỉ tải từ compass.tsudev.com hoặc trang phát hành GitHub chính thức. Mỗi bản có mã SHA-256 và chữ ký số cố định để bạn tự kiểm.' },
@@ -440,7 +440,7 @@ const en: NoiDung = {
     trangThaiLoTrinh: { xong: 'Done', dang: 'In progress', sau: 'Planned' },
     hoiDapTieuDe: 'Frequently asked questions',
     hoiDap: [
-      { tieuDe: 'Is it free?', noiDung: 'Yes. Compass is free and will never show ads. After launch there may be an optional Pro plan and a Support button; core compass features stay free.' },
+      { tieuDe: 'Is it free?', noiDung: 'Yes. Compass is free and will never show ads. There is no paid plan.' },
       { tieuDe: 'Why is it not on Google Play yet?', noiDung: 'The app is in beta. You can download the APK here; the Play version will use the same signature, so it updates in place.' },
       { tieuDe: 'When is the iPhone version coming?', noiDung: 'Planned for early 2027. Android comes first.' },
       { tieuDe: 'Is installing an APK outside Google Play safe?', noiDung: 'Only download from compass.tsudev.com or the official GitHub release page. Every build has a SHA-256 checksum and a fixed signing certificate you can verify.' },
