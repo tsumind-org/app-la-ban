@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:compass_feature/src/domain/noi_suy_goc.dart';
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 

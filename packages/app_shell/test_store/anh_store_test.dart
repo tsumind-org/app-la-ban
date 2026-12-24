@@ -7,6 +7,7 @@ import 'package:app_shell/src/app.dart';
 import 'package:app_shell/src/diem.dart';
 import 'package:app_shell/src/flavor.dart';
 import 'package:compass_feature/compass_feature.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

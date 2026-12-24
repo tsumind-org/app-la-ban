@@ -3,6 +3,7 @@ import 'package:app_shell/src/luu_tru.dart';
 import 'package:ar_feature/ar_feature.dart';
 import 'package:compass_feature/compass_feature.dart';
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;

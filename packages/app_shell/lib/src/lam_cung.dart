@@ -10,6 +10,7 @@ import 'package:app_shell/src/phat_trien.dart';
 import 'package:app_shell/src/phien_ban.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

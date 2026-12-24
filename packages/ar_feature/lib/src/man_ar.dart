@@ -4,6 +4,7 @@ import 'package:ar_feature/src/domain/chieu_ar.dart';
 import 'package:ar_feature/src/du_lieu/camera_ar.dart';
 import 'package:ar_feature/src/providers.dart';
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
