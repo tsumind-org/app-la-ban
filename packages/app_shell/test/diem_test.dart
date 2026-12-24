@@ -5,6 +5,7 @@ import 'package:app_shell/src/gioi_thieu.dart';
 import 'package:app_shell/src/khoi_dong.dart';
 import 'package:app_shell/src/phien_ban.dart';
 import 'package:app_shell/src/router.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -71,6 +72,16 @@ void main() {
     // Drift dọn stream query bằng timer 0 s sau khi huỷ nghe (bất đồng bộ).
     for (var i = 0; i < 3; i++) {
       await tester.pump(const Duration(milliseconds: 10));
+    }
+    // TepJson.ghi chạy bất đồng bộ (ghi `.tam` rồi đổi tên): chờ hết tệp `.tam`
+    // qua ba lượt liền rồi tearDown mới xoá thư mục, không thì xoá trượt.
+    for (var yen = 0, luot = 0; yen < 3 && luot < 100; luot++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+      final conGhi = tm.listSync().any((t) => t.path.endsWith('.tam'));
+      yen = conGhi ? 0 : yen + 1;
     }
   }
 

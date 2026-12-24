@@ -25,7 +25,7 @@ Kế thừa từ repo anh em (ban-do-3d / ubnd) - áp dụng vì cùng hạ tầ
   nối); Samsung tự tắt Gỡ lỗi không dây sau vài phút / khi Wi-Fi nối lại. Ổn định hơn: cáp USB + `adb.exe` của Windows
   (`/mnt/c/Users/<u>/AppData/Local/Android/Sdk/platform-tools/adb.exe`, cài APK từ đường dẫn Windows). Cài usbipd-win /
   mở adb server ra mạng (`-a`) bị chặn quyền - đừng thử. (A3)
-- NODE 24: repo dùng Node 24 (`.nvmrc`); mặc định máy là Node 20 cho repo khác. Astro 7 / vitest 5 / vite 8 KHÔNG chạy trên 20.
+- NODE 24: repo dùng Node 26 (`.nvmrc`); mặc định máy là Node 20 cho repo khác. Astro 7 / vitest 5 / vite 8 KHÔNG chạy trên 20.
   Luôn `nvm use` (cong.sh và hook tự làm). (N0, 28/10/2026)
 - NPM AUDIT 400: npm 10 gọi endpoint audit cũ đã ngừng -> lỗi 400. npm 11 (đi kèm Node 24) chạy được. (N0)
 - NPM INSTALL-SCRIPTS: npm 11 chặn postinstall; `esbuild`, `workerd` đã approve theo ĐÚNG phiên bản trong `allowScripts`

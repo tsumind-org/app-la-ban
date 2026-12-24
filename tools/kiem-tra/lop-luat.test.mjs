@@ -93,25 +93,23 @@ test('lib/ không được import gói chỉ có ở dev_dependencies', () => {
 test('Q69: không gói / app nào phụ thuộc quảng cáo - kể cả app miễn phí và dev_dependencies', () => {
   const sach = kiemLop({
     core: goi(),
-    quyen_loi: goi(['core']),
-    app_shell: goi(['quyen_loi']),
+    network: goi(['core']),
+    app_shell: goi(['network']),
     la_ban: goi(['app_shell']),
-    la_ban_pro: goi(['app_shell']),
   });
   assert.deepEqual(sach, []);
   const loi = kiemLop({
     core: goi(),
-    quyen_loi: goi(['core', 'google_mobile_ads']),
-    app_shell: goi(['quyen_loi']),
+    network: goi(['core', 'google_mobile_ads']),
+    app_shell: goi(['network'], [], ['unity_ads_plugin']),
     la_ban: goi(['app_shell', 'quang_cao']),
-    la_ban_pro: goi(['app_shell'], [], ['unity_ads_plugin']),
   });
   assert.deepEqual(
     loi.filter((l) => l.includes('quảng cáo')),
     [
-      'quyen_loi: không được phụ thuộc quảng cáo (google_mobile_ads) - Q69',
+      'network: không được phụ thuộc quảng cáo (google_mobile_ads) - Q69',
+      'app_shell: không được phụ thuộc quảng cáo (unity_ads_plugin) - Q69',
       'la_ban: không được phụ thuộc quảng cáo (quang_cao) - Q69',
-      'la_ban_pro: không được phụ thuộc quảng cáo (unity_ads_plugin) - Q69',
     ],
   );
 });

@@ -25,6 +25,7 @@ import {
   giaiMaTokenQl,
   goiBanTrongApp,
   kidJwt,
+  kidKhoaQl,
   kiemJwtGoogle,
   LoiJwtGoogle,
   maHoaToken,
@@ -50,6 +51,11 @@ function canDb(env: Env): D1Database {
 function canKhoa(env: Env): string {
   if (!env.KHOA_QUYEN_LOI) throw new LoiApi(503, 'chua-cau-hinh', { thieu: 'KHOA_QUYEN_LOI' });
   return env.KHOA_QUYEN_LOI;
+}
+
+/** [khoá hiện tại, khoá cũ...] - khoá cũ (KHOA_QUYEN_LOI_CU) chỉ để giải mã khi đang xoay (XK2). */
+function dsKhoaGiaiMa(env: Env): string[] {
+  return [canKhoa(env), ...tachDs(env.KHOA_QUYEN_LOI_CU)];
 }
 
 function thietBiToiDa(env: Env): number {
@@ -367,7 +373,7 @@ export async function quetQuyenLoi(env: Env, bayGio = Date.now()): Promise<Recor
     .bind(bayGio + NGAY_MS)
     .all<{ id: string; package_name: string; product_id: string; token_enc: string }>();
   for (const d of results) {
-    const token = await giaiMaTokenQl(env.KHOA_QUYEN_LOI, d.token_enc);
+    const token = await giaiMaTokenQl(dsKhoaGiaiMa(env), d.token_enc);
     if (!token) {
       kq.loi.push(`giai-ma:${d.id}`);
       continue;
@@ -386,4 +392,57 @@ export async function quetQuyenLoi(env: Env, bayGio = Date.now()): Promise<Recor
     }
   }
   return kq;
+}
+
+/** XK2: số trang tối đa mỗi lượt cron. Mỗi trang 2 truy vấn (đọc + một batch) nên cả lượt <= 11, còn chỗ cho việc khác cùng lượt (D1 gói Free: 50). */
+const TRANG_TOI_DA = 5;
+
+/**
+ * XK2 - cron hằng ngày: mã hoá lại bản mã purchase token chưa thuộc khoá hiện tại (v1 hoặc v2 của khoá cũ). Duyệt theo id nên
+ * dòng hỏng không chiếm chỗ dòng tốt phía sau; mỗi trang `coTrang` dòng, ghi bằng một `batch`.
+ * - `khongGiaiMa`: dòng không giải được bằng khoá nào - chỉ đếm, không sửa, không xoá (cần người xem).
+ * - `conLai`: số dòng chưa thuộc khoá hiện tại sau lượt này (gồm cả dòng hỏng).
+ * - `quetHet`: lượt này đã đi hết bảng. Chỉ gỡ KHOA_QUYEN_LOI_CU khi `quetHet` và `conLai` = 0.
+ *   Còn dòng không giải được thì có thể do khoá cũ đặt SAI, không phải dòng hỏng: theo runbook `xoay-khoa.md`.
+ * - `kidKhoaCu`: mã nhận dạng (không phải bí mật) của khoá cũ đang đặt, để đối chiếu với khoá cũ đã lưu.
+ */
+export async function maHoaLaiQuyenLoi(env: Env, coTrang = 200): Promise<Record<string, unknown>> {
+  const db = env.DB;
+  if (!db || !env.KHOA_QUYEN_LOI) return { boQua: 'chua-cau-hinh' };
+  const khoa = env.KHOA_QUYEN_LOI;
+  const tienTo = `v2.${await kidKhoaQl(khoa)}.`;
+  const dsKhoa = dsKhoaGiaiMa(env);
+  const dsCu = tachDs(env.KHOA_QUYEN_LOI_CU);
+  // Khoá cũ sai định dạng (dán nhầm) không được làm hỏng cả lượt cron: báo 'sai-dinh-dang' thay cho kid.
+  const kidKhoaCu = await Promise.all(dsCu.map((k) => kidKhoaQl(k).catch(() => 'sai-dinh-dang')));
+  let daMaHoaLai = 0;
+  let khongGiaiMa = 0;
+  let quetHet = false;
+  let sauId = '';
+  for (let trang = 0; trang < TRANG_TOI_DA && !quetHet; trang++) {
+    const { results } = await db
+      .prepare('SELECT id, token_enc FROM quyen_loi WHERE id > ? AND token_enc IS NOT NULL AND substr(token_enc, 1, ?) <> ? ORDER BY id LIMIT ?')
+      .bind(sauId, tienTo.length, tienTo, coTrang)
+      .all<{ id: string; token_enc: string }>();
+    quetHet = results.length < coTrang;
+    sauId = results.at(-1)?.id ?? sauId;
+    const lenh: D1PreparedStatement[] = [];
+    for (const d of results) {
+      const token = await giaiMaTokenQl(dsKhoa, d.token_enc);
+      if (token === null) {
+        khongGiaiMa++;
+        continue;
+      }
+      // So lại bản mã cũ: app hoặc RTDN vừa ghi token mới thì không đè.
+      lenh.push(
+        db.prepare('UPDATE quyen_loi SET token_enc = ? WHERE id = ? AND token_enc = ?').bind(await maHoaToken(khoa, token), d.id, d.token_enc),
+      );
+    }
+    if (lenh.length) for (const r of await db.batch(lenh)) if (r.meta.changes) daMaHoaLai++;
+  }
+  const dem = await db
+    .prepare('SELECT count(*) AS n FROM quyen_loi WHERE token_enc IS NOT NULL AND substr(token_enc, 1, ?) <> ?')
+    .bind(tienTo.length, tienTo)
+    .first<{ n: number }>();
+  return { daMaHoaLai, khongGiaiMa, conLai: dem?.n ?? 0, quetHet, coKhoaCu: dsCu.length > 0, kidKhoaCu };
 }

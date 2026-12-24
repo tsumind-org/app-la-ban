@@ -1,5 +1,5 @@
 name: app_shell
-description: Vỏ app La bàn dùng chung cho bản miễn phí (app/) và La bàn Pro (app_pro/) - M2, QUYET_DINH Q56.
+description: Vỏ app La bàn (entry, DI, router, theme) cho app/.
 publish_to: none
 resolution: workspace
 
@@ -21,7 +21,6 @@ dependencies:
   location_feature:
   map_feature:
   network:
-  quyen_loi:
   security_sdk:
   settings_feature:
   storage:

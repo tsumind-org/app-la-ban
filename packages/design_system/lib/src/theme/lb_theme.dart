@@ -1,4 +1,5 @@
 import 'package:design_system/src/tokens/tokens.g.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 
 /// Token không có chỗ trong [ThemeData] (bóng, kính, đủ bộ màu) - lấy bằng

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:app_shell/src/flavor.dart';
+import 'package:app_shell/src/khoi_dong.dart';
 import 'package:app_shell/src/router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,18 +27,24 @@ void main() {
     });
   });
 
-  test('gói + tên launcher theo sản phẩm x flavor (M2)', () {
-    CauHinhSanPham c(Flavor f, LoaiApp s) =>
-        CauHinhSanPham(flavor: f, loai: s, phienBan: '0.0.0+1');
-    expect(c(Flavor.dev, LoaiApp.mienPhi).appName, 'La bàn DEV');
-    expect(c(Flavor.staging, LoaiApp.mienPhi).appName, 'La bàn STG');
-    expect(c(Flavor.prod, LoaiApp.mienPhi).appName, 'La bàn');
-    expect(c(Flavor.prod, LoaiApp.mienPhi).goi, 'com.tsudev.laban');
-    expect(c(Flavor.dev, LoaiApp.mienPhi).goi, 'com.tsudev.laban.dev');
-    expect(c(Flavor.prod, LoaiApp.pro).goi, 'com.tsudev.laban.pro');
-    expect(c(Flavor.staging, LoaiApp.pro).goi, 'com.tsudev.laban.pro.stg');
-    expect(c(Flavor.dev, LoaiApp.pro).appName, 'La bàn Pro DEV');
-    expect(c(Flavor.prod, LoaiApp.pro).appName, 'La bàn Pro');
-    expect(c(Flavor.prod, LoaiApp.pro).laPro, isTrue);
+  test('gói + tên launcher theo flavor', () {
+    CauHinhSanPham c(Flavor f) =>
+        CauHinhSanPham(flavor: f, phienBan: '0.0.0+1');
+    expect(c(Flavor.dev).appName, 'La bàn DEV');
+    expect(c(Flavor.staging).appName, 'La bàn STG');
+    expect(c(Flavor.prod).appName, 'La bàn');
+    expect(c(Flavor.prod).goi, 'com.tsudev.laban');
+    expect(c(Flavor.dev).goi, 'com.tsudev.laban.dev');
+  });
+
+  test('tệp quyền lợi của gói Pro cũ bị xoá, chạy lại vô hại', () async {
+    final thuMuc = Directory.systemTemp.createTempSync('laban-ql');
+    addTearDown(() => thuMuc.deleteSync(recursive: true));
+    final cu = File('${thuMuc.path}/quyen_loi.json')..writeAsStringSync('{}');
+    final khac = File('${thuMuc.path}/cai_dat.json')..writeAsStringSync('{}');
+    await xoaQuyenLoiCu(thuMuc.path);
+    await xoaQuyenLoiCu(thuMuc.path);
+    expect(cu.existsSync(), isFalse);
+    expect(khac.existsSync(), isTrue);
   });
 }

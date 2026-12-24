@@ -1,10 +1,10 @@
 import 'package:app_shell/src/cap_nhat.dart';
-import 'package:app_shell/src/chuyen_pro.dart';
 import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/flavor.dart';
 import 'package:app_shell/src/lam_cung.dart';
 import 'package:app_shell/src/router.dart';
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +17,7 @@ import 'package:settings_feature/settings_feature.dart';
 class LaBanApp extends ConsumerWidget {
   const new({required this.cauHinh, super.key});
 
-  /// Môi trường + sản phẩm (miễn phí / Pro) đang chạy.
+  /// Môi trường + phiên bản đang chạy.
   final CauHinhSanPham cauHinh;
 
   @override
@@ -32,23 +32,15 @@ class LaBanApp extends ConsumerWidget {
     );
     return MaterialApp.router(
       onGenerateTitle: (c) => switch (cauHinh) {
-        CauHinhSanPham(flavor: Flavor.prod, laPro: false) => c.l10n.appTitle,
-        CauHinhSanPham(flavor: Flavor.prod, laPro: true) => c.l10n.appTitlePro,
+        CauHinhSanPham(flavor: Flavor.prod) => c.l10n.appTitle,
         _ => cauHinh.appName,
       },
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
       // Khoá / hạn chế theo Risk Level (S4) rồi cập nhật bắt buộc /
       // khuyến nghị (S3) phủ trên mọi màn.
-      // M2b: yêu cầu chuyển dữ liệu từ app kia đẩy màn lên navigator gốc.
-      builder: (_, child) => KhungRuiRo(
-        child: KhungCapNhat(
-          child: KhungChuyenPro(
-            dieuHuong: ref.read(routerProvider).routerDelegate.navigatorKey,
-            child: child ?? const SizedBox(),
-          ),
-        ),
-      ),
+      builder: (_, child) =>
+          KhungRuiRo(child: KhungCapNhat(child: child ?? const SizedBox())),
       theme: LbTheme.light,
       darkTheme: LbTheme.dark,
       themeMode: switch (cheDo) {
@@ -61,8 +53,10 @@ class LaBanApp extends ConsumerWidget {
       localeListResolutionCallback: (ds, _) => LbNgonNgu.chon(ds),
       localizationsDelegates: const [
         LbL10n.delegate,
+        // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
+        // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
         GlobalCupertinoLocalizations.delegate,
       ],
     );

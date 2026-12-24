@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,8 +76,10 @@ Widget khungThu(Widget con, {required OMaTran o}) {
     supportedLocales: LbL10n.supportedLocales,
     localizationsDelegates: const [
       LbL10n.delegate,
+      // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,
+      // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
       GlobalCupertinoLocalizations.delegate,
     ],
     builder: (context, child) => MediaQuery(

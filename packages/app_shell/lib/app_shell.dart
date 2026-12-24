@@ -1,7 +1,6 @@
-/// Vỏ app La bàn dùng chung (M2, QUYET_DINH Q56): entry, DI, router, theme.
-/// `app/` (miễn phí) và `app_pro/` (La bàn Pro) chỉ còn `main` + Android,
-/// gọi `khoiDong` với `CauHinhSanPham` của mình.
+/// Vỏ app La bàn: entry, DI, router, theme.
+/// `app/` chỉ còn `main` + Android, gọi `khoiDong` với `CauHinhSanPham`.
 library;
 
-export 'src/flavor.dart' show CauHinhSanPham, Flavor, LoaiApp;
+export 'src/flavor.dart' show CauHinhSanPham, Flavor;
 export 'src/khoi_dong.dart' show khoiDong;

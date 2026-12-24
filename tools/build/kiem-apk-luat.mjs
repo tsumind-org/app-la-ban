@@ -1,8 +1,8 @@
 // Hàm THUẦN: kiểm APK release theo SEC-APP (APP-01, APP-02, APP-06) từ đầu ra `aapt2 dump xmltree` + danh sách tệp.
 // Dùng bởi tools/build/kiem-apk.mjs (gọi trong phat-hanh-apk.sh trước khi tải lên).
 
-/** Thành phần được phép exported không cần quyền: chỉ màn chính (launcher) của bản miễn phí / Pro. */
-export const EXPORTED_CHO_PHEP = new Set(['com.tsudev.laban.MainActivity', 'com.tsudev.laban.pro.MainActivity']);
+/** Thành phần được phép exported không cần quyền: chỉ màn chính (launcher). */
+export const EXPORTED_CHO_PHEP = new Set(['com.tsudev.laban.MainActivity']);
 
 /** Quyền chỉ hệ thống / adb có (protectionLevel signature|privileged): exported kèm quyền này không mở cho app khác. */
 export const QUYEN_HE_THONG = new Set(['android.permission.DUMP']);
@@ -70,7 +70,7 @@ export function phanTichManifest(xmltree) {
 
 /**
  * Thành phần exported mà app khác KHÔNG chạm được: quyền hệ thống, hoặc quyền `signature` do chính app khai báo (M2b:
- * chuyển dữ liệu sang La bàn Pro - QUYET_DINH Q66). Provider cần cả quyền đọc lẫn ghi (hoặc `permission` chung).
+ * chuyển dữ liệu sang La bàn Pro - QUYET_DINH Q66, đã gỡ ở ADR-0003). Provider cần cả quyền đọc lẫn ghi (hoặc `permission` chung).
  */
 function duocBaoVe(t, quyenChuKy) {
   const kin = (q) => !!q && (QUYEN_HE_THONG.has(q) || quyenChuKy.has(q));

@@ -15,7 +15,6 @@ void main() {
 
   test('bản miễn phí: gói com.tsudev.laban, phiên bản của app này', () {
     final c = cauHinhMienPhi(Flavor.prod);
-    expect(c.laPro, isFalse);
     expect(c.goi, 'com.tsudev.laban');
     expect(c.phienBan, phienBanApp);
   });
