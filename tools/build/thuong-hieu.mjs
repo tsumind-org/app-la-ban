@@ -24,11 +24,9 @@ const ghi = (tep, noiDung) => {
 
 const NEN_ICON = ['#FFFFFF', '#DCE9FF'];
 const DPI = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
-// Pro (QUYET_DINH Q56): app trả phí không quảng cáo - cùng kiểu nhãn DEV, viên nhãn xanh lá token success (chữ tối, AA).
 const NHAN = {
   dev: { chu: 'DEV', mau: MAU.coral },
   staging: { chu: 'STG', mau: '#FFB300' },
-  // Biểu tượng sản phẩm Play (M1a, Q55): mỗi gói một ảnh riêng (Play yêu cầu), cùng viên nhãn xanh lá của Pro.
 };
 
 /** PNG RGB không kênh alpha (App Store từ chối icon 1024 có alpha). Ảnh phải phủ kín nền. */
