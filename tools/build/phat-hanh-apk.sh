@@ -89,7 +89,7 @@ const tep = (loai) => {
 };
 process.stdout.write(JSON.stringify({
   phienBan: ten, maPhienBan: Number(ma), ngay: new Date().toISOString(), minSdk: Number(minSdk), chungChiSha256: cert,
-  github: `https://github.com/tsudev-tsudev/app-la-ban/releases/tag/${tag}`, tep: [tep('arm64'), tep('armv7')],
+  github: `https://github.com/tsumind-org/app-la-ban/releases/tag/${tag}`, tep: [tep('arm64'), tep('armv7')],
 }, null, 2) + '\n');
 EOF
 cat "$RA/latest.json"
@@ -120,7 +120,7 @@ done
 echo "✓ CDN đúng SHA-256"
 
 if [ "$GITHUB" = 1 ]; then
-  export GH_TOKEN="${GH_TOKEN:-$(gh auth token --user tsudev-tsudev)}"
+  export GH_TOKEN="${GH_TOKEN:-$(gh auth token --user tsumind-dev)}"
   {
     echo "Bản thử nghiệm Android (APK ký bằng khoá upload TsuDev, chưa qua Google Play)."
     echo

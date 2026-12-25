@@ -165,7 +165,7 @@ void main() {
       expect(u.scheme, 'mailto');
       expect(u.path, thuRiengTu);
       final s = u.toString();
-      expect(s, startsWith('mailto:privacy@tsudev.com?subject='));
+      expect(s, startsWith('mailto:privacy@tsumind.com?subject='));
       expect(s, isNot(contains('+')));
       expect(s, contains('%0A'));
       expect(u.queryParameters['subject'], 'Yêu cầu xoá');

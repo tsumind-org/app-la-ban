@@ -11,7 +11,7 @@ abstract final class LbNgonNgu {
   /// Ngôn ngữ người dùng chọn được (không có [gia]).
   static const hoTro = <Locale>[vi, en];
 
-  /// Chọn ngôn ngữ app khi để "Theo hệ thống": ngôn ngữ đầu tiên trong danh
+  /// Chọn ngôn ngữ app khi để "Hệ thống": ngôn ngữ đầu tiên trong danh
   /// sách ưu tiên của thiết bị mà app hỗ trợ; không khớp ngôn ngữ nào -> en.
   /// [gia] chỉ được chọn khi khớp đúng cả mã vùng (test truyền vào trực tiếp).
   static Locale chon(List<Locale>? thietBi) {

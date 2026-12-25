@@ -126,7 +126,7 @@ void main() {
     expect(c.androidConfig?.signingCertHashes, [
       'zwnnJDvKmrXSnceIu9Mbpx7666t9aVg9mLv8UYSn9r0=',
     ]);
-    expect(c.watcherMail, 'security@tsudev.com');
+    expect(c.watcherMail, 'security@tsumind.com');
   });
 
   group('sự kiện + lọc', () {

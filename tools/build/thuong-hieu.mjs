@@ -274,7 +274,8 @@ function xuatOg() {
       `<text x="600" y="460" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="44" fill="${MAU.chu}">La bàn thông minh - chính xác, riêng tư</text>` +
       `<text x="600" y="516" text-anchor="middle" font-family="Be Vietnam Pro" font-size="30" fill="#475569">Smart Compass for Android &amp; iOS</text>`,
   );
-  ghi('web/landing/public/og.png', png(og, 1200));
+  ghi('web/landing/public/og-image.png', png(og, 1200));
+  ghi('web/landing/public/og.png', png(og, 1200)); // tên cũ, giữ cho liên kết đã chia sẻ
   ghi('design/store/og-1200x630.png', png(og, 1200));
 }
 

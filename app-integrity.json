@@ -26,6 +26,8 @@
     "na": "Nút Cập nhật ngay mở trang tải; cập nhật một chạm làm ở phase CN2 (docs/ke-hoach/KE_HOACH_TONG_THE_LA_BAN.md)"
   },
   "version_raise": {
-    "repo": "tsumind-org/app-la-ban"
+    "repo": "tsumind-org/app-la-ban",
+    "environment": "versions",
+    "workflow": ".github/workflows/kenh-phat-hanh.yml"
   }
 }

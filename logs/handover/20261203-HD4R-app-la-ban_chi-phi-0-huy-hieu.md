@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD4R-app-la-ban (`HD` - phiếu con của `20261203-HD4`, chủ dự án 03/12/2026)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `tsumind-tsudev/app-la-ban` (`~/projects/app-la-ban`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Mục Kế hoạch huy hiệu ở `docs/PLAN.md`.
 - **Ưu tiên / hạn**: vừa - gộp vào cùng đợt với phiếu `HH1-app-la-ban` (hạn 10/12/2026)
 - **Chuẩn**: bộ quy ước `13.5.0` - `docs/CERTIFICATION.md` v1.1.0, ADR-0012 mục 2.8 (trước khi phát hành đọc trên nhánh `hd4-xd4-chi-phi-0-nhan-dien`)
 

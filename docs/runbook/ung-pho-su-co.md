@@ -15,7 +15,7 @@ mô tả, KHÔNG dán dữ liệu cá nhân / bí mật).
 ## 1. Phát hiện
 
 Nguồn: Telegram (cảnh báo rule high / critical; tăng đột biến 5xx / 4xx / từ chối / attestation lỗi / phát lại; việc định kỳ
-lỗi), Trung tâm cảnh báo SOC, Workers Logs (`request_id`), báo cáo qua `security@tsudev.com` (security.txt), trang trạng thái.
+lỗi), Trung tâm cảnh báo SOC, Workers Logs (`request_id`), báo cáo qua `security@tsumind.com` (security.txt), trang trạng thái.
 Đột biến: so khung 5 phút với trung bình 1 giờ trước (`workers/api/src/thuan/dot-bien.ts`, ngưỡng ở `NGUONG`).
 
 ## 2. Cô lập (theo thứ tự nhẹ -> mạnh, đều có audit)
@@ -54,5 +54,5 @@ liên quan quy trình.
 
 ## Liên hệ
 
-- Báo lỗ hổng: `security@tsudev.com` - chính sách `/bao-cao-lo-hong/` (`/en/security/`).
+- Báo lỗ hổng: `security@tsumind.com` - chính sách `/bao-cao-lo-hong/` (`/en/security/`).
 - Cloudflare: dashboard tài khoản `9541f44e...` (KHÔNG dùng OAuth wrangler mặc định - nạp `~/.config/la-ban/cf.env`).

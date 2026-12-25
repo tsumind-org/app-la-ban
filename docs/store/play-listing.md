@@ -10,7 +10,7 @@ Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", 
 | Tên nhà phát triển | TsuDev |
 | Danh mục | Ứng dụng > Công cụ (Tools) |
 | Thẻ | Compass, Navigation, Outdoor |
-| Email liên hệ | contact@tsudev.com |
+| Email liên hệ | contact@tsumind.com |
 | Website | https://compass.tsudev.com |
 | Chính sách quyền riêng tư | https://compass.tsudev.com/quyen-rieng-tu (en: https://compass.tsudev.com/en/privacy) |
 | Quảng cáo | **Không** - vĩnh viễn (Q69: sản phẩm TsuDEV không quảng cáo) |
@@ -59,7 +59,7 @@ RIÊNG TƯ VÀ AN TOÀN
 
 Lưu ý: la bàn điện thoại có thể sai do nhiễu từ hoặc cảm biến. Không dùng làm công cụ định hướng duy nhất trong tình huống nguy hiểm đến tính mạng, hàng hải hay hàng không.
 
-Góp ý: contact@tsudev.com · Báo lỗ hổng bảo mật: security@tsudev.com
+Góp ý: contact@tsumind.com · Báo lỗ hổng bảo mật: security@tsumind.com
 <!-- /listing:vi -->
 
 <!-- listing:en -->
@@ -102,7 +102,7 @@ PRIVATE AND SECURE
 
 Note: phone compasses can be wrong because of magnetic interference or sensor faults. Do not rely on it as your only means of navigation in life-threatening situations, at sea or in aviation.
 
-Feedback: contact@tsudev.com · Security reports: security@tsudev.com
+Feedback: contact@tsumind.com · Security reports: security@tsumind.com
 <!-- /listing:en -->
 
 ## Ghi chú phát hành (Release notes) bản internal đầu tiên

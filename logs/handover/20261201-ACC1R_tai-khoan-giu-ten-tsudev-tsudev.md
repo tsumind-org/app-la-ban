@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261201-ACC1R
 - **Từ**: phiên điều phối `tsumind-standards` (projects-40) - **Đến**: phiên repo `app-la-ban`
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Repo ở `tsumind-org`; không còn dùng tài khoản cũ trong script và runbook.
 - **Nguồn**: bộ quy ước `v10.8.0` - `TSUMIND_MIGRATION.md` mục 0.6.2 (D-19), `GIT_WORKFLOW.md` mục 7; phiếu gốc ACC1 ở repo standards
 
 ## 1. Bối cảnh (đo 30/11-01/12/2026)

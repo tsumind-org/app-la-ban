@@ -7,7 +7,7 @@ gitleaks / osv-scanner / semgrep là ĐỎ. ZAP và MobSF chạy tay theo phase 
 
 ```bash
 mkdir -p ~/tools/bin ~/tools/dl && cd ~/tools/dl
-export GH_TOKEN=$(gh auth token --user tsudev-tsudev)
+export GH_TOKEN=$(gh auth token --user tsumind-dev)
 # gitleaks (so checksum với gitleaks_<ver>_checksums.txt của release)
 GL=$(gh api repos/gitleaks/gitleaks/releases/latest --jq .tag_name)
 curl -sSLo gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/$GL/gitleaks_${GL#v}_linux_x64.tar.gz"

@@ -283,7 +283,7 @@ const VI = {
   daXoa: 'Đã xoá.',
   hienThi: 'Hiển thị',
   giaoDienNhan: 'Giao diện',
-  theoHeThong: 'Theo hệ thống',
+  theoHeThong: 'Hệ thống',
   ngonNguNhan: 'Ngôn ngữ',
   kenhCanhBao: 'Kênh cảnh báo',
   thuTelegram: 'Gửi tin thử Telegram',

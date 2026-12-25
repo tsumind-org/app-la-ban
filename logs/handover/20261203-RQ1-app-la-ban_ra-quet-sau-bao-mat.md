@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1-app-la-ban (`HD` + yêu cầu chủ dự án; phiếu mẹ `20261203-RQ1` ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối `tsudev-standards-87`) - **Đến**: `tsumind-tsudev/app-la-ban` (`~/projects/app-la-ban`)
 - **Thời điểm**: 10:44 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Secret scanning, push protection, Dependabot, báo lỗ hổng riêng tư bật; 0 cảnh báo Dependabot; code scanning còn 5 mục Scorecard về quy trình.
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026; báo về trong 48 giờ (ADR-0011 mục 2.5)
 - **AKB**: `tsudisk#LES-20261203-0154`
 

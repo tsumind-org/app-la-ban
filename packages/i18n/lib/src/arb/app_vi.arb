@@ -22,7 +22,7 @@
   "@settingsLanguage": {"description": "Mục cài đặt ngôn ngữ"},
   "settingsTheme": "Giao diện",
   "@settingsTheme": {"description": "Mục cài đặt sáng / tối"},
-  "optionSystem": "Theo hệ thống",
+  "optionSystem": "Hệ thống",
   "@optionSystem": {"description": "Lựa chọn theo cài đặt của hệ điều hành"},
   "languageVietnamese": "Tiếng Việt",
   "@languageVietnamese": {"description": "Tên tiếng Việt - luôn viết bằng chính ngôn ngữ đó"},

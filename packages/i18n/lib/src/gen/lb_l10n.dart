@@ -164,7 +164,7 @@ abstract class LbL10n {
   /// Lựa chọn theo cài đặt của hệ điều hành
   ///
   /// In vi, this message translates to:
-  /// **'Theo hệ thống'**
+  /// **'Hệ thống'**
   String get optionSystem;
 
   /// Tên tiếng Việt - luôn viết bằng chính ngôn ngữ đó

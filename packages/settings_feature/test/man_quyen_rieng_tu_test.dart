@@ -217,7 +217,7 @@ void main() {
     expect(thu.path, thuRiengTu);
     expect(thu.queryParameters['body'], contains('dv_123'));
     expect(
-      find.text('Không mở được ứng dụng thư - hãy gửi tới privacy@tsudev.com'),
+      find.text('Không mở được ứng dụng thư - hãy gửi tới privacy@tsumind.com'),
       findsOneWidget,
     );
 

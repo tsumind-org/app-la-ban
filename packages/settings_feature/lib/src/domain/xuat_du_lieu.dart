@@ -5,7 +5,7 @@ const dinhDangXuat = 'la-ban-du-lieu-ca-nhan';
 const phienBanDinhDangXuat = 1;
 
 /// Hộp thư nhận yêu cầu về dữ liệu cá nhân (trùng Chính sách quyền riêng tư).
-const thuRiengTu = 'privacy@tsudev.com';
+const thuRiengTu = 'privacy@tsumind.com';
 
 /// Gói toàn bộ dữ liệu cá nhân app giữ trên máy thành một đối tượng JSON
 /// (quyền truy cập + mang dữ liệu đi, NĐ 13/2023 Điều 9). Chỉ gồm dữ liệu
