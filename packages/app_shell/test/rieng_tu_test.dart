@@ -93,7 +93,6 @@ void main() {
         const BaoCaoLoi(
           loai: 'dart',
           kieu: 'StateError',
-          thongDiep: 'm',
           nganXep: '#0',
           phienBan: '0.1.0',
           luc: 1,

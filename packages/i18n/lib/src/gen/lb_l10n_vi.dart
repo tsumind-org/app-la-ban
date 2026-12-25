@@ -1072,7 +1072,7 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get privacyCrashExportHint =>
-      'Loại lỗi, dấu vết mã và phiên bản ứng dụng, không có vị trí hay điểm mốc. Tệp chỉ rời máy khi bạn tự gửi.';
+      'Chỉ gồm loại lỗi, dấu vết mã, phiên bản ứng dụng và thời điểm lỗi; không có vị trí, điểm mốc hay nội dung bạn nhập. Tệp chỉ rời máy khi bạn tự gửi.';
 
   @override
   String get privacyDeleteAll => 'Xoá toàn bộ dữ liệu trên máy';

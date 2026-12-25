@@ -1497,7 +1497,7 @@
   },
   "privacyExportFailed": "Chưa lưu tệp dữ liệu",
   "privacyCrashExport": "Xuất báo lỗi ra tệp",
-  "privacyCrashExportHint": "Loại lỗi, dấu vết mã và phiên bản ứng dụng, không có vị trí hay điểm mốc. Tệp chỉ rời máy khi bạn tự gửi.",
+  "privacyCrashExportHint": "Chỉ gồm loại lỗi, dấu vết mã, phiên bản ứng dụng và thời điểm lỗi; không có vị trí, điểm mốc hay nội dung bạn nhập. Tệp chỉ rời máy khi bạn tự gửi.",
   "@privacyExportFailed": {
     "description": "Thông báo xuất dữ liệu không thành công / bị huỷ"
   },

@@ -278,7 +278,7 @@
   "privacyExportDone": "Data file saved",
   "privacyExportFailed": "Data file not saved",
   "privacyCrashExport": "Export error report to a file",
-  "privacyCrashExportHint": "Error type, code trace and app version, with no location or waypoints. The file leaves your device only if you send it.",
+  "privacyCrashExportHint": "Contains only the error type, code trace, app version and time of the error; no location, waypoints or anything you typed. The file leaves your device only if you send it.",
   "privacyDeleteAll": "Delete all data on this device",
   "privacyDeleteTitle": "Delete all data?",
   "privacyDeleteBody": "Waypoints, offline maps and settings will be permanently deleted and the app will close. Export your data first if you want to keep it.",

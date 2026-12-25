@@ -1766,7 +1766,7 @@ abstract class LbL10n {
   /// No description provided for @privacyCrashExportHint.
   ///
   /// In vi, this message translates to:
-  /// **'Loại lỗi, dấu vết mã và phiên bản ứng dụng, không có vị trí hay điểm mốc. Tệp chỉ rời máy khi bạn tự gửi.'**
+  /// **'Chỉ gồm loại lỗi, dấu vết mã, phiên bản ứng dụng và thời điểm lỗi; không có vị trí, điểm mốc hay nội dung bạn nhập. Tệp chỉ rời máy khi bạn tự gửi.'**
   String get privacyCrashExportHint;
 
   /// Nút xoá toàn bộ dữ liệu ứng dụng

@@ -16,9 +16,12 @@ final class HangBaoLoi {
       ?BaoCaoLoi.tuJson(j),
   ];
 
-  Future<void> them(BaoCaoLoi b) {
-    final moi = themVaoHang(doc(), b);
-    return _tep.ghi({
+  /// Lỗi lặp (vd mỗi khung hình) đã có trong hàng: không ghi đĩa lại.
+  Future<void> them(BaoCaoLoi b) async {
+    final cu = doc();
+    final moi = themVaoHang(cu, b);
+    if (identical(moi, cu)) return;
+    await _tep.ghi({
       'hang': [for (final x in moi) x.toJson()],
     });
   }

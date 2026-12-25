@@ -20,7 +20,6 @@ void main() {
   BaoCaoLoi bc(int i) => BaoCaoLoi(
     loai: 'dart',
     kieu: 'E$i',
-    thongDiep: 'm',
     nganXep: '#0',
     phienBan: '0.1.0',
     luc: i,
@@ -33,6 +32,13 @@ void main() {
     final lai = HangBaoLoi(TepJson.mo('${tam.path}/bao_cao_loi.json')).doc();
     expect(lai, hasLength(hangDoiToiDa));
     expect(lai.first.kieu, 'E2');
+  });
+
+  test('lỗi lặp lại không ghi đĩa lần nữa', () async {
+    await hang.them(bc(1));
+    final tep = File('${tam.path}/bao_cao_loi.json')..deleteSync();
+    await hang.them(bc(1));
+    expect(tep.existsSync(), isFalse);
   });
 
   test('batLoi ghi lỗi Flutter vào tệp, vẫn gọi bộ xử lý gốc', () async {
@@ -52,7 +58,11 @@ void main() {
     expect(goi, 1);
     final b = hang.doc().single;
     expect((b.loai, b.phienBan, b.luc), ('flutter', '0.1.0', 7));
-    expect(b.thongDiep, isNot(contains('21.028712')), reason: 'che toạ độ');
+    expect(
+      b.toJson().toString(),
+      isNot(contains('21.02')),
+      reason: 'không giữ thông điệp',
+    );
   });
 
   group('xoaTepBanCu', () {

@@ -62,7 +62,8 @@ Future<Widget> dungApp(
   }
   if (kho != null) {
     theoDoiOnDinh(kho.danhDauOnDinh);
-    await xoaTepBanCu(kho.thuMuc, xoaKhoa: xoaKhoaThietBiCu);
+    // Không chờ: Keystore treo thì app vẫn mở, lần sau dọn lại.
+    unawaited(xoaTepBanCu(kho.thuMuc, xoaKhoa: xoaKhoaThietBiCu));
   }
   TsuUpdateGate? capNhat;
   HangBaoLoi? hang;

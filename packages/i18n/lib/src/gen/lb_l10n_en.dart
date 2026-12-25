@@ -1078,7 +1078,7 @@ class LbL10nEn extends LbL10n {
 
   @override
   String get privacyCrashExportHint =>
-      'Error type, code trace and app version, with no location or waypoints. The file leaves your device only if you send it.';
+      'Contains only the error type, code trace, app version and time of the error; no location, waypoints or anything you typed. The file leaves your device only if you send it.';
 
   @override
   String get privacyDeleteAll => 'Delete all data on this device';
@@ -2352,7 +2352,7 @@ class LbL10nEnXa extends LbL10nEn {
 
   @override
   String get privacyCrashExportHint =>
-      '[Ẽřřởř ťỹpẽ, çởđẽ ťřảçẽ ảñđ ảpp vẽřšỉởñ, ŵỉťh ñở łởçảťỉởñ ởř ŵảỹpởỉñťš. Ťhẽ fỉłẽ łẽảvẽš ỹởữř đẽvỉçẽ ởñłỹ ỉf ỹởữ šẽñđ ỉť. ················································]';
+      '[Çởñťảỉñš ởñłỹ ťhẽ ẽřřởř ťỹpẽ, çởđẽ ťřảçẽ, ảpp vẽřšỉởñ ảñđ ťỉmẽ ởf ťhẽ ẽřřởř; ñở łởçảťỉởñ, ŵảỹpởỉñťš ởř ảñỹťhỉñğ ỹởữ ťỹpẽđ. Ťhẽ fỉłẽ łẽảvẽš ỹởữř đẽvỉçẽ ởñłỹ ỉf ỹởữ šẽñđ ỉť. ·····································································]';
 
   @override
   String get privacyDeleteAll =>
