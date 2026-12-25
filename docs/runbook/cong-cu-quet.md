@@ -40,7 +40,7 @@ Luật Semgrep riêng: `la-ban-sql-noi-chuoi` (SQL D1 nội suy giá trị), `la
 ```bash
 ./tools/thu/zap-baseline.sh https://compass-api-stg.tsudev.com/v1/health /v1/status /v1/device/me /admin/v1/toi
 ./tools/build/deploy-web.sh landing r3a   # preview, rồi:
-./tools/thu/zap-baseline.sh https://r3a.la-ban-landing.pages.dev/ /en/ /tai-ve/ /khieu-nai/ /.well-known/security.txt
+./tools/thu/zap-baseline.sh https://r3a.la-ban-landing.pages.dev/ /download/ /appeal/ /.well-known/security.txt
 ./tools/thu/zap-baseline.sh https://staging.la-ban-admin.pages.dev/ --access /api/toi
 ```
 

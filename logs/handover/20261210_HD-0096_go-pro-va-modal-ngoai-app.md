@@ -54,6 +54,7 @@ app khác) qua modal xác nhận + danh sách trắng URL ghim trong mã. Không
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: phần A-B theo ADR-0003 (app không bán gì); phần C: chính sách, trang tải, Google Play đều qua hộp xác nhận, có test Huỷ
+  thì không mở. Còn nút ghi nguồn bản đồ của MapLibre, xem Phase MN1 trong `docs/PLAN.md`.
+- **Ngày**: 26/12/2026
 - **Ghi chú cho phiên gửi**:

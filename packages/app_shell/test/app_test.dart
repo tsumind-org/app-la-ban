@@ -207,7 +207,10 @@ void main() {
     });
     await chupGolden(tester, 'gioi_thieu', (o) {
       datHeThong(tester, o);
-      return appThu(daXem: false);
+      return appThu(
+        daXem: false,
+        them: [caiDatProvider.overrideWith(CaiDatChuaXem.new)],
+      );
     });
   });
 

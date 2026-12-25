@@ -24,13 +24,6 @@ final class DiaGioi {
   final String? xa;
   final String? xaEn;
 
-  /// Tên theo ngôn ngữ: tiếng Anh thiếu thì dùng tên tiếng Việt.
-  String tenTinh({required bool tiengViet}) =>
-      tiengViet || tinhEn.isEmpty ? tinh : tinhEn;
-
-  String? tenXa({required bool tiengViet}) =>
-      tiengViet || (xaEn ?? '').isEmpty ? xa : xaEn;
-
   @override
   bool operator ==(Object other) =>
       other is DiaGioi && other.maTinh == maTinh && other.xa == xa;

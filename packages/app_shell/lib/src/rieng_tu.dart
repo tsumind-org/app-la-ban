@@ -8,6 +8,7 @@ import 'package:location_feature/location_feature.dart';
 import 'package:security_sdk/security_sdk.dart';
 import 'package:settings_feature/settings_feature.dart';
 import 'package:storage/storage.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:waypoint_feature/waypoint_feature.dart';
 
 /// Một điểm mốc trong tệp xuất: thời điểm dạng ISO 8601 (đọc được ngoài app).
@@ -34,7 +35,7 @@ List<Override> noiRiengTu(
   HangBaoLoi? baoLoi,
   NenTangDiem nenTang = const NenTangDiemKenh(),
   Future<void> Function() xoaToanBo = xoaToanBoDuLieuApp,
-  Future<bool> Function(Uri) moLienKet = moTrangLaBan,
+  Future<bool> Function(Uri) moTrang = moTrangLaBan,
 }) => [
   hanhDongRiengTuProvider.overrideWith((ref) {
     return HanhDongRiengTu(
@@ -78,7 +79,13 @@ List<Override> noiRiengTu(
                 utf8.encode(const JsonEncoder.withIndent('  ').convert(goi)),
               );
             },
-      moLienKet: moLienKet,
+      moLienKet: (c, url) => showTsuOpenExternal(
+        c,
+        url.toString(),
+        ten: 'La bàn',
+        dich: 'chính sách quyền riêng tư',
+        launcher: moTrang,
+      ),
       moCaiDatHeThong: () => ref.read(nguonViTriProvider).moCaiDatApp(),
     );
   }),

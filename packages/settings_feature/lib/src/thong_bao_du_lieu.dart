@@ -36,7 +36,7 @@ class ThongBaoDuLieu extends ConsumerWidget {
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const ValueKey('chinh-sach'),
-              onPressed: () => mo(urlChinhSach),
+              onPressed: () => mo(context, urlChinhSach),
               child: Text(l10n.noticePolicy),
             ),
           ),

@@ -33,7 +33,7 @@ abstract interface class KhoVungOffline {
   Future<List<VungOffline>> danhSach();
 
   /// Tải vùng theo style [urlKieu]; style ở [urlKieuPhu] lưu kèm (đổi giao diện
-  /// / ngôn ngữ khi không mạng). Luồng
+  /// khi không mạng). Luồng
   /// đóng khi xong; lỗi = lỗi của luồng.
   Stream<TienDoTai> tai({
     required String ten,

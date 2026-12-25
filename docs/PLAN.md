@@ -54,7 +54,8 @@
 
 **Nghiệm thu**: ca test ở `.standards/docs/templates/MO_NGOAI_APP.md` mục 3 điểm 9 đạt.
 
-- [ ] Chính sách, yêu cầu xoá dữ liệu, khiếu nại đi qua hộp xác nhận của gói `tsumind_ui`; chỉ mở địa chỉ trong danh sách cho phép.
+- [x] Liên kết chính sách, trang tải và Google Play đi qua hộp xác nhận của gói `tsumind_ui`; chỉ mở địa chỉ trong danh sách cho phép. App không còn liên kết yêu cầu xoá dữ liệu và khiếu nại (ADR-0004).
+- [ ] Nút ghi nguồn OpenStreetMap trên bản đồ do MapLibre tự mở trình duyệt: thay bằng ghi nguồn của app khi chốt nguồn bản đồ (Phase NB1).
 
 ## Phase RQ1 - Lý do cho cảnh báo còn mở
 

@@ -25,10 +25,7 @@ final class _Ghi {
       baoLoi++;
       return true;
     },
-    moLienKet: (u) async {
-      mo.add(u);
-      return true;
-    },
+    moLienKet: (_, u) async => mo.add(u),
     moCaiDatHeThong: () async => caiDat++,
   );
 }

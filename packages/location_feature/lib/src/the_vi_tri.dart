@@ -159,15 +159,11 @@ class _DangCo extends ConsumerWidget {
         dinhDangToaDo(dinhDang, d.viDo, d.kinhDo) ??
         dinhDangDD(d.viDo, d.kinhDo);
     final dg = ref.watch(diaGioiProvider);
-    final tiengViet = Localizations.localeOf(context).languageCode == 'vi';
     final geoid = ref.watch(taiNguyenViTriProvider).value?.geoid;
     final cao = doCaoMucBien(d, geoid);
     final noiDung = [
       if (dg != null)
-        [
-          dg.tenXa(tiengViet: tiengViet),
-          dg.tenTinh(tiengViet: tiengViet),
-        ].nonNulls.join(', ')
+        [dg.xa, dg.tinh].nonNulls.join(', ')
       else if (ref.watch(taiNguyenViTriProvider).hasValue)
         l10n.locOutsideVn,
       [

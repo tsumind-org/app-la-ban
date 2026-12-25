@@ -54,5 +54,5 @@ liên quan quy trình.
 
 ## Liên hệ
 
-- Báo lỗ hổng: `security@tsumind.com` - chính sách `/bao-cao-lo-hong/` (`/en/security/`).
+- Báo lỗ hổng: `security@tsumind.com` - chính sách `https://compass.tsumind.com/security/`.
 - Cloudflare: dashboard tài khoản `9541f44e...` (KHÔNG dùng OAuth wrangler mặc định - nạp `~/.config/la-ban/cf.env`).
