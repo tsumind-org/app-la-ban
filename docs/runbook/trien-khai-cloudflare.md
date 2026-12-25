@@ -2,6 +2,7 @@
 
 Token: bó `cloudflare-tsumind-workers` trong kho Bitwarden, dùng qua `tsu-kv` (hoặc tệp cùng tên trong `~/.config/tsumind/` tới khi kho
 được cập nhật - phiếu HD-0286). `~/.config/la-ban/cf.env` đã hết hiệu lực (đo 26/12/2026); script nào còn đọc tệp này sẽ báo lỗi xác thực.
+Lệnh trong các runbook khác còn ghi `. ~/.config/la-ban/cf.env` thì thay bằng: `tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- <lệnh>`. Pages dùng bó `cloudflare-tsumind-pages`.
 
 ## Worker `la-ban-api`
 ```bash

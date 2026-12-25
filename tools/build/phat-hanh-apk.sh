@@ -98,11 +98,12 @@ cat "$RA/latest.json"
 VT=0; "$GOC/tools/build/kiem-virustotal.sh" "$RA"/*.apk || VT=$?
 [ "$VT" = 1 ] && { echo "✗ VirusTotal gắn cờ - KHÔNG công bố. Xem docs/store/antivirus.md" >&2; exit 1; }
 
-set -a; . "$HOME/.config/la-ban/cf.env"; set +a
+# Token ở kho Bitwarden (quyền R2 nằm ở bó workers); có sẵn trong môi trường thì dùng luôn.
+KHO=(); [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || KHO=(tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers --)
 export WRANGLER_SEND_METRICS=false
 TAM=$(mktemp -d); trap 'rm -rf "$TAM"' EXIT
 put() { # $1 tệp, $2 khoá, $3 content-type, $4 cache-control, [$5 disposition]
-  (cd "$TAM" && "$GOC/node_modules/.bin/wrangler" r2 object put "la-ban-cdn/$2" --remote --file "$1" \
+  (cd "$TAM" && ${KHO[@]+"${KHO[@]}"} "$GOC/node_modules/.bin/wrangler" r2 object put "la-ban-cdn/$2" --remote --file "$1" \
     --content-type "$3" --cache-control "$4" ${5:+--content-disposition "$5"})
 }
 for f in "$RA"/*.apk; do
