@@ -12,8 +12,8 @@ Thứ tự làm đề xuất: Phần A (9 mục còn lại) -> Phần B (thử n
 -> Phần D (đăng ký + phát hành công khai).
 
 > **Đọc trước:**
-> - Mã gói mới là `com.tsumind.laban` (ADR-0005): **tạo mục app mới**, không dùng lại mục `com.tsudev.laban`. Google sinh khoá ký mới: gửi vân tay SHA-256
->   cho agent để thay `chungChiPlay` và `assetlinks.json` trước khi dựng gói.
+> - Mã gói mới là `com.tsumind.laban` (ADR-0005): **tạo mục app mới**, không dùng lại mục `com.tsudev.laban`. Google sinh ba khoá ký mới: làm theo
+>   mục B2 trước khi dựng gói thật.
 > - App không còn chặn chế độ Nhà phát triển và không còn giám sát thiết bị, nên máy duyệt của Google vào app bình thường, không cần bước tắt chặn.
 > - **Khai báo phải khớp bản AAB.** Mục nào khai "Không" (quảng cáo, mã quảng cáo...) thì AAB không được có SDK / quyền
 >    tương ứng (`build-aab.sh` đã kiểm quyền + lớp quảng cáo). Không bao giờ có quảng cáo (Q69).
@@ -136,37 +136,35 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
 1. Tab **Nhân viên kiểm thử** -> **Tạo danh sách email**.
 2. Tên danh sách: `TsuMIND noi bo`. Thêm email (Gmail đăng nhập Play trên M32 + email của bạn), mỗi dòng một email hoặc
    cách dấu phẩy -> **Lưu thay đổi**.
-3. Tích chọn danh sách vừa tạo. **Phản hồi**: URL hoặc email -> `contact@tsumind.com`. -> **Lưu** (góc dưới phải).
+3. **Phản hồi**: URL hoặc email -> `contact@tsumind.com`. -> **Lưu** (góc dưới phải).
 4. Kéo xuống "Cách người thử nghiệm tham gia" -> **Sao chép đường liên kết** (dạng
    `https://play.google.com/apps/internaltest/...`) - mở trên M32 sau B3.
 
-### B2. Khoá ký ứng dụng - ĐÃ CHỐT: Google Play tạo khoá (04/11/2026, Q63)
-Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự tạo khoá ký ứng dụng**. Khoá này cố định cho
-`com.tsumind.laban`, KHÔNG làm lại PEPK (Play chỉ cho "nâng cấp khoá" một lần, không cần).
-- Đã đo trên M32 (bản cài từ Play, `apksigner`): chứng chỉ ký ứng dụng SHA-256
-  `B8:4D:41:91:96:14:1B:48:C7:46:09:82:4B:3F:F4:1E:BC:C3:F5:1F:86:C9:4B:56:1F:BB:D2:04:40:F1:8B:7B`.
-  Khoá upload (ký AAB agent tải lên + APK tải trực tiếp) vẫn là `CF:09:E7:...:F6:BD`.
-- Agent đã thêm chứng chỉ Play vào: Worker prod `PI_CHUNG_CHI`, app (`Flavor.chungChiHopLe` - kiểm chữ ký native +
-  freeRASP) từ bản beta.17, `assetlinks.json` (App Links). Bản beta.16 cài từ Play bị app tự báo `APP_REPACKAGED` ->
-  dùng beta.17 trở đi cho mọi kênh Play.
-- Hệ quả: bản APK tải trực tiếp và bản Play **không cập nhật đè lên nhau** (khác chữ ký) - người đang dùng APK muốn
-  chuyển sang Play phải gỡ APK trước (dữ liệu trong máy mất; xuất JSON ở Cài đặt > Quyền riêng tư trước khi gỡ).
-- Muốn tự xem trên Console: trang **Được bảo vệ bằng Play** (biểu tượng khiên ở menu trái) -> khối "Dịch vụ bảo vệ của
-  Cửa hàng Play" -> mũi tên mở rộng -> **Ký ứng dụng Play** -> **Quản lý** (Console mới không còn tab "Ký ứng dụng"
-  dưới "Tính toàn vẹn của ứng dụng").
+### B2. Khoá ký ứng dụng của mục app mới (ADR-0005)
+Google sinh khoá ký riêng cho `com.tsumind.laban` sau khi nhận gói đầu tiên, khác khoá của mục app cũ. App tự kiểm chữ ký nên phải biết khoá này trước
+khi tới tay người thử. Làm đúng thứ tự:
+1. Agent dựng gói đầu trên máy có khoá upload: `./tools/build/build-aab.sh --goi-dau` (tệp có đuôi `_CHI-DE-LAY-KHOA`).
+2. Chủ dự án tải tệp đó lên ở **Thử nghiệm nội bộ > Tạo bản phát hành mới**, bấm **Lưu dưới dạng bản nháp**. KHÔNG bấm phát hành.
+3. Mở **Được bảo vệ bằng Play** -> **Dịch vụ bảo vệ của Cửa hàng Play** -> **Ký ứng dụng Play** -> **Quản lý**, tới khối **Khoá ký ứng dụng**, chép
+   **mọi** vân tay **SHA-256** ở khối đó gửi agent. App mới có **ba** khoá: hai cho máy Android 17 trở lên, một cho máy đời cũ. Không lấy vân tay của khoá
+   tải lên. Vân tay là thông tin công khai, gửi qua chat được. Số vân tay khác ba thì chụp màn hình gửi agent. Chưa thấy vân tay thì dừng và báo agent, KHÔNG bấm phát hành.
+4. Agent điền đủ ba khoá vào `chungChiPlay` ở `packages/app_shell/lib/src/flavor.dart` và `assetlinks.json`, triển khai website, tăng số bản rồi dựng gói
+   thật bằng `./tools/build/build-aab.sh`.
+5. Chủ dự án bỏ bản nháp, tải gói thật lên theo B3.
+
+Bản APK tải trực tiếp và bản Play không cập nhật đè lên nhau (khác chữ ký): chuyển kênh thì xuất tệp điểm mốc trước rồi mới gỡ.
 
 ### B2b. Trang "Được bảo vệ bằng Play" (biểu tượng khiên, URL `.../app/<id>/protect-with-play`)
 | Khối | Trạng thái 04/11 | Làm gì |
 |---|---|---|
 | Tự động bảo vệ (1/1) | Đang bật | **Giữ bật.** Play chèn kiểm tra nguồn cài vào bản phân phối qua Play; không ảnh hưởng APK tải trực tiếp. |
-| API Tính toàn vẹn của Play (0/7) | Chưa liên kết | **Bắt đầu** -> **Liên kết dự án trên Cloud** -> chọn `app-la-ban` (930761930572) -> **Liên kết**. Các mục "Phản hồi" / "Phân loại" khác để mặc định (Worker tự đọc phán quyết, không dùng tính năng thiết bị lặp lại / mã cảnh báo). Sau đó chờ ~10 phút rồi mở app trên M32 -> agent kiểm SOC `PLAY_RECOGNIZED`. |
+| API Tính toàn vẹn của Play | Không dùng | Bỏ qua: app không còn kiểm thiết bị (ADR-0004). |
 | Dịch vụ bảo vệ của Cửa hàng Play (6/7) | Gần đủ | Mục còn thiếu thường là "Gói giải mã mã nguồn bị làm rối / ký hiệu gỡ lỗi" - không bắt buộc (cảnh báo vàng). |
 
 ### B3. Tạo bản phát hành nội bộ
-1. **Tạo bản phát hành mới** -> **Tải lên** -> chọn AAB
-   `\\wsl.localhost\Ubuntu\home\devtsuitstmy\projects\app-la-ban\build\phat-hanh\0.1.0-beta.16\la-ban-0.1.0-beta.16.aab`
-   (hoặc bản agent chép sẵn ở `C:\Users\devng\Downloads\laban\`).
-2. Tên bản phát hành: để mặc định `16 (0.1.0-beta.16)`.
+1. Tab **Nhân viên kiểm thử** -> tích chọn danh sách tạo ở B1 -> **Lưu** (làm sau B2 để gói lấy khoá không tới tay ai).
+   Rồi **Tạo bản phát hành mới** -> **Tải lên** -> chọn tệp AAB agent gửi (không có đuôi `_CHI-DE-LAY-KHOA`).
+2. Tên bản phát hành: để mặc định.
 3. Ghi chú phát hành - dán nguyên khối:
    ```
    <vi-VN>
@@ -178,11 +176,6 @@ Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự t�
 5. Trên M32 (đăng nhập Gmail có trong danh sách): mở link B1.4 -> **Chấp nhận / Become a tester** -> **Tải xuống trên Google
    Play** -> cài.
 6. So dung lượng tải với `kich-thuoc.txt`.
-
-Đã xong 04/11/2026: bản `16 (0.1.0-beta.16)` lên Thử nghiệm nội bộ, danh sách `TsuMIND Compass noi bo` (2 người), link
-tham gia `https://play.google.com/apps/internaltest/4700876326543944136`; M32 cài từ Play (installer
-`com.android.vending`) và mở được. Bản kế tiếp (beta.17, có chứng chỉ Play) tải lên cùng kênh: **Tạo bản phát hành
-mới** -> tải AAB -> ghi chú -> **Lưu và xuất bản**; người thử nhận cập nhật qua Play (vài phút - vài giờ).
 
 ---
 
@@ -203,7 +196,7 @@ khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nư�
   mở vài lần / tuần (Play đếm "người đã chọn tham gia"; số này hiện ở mục C trên Trang tổng quan).
 
 ### C3. Tạo và gửi bản phát hành
-1. **Tạo bản phát hành mới** -> **Thêm từ thư viện** chọn AAB đã tải ở B3 (hoặc **Thăng cấp bản phát hành** từ Thử nội bộ).
+1. **Tạo bản phát hành mới** -> **Thêm từ thư viện** chọn AAB đã tải ở B3, số bản cao nhất (thư viện còn cả gói lấy khoá) (hoặc **Thăng cấp bản phát hành** từ Thử nội bộ).
 2. Ghi chú phát hành tiếng Việt (như B3, đổi chữ "nội bộ" -> "thử kín").
 3. Trước khi gửi: đi hết danh sách kiểm ở Phần E.
 4. **Tiếp theo** -> **Lưu** -> **Tổng quan về việc xuất bản** -> **Gửi N thay đổi để xem xét**. Duyệt lần đầu thường 1-7 ngày.

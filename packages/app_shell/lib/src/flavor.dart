@@ -14,18 +14,18 @@ enum Flavor {
   static const chungChiUpload =
       'cf09e7243bca9ab5d29dc788bbd31ba71efaebab7d69583d98bbfc5184a7f6bd';
 
-  /// SHA-256 chứng chỉ khoá ký ứng dụng do Google Play tạo (Play App Signing,
-  /// QUYET_DINH Q63) - bản cài từ Play mang chữ ký này, bản APK tải trực tiếp
-  /// mang [chungChiUpload]. Công khai.
+  /// SHA-256 mọi chứng chỉ khoá ký do Google Play tạo cho
+  /// `com.tsumind.laban` - bản cài từ Play mang chữ ký này, bản APK tải trực
+  /// tiếp mang [chungChiUpload]. Công khai.
   ///
-  /// Giá trị này là khoá của mục app cũ trên Play. Mục app mới
-  /// (`com.tsumind.laban`) có khoá khác: thay ở đây và ở `assetlinks.json`
-  /// trước khi dựng gói, `build-aab.sh` dừng khi hai nơi lệch.
-  static const chungChiPlay =
-      'b84d419196141b48c74609824b3ff41ebcc3f51f86c94b561fbbd20440f18b7b';
+  /// App mới trên Play có BA khoá: máy Android 17 trở lên kiểm hai khoá, máy
+  /// đời cũ kiểm khoá thứ ba. Thiếu một khoá là khoá app của người dùng. Rỗng
+  /// tới khi có mục app mới trên Play; `build-aab.sh` dừng khi chưa đủ hoặc
+  /// lệch `assetlinks.json`.
+  static const List<String> chungChiPlay = [];
 
   /// Mọi chứng chỉ ký hợp lệ của bản release (APK trực tiếp + Play).
-  static const List<String> chungChiHopLe = [chungChiUpload, chungChiPlay];
+  static const List<String> chungChiHopLe = [chungChiUpload, ...chungChiPlay];
 }
 
 /// Cấu hình của một bản build: môi trường x phiên bản. `main` của
