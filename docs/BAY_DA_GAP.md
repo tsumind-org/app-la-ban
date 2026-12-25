@@ -115,7 +115,7 @@ Kế thừa từ repo anh em (ban-do-3d / ubnd) - áp dụng vì cùng hạ tầ
 - WRANGLER OAUTH SAI TAI KHOAN: `wrangler` trên máy dùng chung có thể đang đăng nhập OAuth vào tài khoản Cloudflare của repo
   KHÁC (31/10: tài khoản xanuicam) -> `d1 migrations apply` báo không thấy D1, còn `wrangler secret put` thì lặng lẽ TẠO
   Worker rỗng cùng tên ở tài khoản kia. MỌI lệnh wrangler của repo này phải chạy qua kho: `tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- <lệnh>`
-  trước (như `deploy-web.sh`), kiểm `npx wrangler whoami` ra Account ID `9541f44e...`. (S7c1)
+  (như `deploy-web.sh`), kiểm `npx wrangler whoami` ra Account ID `9541f44e...`. (S7c1)
 - DO COLD START RA CHE DO AN TOAN: app chỉ đánh dấu "ổn định" 5 s sau khung đầu (hoặc khi về nền); `am force-stop` sớm hơn
   3 lần liền = canh gác crash tính là crash -> lần mở sau vào Chế độ an toàn (băng vàng, tắt tính năng mới). Đo cold start:
   chờ >= 6 s trước mỗi `force-stop`; lỡ vào thì bấm "Thử chế độ thường" rồi mở lại. (A8b máy thật, 31/10/2026)

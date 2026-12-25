@@ -1,7 +1,7 @@
 # Runbook - xoay khoá, pin, gỡ chặn (S10a, MON-04)
 
-Nguyên tắc: khoá mới thêm TRƯỚC, khoá cũ gỡ SAU (chồng lấp) -> không làm rơi người dùng. Mọi bước nạp
-`tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- <lệnh>` cho mọi lệnh wrangler (bẫy WRANGLER OAUTH). Ghi audit / nhật ký mỗi lần xoay.
+Nguyên tắc: khoá mới thêm TRƯỚC, khoá cũ gỡ SAU (chồng lấp) -> không làm rơi người dùng. Mọi lệnh wrangler chạy qua
+`tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- <lệnh>` (bẫy WRANGLER OAUTH). Ghi audit / nhật ký mỗi lần xoay.
 
 Nhận bí mật mới (phiếu SEC1): KHÔNG dán vào chat / tệp / lệnh `!`. Agent chạy `tsu-nhan-bi-mat ... --stdout | npx wrangler secret put
 <TÊN>` (nền), chủ dự án chỉ bấm Copy trên trang dịch vụ; công cụ xoá mục khỏi clipboard + lịch sử Win+V. Không in giá trị
