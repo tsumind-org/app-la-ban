@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { docPassphrase, napKhoaMaHoa } from '../khoa-rieng.mjs';
-import { chuanBiSaoLuu, ghiCongKhai, giuKhoaChay, huyBanSao, kiemOCat, maHoaRa, thayBanCu } from './xoay-khoa.mjs';
+import { chuanBiSaoLuu, ghiCongKhai, giuKhoaChay, huyBanSao, kiemChoTaiLen, kiemOCat, maHoaRa, thayBanCu, xacNhanDaTai } from './xoay-khoa.mjs';
 
 const BIEN = 'LA_BAN_KHOA_SAO_LUU_PASS';
 process.env[BIEN] = 'test-token-not-real';
@@ -103,6 +103,14 @@ test('chặn: hai lượt chạy cùng lúc, cụm mật khẩu rỗng, chỗ c�
   assert.throws(() => kiemOCat(homedir(), () => 'USB'), /không phải ổ/);
 });
 
+test('--onedrive: từ chối ổ RAM; chưa gõ DA TAI thì dừng trước khi thay khoá cũ', () => {
+  assert.throws(() => kiemChoTaiLen('/dev/shm'), /không phải ổ lưu trữ thật/);
+  assert.throws(() => kiemChoTaiLen('/khong/co'), /cần --onedrive/);
+  assert.throws(() => xacNhanDaTai('/x.age', () => ''), /Khoá cũ còn nguyên/);
+  assert.throws(() => xacNhanDaTai('/x.age', () => 'USB'), /chưa xác nhận/);
+  assert.doesNotThrow(() => xacNhanDaTai('/x.age', () => 'da tai'));
+});
+
 test('câu hỏi xác nhận đọc được trong terminal thật, kể cả khi chưa ai gõ', () => {
   const js = `import { hoi } from ${JSON.stringify(SCRIPT)}; if (!process.stdin.isTTY) process.exit(9); console.log('NHAN=' + hoi('hỏi: '));`;
   const py = `import os,pty,sys,time
@@ -128,4 +136,7 @@ test('--thu đạt; lệnh thật từ chối khi agent chạy; không in khoá 
   const that = spawnSync(process.execPath, [SCRIPT, '--ban-cat', thuMuc], { encoding: 'utf8', env: { ...process.env, CLAUDECODE: '1' } });
   assert.equal(that.status, 1);
   assert.match(that.stderr, /chỉ chủ dự án chạy/);
+  const onedrive = spawnSync(process.execPath, [SCRIPT, '--onedrive', thuMuc], { encoding: 'utf8', env: { ...process.env, CLAUDECODE: '1' } });
+  assert.equal(onedrive.status, 1);
+  assert.match(onedrive.stderr, /chỉ chủ dự án chạy/);
 });

@@ -3,6 +3,7 @@
 //
 //   node tools/chu-du-an/xoay-khoa.mjs --thu                       chạy thử với khoá giả trong thư mục tạm, không đụng khoá thật
 //   node tools/chu-du-an/xoay-khoa.mjs --ban-cat <thư mục ổ rời>   làm thật
+//   node tools/chu-du-an/xoay-khoa.mjs --onedrive <thư mục>        làm thật khi không có ổ rời: tự tải gói lên OneDrive
 //
 // Thứ tự, chạy lại được từ chỗ dở:
 //   1. Mã hoá từng khoá riêng PEM (app-1, web-1, khoa-rieng) ra tệp .moi bên cạnh: PKCS#8 AES-256-CBC, cụm mật khẩu sinh ngẫu
@@ -179,8 +180,22 @@ export function kiemOCat(thuMuc, xacNhan = hoi) {
   return that;
 }
 
+/** Không có ổ rời: gói ghi ra ổ của máy, chủ dự án tải lên OneDrive. Chưa xác nhận đã tải thì khoá cũ còn nguyên. */
+export function kiemChoTaiLen(thuMuc) {
+  if (!thuMuc || !existsSync(thuMuc) || !statSync(thuMuc).isDirectory()) dung('cần --onedrive <thư mục đang có trên máy>');
+  const that = realpathSync(thuMuc);
+  const loai = execFileSync('stat', ['-f', '-c', '%T', that], { encoding: 'utf8' }).trim();
+  if (/^(tmpfs|ramfs|overlayfs|devtmpfs)$/.test(loai)) dung(`${that} không phải ổ lưu trữ thật (${loai}), mất khi khởi động lại`);
+  return that;
+}
+
+export function xacNhanDaTai(tepRa, xacNhan = hoi) {
+  console.log(`\nTải tệp này lên OneDrive, rồi mở onedrive.live.com kiểm đã thấy tệp:\n  ${tepRa}`);
+  if (xacNhan('Đã thấy tệp trên OneDrive thì gõ DA TAI rồi Enter: ').toUpperCase() !== 'DA TAI') dung('chưa xác nhận đã tải lên. Khoá cũ còn nguyên, chạy lại lệnh này');
+}
+
 /** Gói tar chỉ nằm trong bộ nhớ, không ghi bản chưa mã hoá ra đĩa. Ghi tên tạm, mở thử từng byte rồi mới đặt tên thật. */
-function catGoi(oCat) {
+function catGoi(oCat, sauKhiCat = () => {}) {
   return (nha, dsTep, { kid }) => {
     const goi = execFileSync('tar', ['-C', nha, '-cf', '-', ...dsTep.map((t) => relative(nha, t))], { maxBuffer: 64 * 1024 * 1024 });
     const tepRa = join(oCat, `la-ban-khoa-${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}-${kid}.tar.age`);
@@ -197,6 +212,7 @@ function catGoi(oCat) {
     }
     execFileSync('sync', ['-f', tepRa]);
     console.log(`3/4 đã cất và mở thử gói: ${tepRa}\n    Trong gói, tệp nào có đuôi .moi thì bỏ đuôi đó khi khôi phục.`);
+    sauKhiCat(tepRa);
   };
 }
 
@@ -268,12 +284,13 @@ function main() {
   const doi = process.argv.slice(2);
   for (const c of ['openssl', 'shred', 'age', 'tar', 'stat', 'sync']) if (spawnSync('which', [c]).status !== 0) dung(`thiếu lệnh ${c}`);
   if (doi.length === 1 && doi[0] === '--thu') return thu();
-  if (doi.length !== 2 || doi[0] !== '--ban-cat') dung('dùng: --thu | --ban-cat <thư mục ổ rời>');
+  const quaOneDrive = doi[0] === '--onedrive';
+  if (doi.length !== 2 || (doi[0] !== '--ban-cat' && !quaOneDrive)) dung('dùng: --thu | --ban-cat <thư mục ổ rời> | --onedrive <thư mục>');
   if (process.env.CLAUDECODE || process.env.CLAUDE_CODE_ENTRYPOINT) dung('chỉ chủ dự án chạy, trong cửa sổ terminal riêng, không qua agent');
   if (!process.stdin.isTTY || !process.stdout.isTTY) dung('chạy trong cửa sổ terminal thật, không qua ống');
-  const oCat = kiemOCat(doi[1]);
-  const kq = lam({ nha: homedir(), tepToml: join(GOC, 'workers/api/wrangler.toml'), cat: catGoi(oCat) });
-  console.log(`\nXONG. Bấm Eject USB trong Windows trước khi rút. Gửi agent nguyên dòng sau (khoá CÔNG KHAI, không bí mật):\nKHOA_SAO_LUU=${kq.congKhai}`);
+  const cat = quaOneDrive ? catGoi(kiemChoTaiLen(doi[1]), xacNhanDaTai) : catGoi(kiemOCat(doi[1]));
+  const kq = lam({ nha: homedir(), tepToml: join(GOC, 'workers/api/wrangler.toml'), cat });
+  console.log(`\nXONG.${quaOneDrive ? '' : ' Bấm Eject USB trong Windows trước khi rút.'} Gửi agent nguyên dòng sau (khoá CÔNG KHAI, không bí mật):\nKHOA_SAO_LUU=${kq.congKhai}`);
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
