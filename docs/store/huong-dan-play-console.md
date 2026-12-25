@@ -136,7 +136,7 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
 1. Tab **Nhân viên kiểm thử** -> **Tạo danh sách email**.
 2. Tên danh sách: `TsuMIND noi bo`. Thêm email (Gmail đăng nhập Play trên M32 + email của bạn), mỗi dòng một email hoặc
    cách dấu phẩy -> **Lưu thay đổi**.
-3. Tích chọn danh sách vừa tạo. **Phản hồi**: URL hoặc email -> `contact@tsumind.com`. -> **Lưu** (góc dưới phải).
+3. **Phản hồi**: URL hoặc email -> `contact@tsumind.com`. -> **Lưu** (góc dưới phải).
 4. Kéo xuống "Cách người thử nghiệm tham gia" -> **Sao chép đường liên kết** (dạng
    `https://play.google.com/apps/internaltest/...`) - mở trên M32 sau B3.
 
@@ -145,10 +145,11 @@ Google sinh khoá ký riêng cho `com.tsumind.laban` sau khi nhận gói đầu 
 khi tới tay người thử. Làm đúng thứ tự:
 1. Agent dựng gói đầu trên máy có khoá upload: `./tools/build/build-aab.sh --goi-dau` (tệp có đuôi `_CHI-DE-LAY-KHOA`).
 2. Chủ dự án tải tệp đó lên ở **Thử nghiệm nội bộ > Tạo bản phát hành mới**, bấm **Lưu dưới dạng bản nháp**. KHÔNG bấm phát hành.
-3. Mở **Được bảo vệ bằng Play** -> **Dịch vụ bảo vệ của Cửa hàng Play** -> **Ký ứng dụng Play** -> **Quản lý**, chép **vân tay chứng chỉ SHA-256** của
-   **khoá ký ứng dụng** (không phải khoá tải lên) gửi agent. Đây là thông tin công khai, gửi qua chat được.
-4. Agent thay `chungChiPlay` ở `packages/app_shell/lib/src/flavor.dart`, thêm vào `assetlinks.json`, triển khai website, tăng số bản rồi dựng gói thật
-   bằng `./tools/build/build-aab.sh`.
+3. Mở **Được bảo vệ bằng Play** -> **Dịch vụ bảo vệ của Cửa hàng Play** -> **Ký ứng dụng Play** -> **Quản lý**, tới khối **Khoá ký ứng dụng**, chép
+   **mọi** vân tay **SHA-256** ở khối đó gửi agent. App mới có **ba** khoá: hai cho máy Android 17 trở lên, một cho máy đời cũ. Không lấy vân tay của khoá
+   tải lên. Vân tay là thông tin công khai, gửi qua chat được. Chưa thấy vân tay thì dừng và báo agent, KHÔNG bấm phát hành.
+4. Agent điền đủ ba khoá vào `chungChiPlay` ở `packages/app_shell/lib/src/flavor.dart` và `assetlinks.json`, triển khai website, tăng số bản rồi dựng gói
+   thật bằng `./tools/build/build-aab.sh`.
 5. Chủ dự án bỏ bản nháp, tải gói thật lên theo B3.
 
 Bản APK tải trực tiếp và bản Play không cập nhật đè lên nhau (khác chữ ký): chuyển kênh thì xuất tệp điểm mốc trước rồi mới gỡ.
@@ -161,7 +162,8 @@ Bản APK tải trực tiếp và bản Play không cập nhật đè lên nhau 
 | Dịch vụ bảo vệ của Cửa hàng Play (6/7) | Gần đủ | Mục còn thiếu thường là "Gói giải mã mã nguồn bị làm rối / ký hiệu gỡ lỗi" - không bắt buộc (cảnh báo vàng). |
 
 ### B3. Tạo bản phát hành nội bộ
-1. **Tạo bản phát hành mới** -> **Tải lên** -> chọn tệp AAB agent gửi (không có đuôi `_CHI-DE-LAY-KHOA`).
+1. Tab **Nhân viên kiểm thử** -> tích chọn danh sách tạo ở B1 -> **Lưu** (làm sau B2 để gói lấy khoá không tới tay ai).
+   Rồi **Tạo bản phát hành mới** -> **Tải lên** -> chọn tệp AAB agent gửi (không có đuôi `_CHI-DE-LAY-KHOA`).
 2. Tên bản phát hành: để mặc định.
 3. Ghi chú phát hành - dán nguyên khối:
    ```
@@ -174,11 +176,6 @@ Bản APK tải trực tiếp và bản Play không cập nhật đè lên nhau 
 5. Trên M32 (đăng nhập Gmail có trong danh sách): mở link B1.4 -> **Chấp nhận / Become a tester** -> **Tải xuống trên Google
    Play** -> cài.
 6. So dung lượng tải với `kich-thuoc.txt`.
-
-Đã xong 04/11/2026: bản `16 (0.1.0-beta.16)` lên Thử nghiệm nội bộ, danh sách `TsuMIND Compass noi bo` (2 người), link
-tham gia `https://play.google.com/apps/internaltest/4700876326543944136`; M32 cài từ Play (installer
-`com.android.vending`) và mở được. Bản kế tiếp (beta.17, có chứng chỉ Play) tải lên cùng kênh: **Tạo bản phát hành
-mới** -> tải AAB -> ghi chú -> **Lưu và xuất bản**; người thử nhận cập nhật qua Play (vài phút - vài giờ).
 
 ---
 
@@ -199,7 +196,7 @@ khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nư�
   mở vài lần / tuần (Play đếm "người đã chọn tham gia"; số này hiện ở mục C trên Trang tổng quan).
 
 ### C3. Tạo và gửi bản phát hành
-1. **Tạo bản phát hành mới** -> **Thêm từ thư viện** chọn AAB đã tải ở B3 (hoặc **Thăng cấp bản phát hành** từ Thử nội bộ).
+1. **Tạo bản phát hành mới** -> **Thêm từ thư viện** chọn AAB đã tải ở B3, số bản cao nhất (thư viện còn cả gói lấy khoá) (hoặc **Thăng cấp bản phát hành** từ Thử nội bộ).
 2. Ghi chú phát hành tiếng Việt (như B3, đổi chữ "nội bộ" -> "thử kín").
 3. Trước khi gửi: đi hết danh sách kiểm ở Phần E.
 4. **Tiếp theo** -> **Lưu** -> **Tổng quan về việc xuất bản** -> **Gửi N thay đổi để xem xét**. Duyệt lần đầu thường 1-7 ngày.

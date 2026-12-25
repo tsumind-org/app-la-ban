@@ -42,6 +42,7 @@ if [ "$BUILD" = 1 ]; then
   (cd "$APP/android" && ./gradlew --stop >/dev/null)
 fi
 [ -f "$AAB" ] || { echo "Chưa có $AAB" >&2; exit 1; }
+AAB_GOC="$AAB"
 cp "$AAB" "$RA/${TEN_TEP}_${TEN}_android.aab"
 AAB="$RA/${TEN_TEP}_${TEN}_android.aab"
 
@@ -56,23 +57,28 @@ CERT=$(keytool -exportcert -keystore "$STORE" -alias "$ALIAS" -storepass:env LA_
 jarsigner -verify "$AAB" >/dev/null || { echo "AAB chưa ký / chữ ký hỏng" >&2; exit 1; }
 CO=$(keytool -printcert -jarfile "$AAB" | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
 [ "$CO" = "$CERT" ] || { echo "Chứng chỉ AAB ($CO) khác khoá upload ($CERT)" >&2; exit 1; }
-# Máy người dùng thấy chữ ký do Play ký lại. Vân tay ghim trong app phải là khoá đang khai ở assetlinks.json, lệch là khoá mọi người dùng Play.
-PLAY=$(sed -n "/chungChiPlay =/,/;/s/.*'\([0-9a-f]\{64\}\)'.*/\1/p" packages/app_shell/lib/src/flavor.dart)
-[ -n "$PLAY" ] || { echo "Không đọc được chungChiPlay ở flavor.dart" >&2; exit 1; }
-LINKS=$(curl -fsS --proto =https --max-time 20 https://compass.tsumind.com/.well-known/assetlinks.json)
-DA_KHAI=1
-python3 -I -c 'import json, sys
-goi, van = sys.argv[1:]
+# Máy người dùng thấy chữ ký do Play ký lại. App mới trên Play có 3 khoá (support.google.com/googleplay/android-developer/answer/9842756): thiếu một
+# khoá trong app là khoá mọi người dùng nhận bản ký bằng khoá đó.
+KHOI_PLAY=$(sed -n '/chungChiPlay = \[/,/\];/p' packages/app_shell/lib/src/flavor.dart)
+[ -n "$KHOI_PLAY" ] || { echo "Không đọc được chungChiPlay ở flavor.dart" >&2; exit 1; }
+PLAY=$(grep -oE "'[0-9a-f]{64}'" <<<"$KHOI_PLAY" | tr -d "'" | sort -u || true)
+SO_KHOA=$(grep -c . <<<"$PLAY" || true)
+if [ "$GOI_DAU" = 1 ]; then
+  [ "$SO_KHOA" = 0 ] || { echo "Đã có khoá Play của com.tsumind.laban, không dùng --goi-dau nữa" >&2; exit 1; }
+  mv "$AAB" "${AAB%.aab}_CHI-DE-LAY-KHOA.aab"; AAB="${AAB%.aab}_CHI-DE-LAY-KHOA.aab"
+  rm -f "$AAB_GOC" # để --khong-build không chép nhầm gói này ra thành gói thật
+  echo "LƯU Ý: gói này chưa biết khoá Play, KHÔNG phát cho người thử" >&2
+else
+  [ "$SO_KHOA" = 3 ] || { echo "chungChiPlay có $SO_KHOA khoá, cần đủ 3 (huong-dan-play-console.md mục B2)" >&2; exit 1; }
+  LINKS=$(curl -fsS --proto =https --max-time 20 https://compass.tsumind.com/.well-known/assetlinks.json)
+  # shellcheck disable=SC2086 # mỗi khoá là một tham số
+  python3 -I -c 'import json, sys
+goi, *van = sys.argv[1:]
 ds = [t["target"] for t in json.load(sys.stdin)]
 co = {v.replace(":", "").lower() for t in ds if t.get("package_name") == goi for v in t["sha256_cert_fingerprints"]}
-sys.exit(van not in co)' com.tsumind.laban "$PLAY" <<<"$LINKS" || DA_KHAI=0
-if [ "$GOI_DAU$DA_KHAI" = 00 ]; then
-  echo "chungChiPlay ($PLAY) chưa khai cho com.tsumind.laban trong assetlinks.json đang chạy" >&2; exit 1
-elif [ "$GOI_DAU$DA_KHAI" = 11 ]; then
-  echo "Đã có khoá Play của com.tsumind.laban, không dùng --goi-dau nữa" >&2; exit 1
-elif [ "$GOI_DAU" = 1 ]; then
-  mv "$AAB" "${AAB%.aab}_CHI-DE-LAY-KHOA.aab"; AAB="${AAB%.aab}_CHI-DE-LAY-KHOA.aab"
-  echo "LƯU Ý: gói này chưa biết khoá Play, KHÔNG phát cho người thử" >&2
+thieu = [v for v in van if v not in co]
+sys.exit(f"Khoá Play chưa khai cho {goi} trong assetlinks.json đang chạy: {thieu}" if thieu else 0)' com.tsumind.laban $PLAY <<<"$LINKS"
+  ls "$RA"/*_CHI-DE-LAY-KHOA.aab >/dev/null 2>&1 && { echo "$TEN đã dùng cho gói lấy khoá: tăng số bản rồi dựng lại" >&2; exit 1; }
 fi
 
 # bundletool + phụ thuộc từ cache Gradle (bản mới nhất có sẵn).

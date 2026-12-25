@@ -20,6 +20,6 @@ Ngày: 2026-12-26 · Trạng thái: Chấp nhận (chủ dự án duyệt 26/12/
 
 ## Hệ quả
 
-- Mục app cũ trên Google Play không dùng nữa; cần tạo mục app mới. Google sinh khoá ký mới cho mục đó: phải thay `chungChiPlay` ở `flavor.dart` và thêm vào
-  `assetlinks.json` trước khi dựng gói. `build-aab.sh` dừng khi hai nơi lệch.
+- Mục app cũ trên Google Play không dùng nữa; cần tạo mục app mới. Google sinh ba khoá ký mới cho mục đó: phải điền đủ vào `chungChiPlay` ở
+  `flavor.dart` và `assetlinks.json` trước khi dựng gói thật (`huong-dan-play-console.md` mục B2). `build-aab.sh` dừng khi hai nơi lệch.
 - Bản 0.1.0-beta.17 trở về trước vẫn gọi máy chủ cũ `compass-api.tsudev.com` cho tới khi chủ dự án duyệt dừng.
