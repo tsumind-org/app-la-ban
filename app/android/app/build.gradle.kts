@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tsudev.laban"
+    namespace = "com.tsumind.laban"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.tsudev.laban"
+        applicationId = "com.tsumind.laban"
         // minSdk 26 (Android 8.0) - QUYET_DINH Q50 (R3a MobSF): Android 7.x hết vá bảo mật -> MobSF High
         // "vulnerable unpatched Android version". Không hạ lại mà không ghi QUYET_DINH.
         minSdk = maxOf(26, flutter.minSdkVersion)

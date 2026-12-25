@@ -11,7 +11,7 @@ import 'package:waypoint_feature/waypoint_feature.dart';
 /// Đường dẫn màn giới thiệu lần đầu.
 const duongDanGioiThieu = '/chao';
 
-/// Link chia sẻ điểm `https://compass.tsudev.com/w/<token>` (App Links) -
+/// Link chia sẻ điểm `https://compass.tsumind.com/w/<token>` (App Links) -
 /// Flutter chuyển phần đường dẫn cho router.
 const duongDanNhanDiem = '/w/:token';
 
@@ -43,7 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: tabs.first.duongDan,
     refreshListenable: daXem,
-    // Link lạ (đường dẫn khác của compass.tsudev.com) -> về tab đầu thay vì
+    // Link lạ (đường dẫn khác của compass.tsumind.com) -> về tab đầu thay vì
     // trang lỗi tiếng Anh mặc định.
     onException: (_, _, r) => r.go(tabs.first.duongDan),
     redirect: (context, state) => dichChuyenHuong(

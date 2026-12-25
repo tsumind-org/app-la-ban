@@ -4,6 +4,7 @@
   "license": "UNLICENSED",
   "workspaces": [
     "workers/api",
+    "workers/ban-do",
     "web/shield",
     "web/landing",
     "web/admin"

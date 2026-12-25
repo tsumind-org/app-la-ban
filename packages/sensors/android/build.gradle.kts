@@ -1,4 +1,4 @@
-group = "com.tsudev.laban.sensors"
+group = "com.tsumind.laban.sensors"
 version = "1.0"
 
 buildscript {
@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tsudev.laban.sensors"
+    namespace = "com.tsumind.laban.sensors"
     compileSdk = 36
 
     compileOptions {

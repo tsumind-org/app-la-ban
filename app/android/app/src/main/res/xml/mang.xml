@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   S3 (SEC-NET): cấm HTTP, chỉ tin CA HỆ THỐNG (không CA người dùng cài thêm - chống proxy MITM).
-  Pin-set dưới đây phủ kết nối tải ô bản đồ tới compass-api (cùng bộ CA - tools/build/goc-tin-cay.mjs). Hết hạn pin-set
+  Pin-set dưới đây phủ kết nối tải ô bản đồ tới compass-map (cùng bộ CA - tools/build/goc-tin-cay.mjs). Hết hạn pin-set
   = Android ngừng áp pin (không khoá app) - gia hạn trước mỗi bản phát hành.
 -->
 <network-security-config>
@@ -11,8 +11,7 @@
         </trust-anchors>
     </base-config>
     <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="false">compass-api.tsudev.com</domain>
-        <domain includeSubdomains="false">compass-api-stg.tsudev.com</domain>
+        <domain includeSubdomains="false">compass-map.tsumind.com</domain>
         <pin-set expiration="2027-12-31">
             <pin digest="SHA-256">hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=</pin> <!-- GTS_Root_R1 -->
             <pin digest="SHA-256">QXnt2YHvdHR3tJYmQIr0Paosp6t/nggsEGD4QJZ3Q0g=</pin> <!-- GTS_Root_R3 -->

@@ -1,0 +1,22 @@
+# Máy chủ ô bản đồ của La bàn (ADR-0005). KHÔNG thêm cơ sở dữ liệu, bí mật hay nhật ký: bộ quy ước ADR-0057 mục 2.2 cấm,
+# test/cau-hinh.test.ts chặn.
+name = "la-ban-ban-do"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+minify = true
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "compass-map.tsumind.com", custom_domain = true }]
+logpush = false
+
+[observability]
+enabled = false
+
+[[r2_buckets]]
+binding = "BAN_DO"
+bucket_name = "la-ban-cdn"
+
+[[ratelimits]]
+name = "RL_BAN_DO"
+namespace_id = "1031"
+simple = { limit = 3000, period = 60 }

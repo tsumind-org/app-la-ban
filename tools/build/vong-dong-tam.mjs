@@ -1,4 +1,4 @@
-// Hoạ tiết `vong-dong-tam` của bản sắc compass (tsudev-standards v5.0.0, DESIGN_SYSTEM 1.2.4): các vòng đồng tâm TĨNH
+// Hoạ tiết `vong-dong-tam` của bản sắc compass (tsumind-standards v5.0.0, DESIGN_SYSTEM 1.2.4): các vòng đồng tâm TĨNH
 // quanh mặt la bàn, vạch chia 8 hướng ở vòng ngoài. Hàm THUẦN, tất định - dùng chung cho hero landing và og-image.
 // Phủ <= 15%: nét mảnh, độ đục thấp, giảm dần ra ngoài.
 

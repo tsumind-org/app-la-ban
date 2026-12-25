@@ -23,7 +23,7 @@ const kenhPhatHanh = String.fromEnvironment(
 const trangTai = 'https://compass.tsumind.com/download/';
 
 /// Mã app bản phát hành (`applicationId` ở `app/android/app/build.gradle.kts`).
-const maApp = 'com.tsudev.laban';
+const maApp = 'com.tsumind.laban';
 
 /// Trang của app trên Google Play.
 const trangPlay = 'https://play.google.com/store/apps/details?id=$maApp';

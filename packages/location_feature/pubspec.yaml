@@ -23,7 +23,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.tsudev.laban.location
+        package: com.tsumind.laban.location
         pluginClass: ViTriPlugin
   assets:
     - assets/dia_gioi_vn.bin

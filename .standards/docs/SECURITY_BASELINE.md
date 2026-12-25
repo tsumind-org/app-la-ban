@@ -203,6 +203,7 @@ mở quá 7 ngày; workflow nhánh mặc định xanh; ruleset đúng mẫu ADR-
    PR mở, ruleset, cấu hình; cục bộ: `npm audit`/`cargo audit`/`dotnet list package --vulnerable --include-transitive`/`flutter pub
    outdated`, `gitleaks` binary ghim sha256 toàn lịch sử mọi ref, `tsuguard scan --history --all`). Ghi số "trước". Thiếu `gitleaks` ⇒ vi phạm;
    thiếu `tsuguard` chỉ là vi phạm khi `tsumind-org/tsuguard` đã có Release để cài binary ghim, trước đó in LƯU Ý (v3.31.0, phiếu XD-TR8NK).
+   Release không có bản cho hệ điều hành đang chạy thì cũng chỉ in LƯU Ý (phiếu XD-0082), kể cả máy WSL chưa cài qua bản Windows; không đọc được danh sách tệp thì vẫn là vi phạm.
 2. **PR Dependabot**: vá/minor đủ rào chắn ADR-0004 mục 2.3 ⇒ gom vào MỘT PR của máy (`git cherry-pick -x` từng commit bot, một
    vòng CI), duyệt theo ADR-0005/0011, gộp, đóng PR bot kèm liên kết. MAJOR ⇒ PR nâng cấp riêng + sửa mã.
 3. **Lỗ hổng phụ thuộc bắc cầu** gói cha chưa nâng (vd. `wrangler` → `miniflare` → `ws@8.21.0`, GHSA-37g9-w4hg-h9qr): `overrides`
@@ -779,6 +780,7 @@ khoản, telemetry, báo lỗi qua mạng, chứng thực gửi máy chủ, SDK 
 `check-network-egress.sh` (cổng `check-standards.sh` 5f) + test chế độ máy bay + đo proxy trước phát hành. Agent thấy mã/PR thêm đường
 mạng ngoài danh sách ⇒ dừng, báo chủ dự án (thay đổi làm yếu bảo mật - mục 12.4). Ngoại lệ đích danh cho tài khoản và đẩy đánh thức FCM: app có tên ở mục 4
 [ADR-0044](adr/0044-he-thong-lam-viec-nhom-cua-to-chuc.md), theo đúng điều kiện W1-W8; telemetry và SDK khác vẫn cấm với app đó.
+Ngoại lệ đích danh cho ô bản đồ: app có tên ở mục 4 [ADR-0057](adr/0057-o-ban-do-tu-may-chu-rieng.md); máy chủ bản đồ không lưu nhật ký yêu cầu.
 
 ### 12.9. Quyền của agent: chỉ chủ dự án cấp, agent không tự sửa (MUST - chủ dự án 03/12/2026, ADR-0014, v3.9.0)
 

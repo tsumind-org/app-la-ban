@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:math' show Point;
 
 import 'package:design_system/design_system.dart';
@@ -57,7 +58,10 @@ class _ManBanDoState extends ConsumerState<ManBanDo> {
             styleString: url,
             initialCameraPosition: _cameraDau,
             trackCameraPosition: true,
+            // Nút của thư viện tự mở trình duyệt; đặt sát góc để _GhiNguon
+            // phủ kín.
             attributionButtonPosition: ml.AttributionButtonPosition.bottomLeft,
+            attributionButtonMargins: const math.Point(0, 0),
             onMapCreated: (c) => _ct = c,
             onStyleLoadedCallback: () => unawaited(_khiStyleXong()),
             onCameraIdle: () => unawaited(_khiCameraDung()),
@@ -80,27 +84,43 @@ class _ManBanDoState extends ConsumerState<ManBanDo> {
       ),
       body: Stack(
         children: [
-          Positioned.fill(child: banDo),
+          // Nút ghi nguồn của thư viện nằm trong khung native: không cho trình
+          // đọc màn hình chạm tới, _GhiNguon thay nó.
+          Positioned.fill(
+            child: Semantics(
+              label: l10n.tabMap,
+              excludeSemantics: true,
+              child: banDo,
+            ),
+          ),
+          const Positioned(left: 0, bottom: 0, child: _GhiNguon()),
           PositionedDirectional(
+            // Chặn cả hai mép: nhãn dài xuống dòng thay vì tràn màn hẹp.
+            start: LbSpacing.lg,
             end: LbSpacing.lg,
-            bottom: LbSpacing.xl,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Q60: nút không nền (icon + nhãn), nổi trên bản đồ nhờ
-                // quầng sáng / bóng chữ; vùng chạm >= 48 dp.
-                LbNutNoi(
-                  icon: _theoHuong ? LbIcons.bacThuc : LbIcons.laBanHoaGio,
-                  nhan: _theoHuong ? l10n.mapNorthUp : l10n.mapFollowHeading,
-                  onPressed: _doiTheoHuong,
-                ),
-                const SizedBox(height: LbSpacing.sm),
-                LbNutNoi(
-                  icon: LbIcons.ghimGps,
-                  nhan: l10n.mapMyLocation,
-                  onPressed: _veViTri,
-                ),
-              ],
+            // Trên dòng ghi nguồn (cao 48) để không đè nhau ở cỡ chữ lớn.
+            bottom: 48 + LbSpacing.sm,
+            child: Align(
+              alignment: AlignmentDirectional.bottomEnd,
+              heightFactor: 1,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Q60: nút không nền (icon + nhãn), nổi trên bản đồ nhờ
+                  // quầng sáng / bóng chữ; vùng chạm >= 48 dp.
+                  LbNutNoi(
+                    icon: _theoHuong ? LbIcons.bacThuc : LbIcons.laBanHoaGio,
+                    nhan: _theoHuong ? l10n.mapNorthUp : l10n.mapFollowHeading,
+                    onPressed: _doiTheoHuong,
+                  ),
+                  const SizedBox(height: LbSpacing.sm),
+                  LbNutNoi(
+                    icon: LbIcons.ghimGps,
+                    nhan: l10n.mapMyLocation,
+                    onPressed: _veViTri,
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -264,5 +284,58 @@ class _ManBanDoState extends ConsumerState<ManBanDo> {
     final thuocTinh = dau is Map ? dau['properties'] : null;
     final id = thuocTinh is Map ? thuocTinh['id'] : null;
     if (id is String) mo(context, id);
+  }
+}
+
+/// Ghi nguồn dữ liệu (ODbL): luôn thấy trên bản đồ, chạm mở hộp thông tin
+/// trong app. Nền đục và chặn chạm để nút của MapLibre bên dưới không mở
+/// trình duyệt ngoài hộp xác nhận rời app.
+class _GhiNguon extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final chu = Theme.of(context).textTheme;
+    final mau = Theme.of(context).colorScheme;
+    return Tooltip(
+      message: l10n.mapSourceTitle,
+      child: Material(
+        color: mau.surface,
+        child: InkWell(
+          onTap: () => unawaited(
+            showDialog<void>(
+              context: context,
+              builder: (c) => AlertDialog(
+                scrollable: true,
+                title: Text(l10n.mapSourceTitle),
+                content: SelectableText(l10n.mapSourceBody),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(c).pop(),
+                    child: Text(l10n.mapSourceClose),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: LbSpacing.sm),
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(
+                  '© OpenStreetMap',
+                  style: chu.labelSmall,
+                  softWrap: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

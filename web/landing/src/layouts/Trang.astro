@@ -29,8 +29,8 @@ const nav = [
   { href: `${chu}#bao-mat`, nhan: t.nav.baoMat },
   { href: duong('huong'), nhan: t.nav.huongDan },
 ];
-// Q68 (phiếu docs/phieu/20261110-05): Sáng / Tối / Hệ thống, mặc định Tối. public/js/theme.js (hợp đồng chung hệ tsudev:
-// localStorage "tsudev-theme" = light|dark|system, "warm" cũ -> light, thiếu -> dark) nạp CHẶN ngay sau meta theme-color,
+// Q68 (phiếu docs/phieu/20261110-05): Sáng / Tối / Hệ thống, mặc định Tối. public/js/theme.js (hợp đồng chung của hệ:
+// localStorage "tsumind-theme" = light|dark|system, "warm" cũ -> light, thiếu -> dark) nạp CHẶN ngay sau meta theme-color,
 // trước CSS; đặt data-theme + màu thanh địa chỉ trước khung hình đầu. edge/_worker.ts gắn nonce cho mọi <script> nên tệp
 // chạy được dưới 'strict-dynamic'. Tệp KHÔNG có comment (vệ sinh bản build B-05).
 const cheDo = [

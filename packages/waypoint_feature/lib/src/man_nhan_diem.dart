@@ -10,7 +10,7 @@ import 'package:waypoint_feature/src/icon_diem.dart';
 import 'package:waypoint_feature/src/man_dan_duong.dart';
 import 'package:waypoint_feature/src/providers.dart';
 
-/// Mở link `compass.tsudev.com/w/<token>` (App Links): xem điểm, lưu vào
+/// Mở link `compass.tsumind.com/w/<token>` (App Links): xem điểm, lưu vào
 /// danh sách, dẫn đường. Nội dung token là dữ liệu KHÔNG tin cậy: chỉ hiển
 /// thị dạng chữ, không mở link / không chạy gì từ đó.
 class ManNhanDiem extends ConsumerStatefulWidget {

@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
 import { taoAdmin } from './admin';
-import { phucVuBanDo } from './ban-do';
+import { phucVuBanDo } from '../../ban-do/src/ban-do';
 import { donDem, donDep } from './d1/don-dep';
 import { dangKyDinhDanh } from './dinh-danh';
 import { dangKyKenh } from './kenh';

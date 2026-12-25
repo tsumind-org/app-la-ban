@@ -99,9 +99,12 @@ void main() {
   });
 
   test('tokenTuLink', () {
-    expect(tokenTuLink('https://compass.tsudev.com/w/AbC_-1'), 'AbC_-1');
+    expect(tokenTuLink('https://compass.tsumind.com/w/AbC_-1'), 'AbC_-1');
+    // TMNC-EXCEPTION: liên kết đã chia sẻ từ bản cũ vẫn mở được.
+    const cu = 'https://compass.tsudev.com/w/AbC_-1'; // TMNC-EXCEPTION
+    expect(tokenTuLink(cu), 'AbC_-1');
     expect(tokenTuLink('/w/AbC/?utm=1#x'), 'AbC');
-    expect(tokenTuLink('https://compass.tsudev.com/x/AbC'), isNull);
+    expect(tokenTuLink('https://compass.tsumind.com/x/AbC'), isNull);
     expect(tokenTuLink('/w/'), isNull);
   });
 }

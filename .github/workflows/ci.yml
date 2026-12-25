@@ -25,6 +25,7 @@ jobs:
       - run: bash .standards/scripts/sync-standards.sh --check
       - run: bash scripts/check-standards.sh
         env: { GH_TOKEN: '${{ github.token }}' }
+      - run: NAMING_LEGACY=full NAMING_STRICT=1 bash .standards/scripts/check-naming.sh
       - name: Nhãn giao diện Sáng / Tối / Hệ thống (DESIGN_SYSTEM.md 1.1)
         run: python3 -I .standards/scripts/check-giao-dien-app.py packages packages/i18n/lib/src/arb/app_vi.arb
       - name: Không hiện nền tảng đã dừng (PRODUCT_POLICY.md 5.1)
@@ -83,6 +84,7 @@ jobs:
           npm run build -w web/admin
           node web/status/build.mjs
           npm run build -w workers/api
+          npm run build -w workers/ban-do
           node tools/kiem-tra/ve-sinh-ban-build.mjs web/landing/dist web/admin/dist web/status/dist
 
   flutter:

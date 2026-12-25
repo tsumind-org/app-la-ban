@@ -9,7 +9,7 @@ enum CheDoGiaoDien { heThong, sang, toi }
 final class CaiDat {
   const new({
     this.cheDo =
-        CheDoGiaoDien.toi, // Q68: mặc định Tối (hệ tsudev, phiếu 20261110-05)
+        CheDoGiaoDien.toi, // Q68: mặc định Tối (hệ TsuMIND, phiếu 20261110-05)
     this.daXemGioiThieu = false,
   });
 

@@ -1,4 +1,4 @@
-group = "com.tsudev.laban.ar"
+group = "com.tsumind.laban.ar"
 version = "1.0"
 
 buildscript {
@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tsudev.laban.ar"
+    namespace = "com.tsumind.laban.ar"
     compileSdk = 36
 
     compileOptions {

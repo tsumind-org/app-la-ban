@@ -95,7 +95,7 @@ Biến môi trường như board (FLUTTER / GRADLE HOME / JAVA). Không chạy s
 ```bash
 cd app && flutter build apk --profile --flavor dev -t lib/main_dev.dart --target-platform android-arm64
 adb install -r build/app/outputs/flutter-apk/app-dev-profile.apk
-adb shell am start -n com.tsudev.laban.dev/com.tsudev.laban.MainActivity --ez trace-systrace true
+adb shell am start -n com.tsumind.laban.dev/com.tsumind.laban.MainActivity --ez trace-systrace true
 adb shell atrace -b 65536 -t 120 gfx view > at.txt      # người dùng xoay máy liên tục ~30 s trong lúc này
 adb shell dumpsys display | grep -m1 mActiveSfDisplayMode  # tần số màn hình thật
 ```
@@ -124,7 +124,7 @@ Hiệu chuẩn hình số 8 trong app trước (nút hình số 8 trên thanh ti
 | Nhiễu từ | Đưa nam châm / loa lại gần rồi ra xa | hiện cảnh báo nhiễu từ, hướng giữ bằng con quay, hết nhiễu tự hồi phục |
 | Dựng đứng / xoay ngang | Dựng đứng máy (camera sau), xoay màn hình ngang | nhãn "Theo hướng camera sau", ngang không lệch 90° (bẫy CAM BIEN HUONG MAN HINH) |
 | Madgwick vs hệ thống | Agent tạm truyền `uuTienHeThong: true` cho `DichVuHuong` (`dichVuHuongProvider`, chỉ build profile thử, không commit), lặp "Sai số tuyệt đối" | nếu ROTATION_VECTOR tốt hơn rõ -> đổi mặc định (Phát sinh thẻ A3) |
-| Pin | 30 phút để tab La bàn mở, màn hình sáng cố định: `adb shell dumpsys batterystats --reset` trước, `dumpsys batterystats com.tsudev.laban.dev` sau | < 3% / giờ phần app (Spec §15) |
+| Pin | 30 phút để tab La bàn mở, màn hình sáng cố định: `adb shell dumpsys batterystats --reset` trước, `dumpsys batterystats com.tsumind.laban.dev` sau | < 3% / giờ phần app (Spec §15) |
 
 ### 3.3 Ghi kết quả
 

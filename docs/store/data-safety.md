@@ -40,8 +40,8 @@ Trả lời "Không" ở câu đầu thì Play ẩn các câu về mã hoá khi 
 - **Camera**: không lưu / không gửi khung hình.
 - **Xuất JSON / GPX / KML**: người dùng chọn nơi lưu qua SAF.
 - **Kiểm bản mới**: `GET` một tệp chung ở `tsumind.com`, không kèm tham số hay mã thiết bị.
-- **Tải ô bản đồ** (`compass-api.tsudev.com/ban-do/...`): yêu cầu HTTP thông thường, không kèm mã thiết bị. **CHƯA CHỐT**: Worker đang
-  bật nhật ký kỹ thuật (`observability`) nên có thể không được tính là "xử lý tạm thời". Chốt cùng nguồn bản đồ (Phase NB1) trước khi nộp.
+- **Tải ô bản đồ** (`compass-map.tsumind.com/ban-do/...`): yêu cầu HTTP thông thường, không kèm mã thiết bị, chỉ có địa chỉ ô cần xem. Máy chủ của ta tắt nhật ký
+  và không có nơi lưu, nên là "xử lý tạm thời", không phải thu thập (ADR-0005). `workers/ban-do/test/cau-hinh.test.ts` chặn việc bật lại nhật ký.
 - **Khiếu nại** (email, mô tả): gửi ở WEBSITE, không qua app.
 
 ## 4. Bên thứ ba

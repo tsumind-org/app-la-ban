@@ -7,7 +7,7 @@ import Security
 /// lưu sang máy khác. Thư mục dữ liệu nằm trong Application Support, gắn cờ
 /// loại khỏi backup.
 public class KhoKhoaPlugin: NSObject, FlutterPlugin {
-  private static let dichVu = "com.tsudev.laban.csdl"
+  private static let dichVu = "com.tsumind.laban.csdl"
   private static let taiKhoan = "khoa_csdl_v1"
   private static let doDaiKhoa = 32
   private let hang = DispatchQueue(label: "la_ban.luu_tru")

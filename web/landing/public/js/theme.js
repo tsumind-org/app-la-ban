@@ -1,6 +1,7 @@
 (function () {
   'use strict';
-  var KHOA = 'tsudev-theme';
+  var KHOA = 'tsumind-theme';
+  var KHOA_CU = 'tsudev-theme';
   var LUA_CHON = ['light', 'dark', 'system'];
   var MAC_DINH = 'dark';
   var NEN = { light: '#fafafa', dark: '#0a0a0a' };
@@ -13,6 +14,13 @@
     if (trongPhien) return trongPhien;
     try {
       var v = localStorage.getItem(KHOA);
+      if (v === null) {
+        v = localStorage.getItem(KHOA_CU);
+        if (v !== null) {
+          localStorage.setItem(KHOA, v);
+          localStorage.removeItem(KHOA_CU);
+        }
+      }
       if (v === 'warm') return 'light';
       return LUA_CHON.indexOf(v) >= 0 ? v : MAC_DINH;
     } catch {

@@ -1,5 +1,7 @@
 # Đối chiếu Google Play Console - La bàn (giao diện tiếng Việt)
 
+> **26/12/2026 - ADR-0004, ADR-0005 thay các phần sau của tệp này**: mọi bước E1/E2 và tắt, bật chặn chế độ Nhà phát triển (đã bỏ); mục app cũ `com.tsudev.laban` (tạo mục mới `com.tsumind.laban`). Khác nhau thì theo `huong-dan-play-console.md`.
+
 Tổng hợp 06/11/2026 từ video giao diện Play Console của người dùng (thư mục ngoài repo, không commit) + mã nguồn `main`.
 Mục đích: điền / sửa / kiểm Play Console THEO ĐÚNG THỨ TỰ, không để hai nơi nói khác nhau (nguyên nhân hay bị từ chối).
 Tệp chi tiết từng ô: `huong-dan-play-console.md` (Phần A-F) - tệp NÀY là danh sách đối chiếu + thứ tự + chỗ đang lệch.

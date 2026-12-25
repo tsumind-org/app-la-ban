@@ -4,12 +4,15 @@
 // Máy đã cài app: App Links mở thẳng app, không tới trang này.
 import Trang from '../../layouts/Trang.astro';
 import { DUONG_DAN, NOI_DUNG } from '../../i18n/noi-dung';
+import { laMaGoiCu, napBanApk } from '../../lib/apk';
 
 const t = NOI_DUNG.diem;
+// Tới khi có bản APK mã gói mới, nút "Mở trong app" vẫn phải gọi app đang phát hành.
+const maGoiCu = laMaGoiCu(await napBanApk());
 ---
 <Trang trang="diem">
   <section class="dau-trang khung diem">
-    <div class="ban the" data-diem>
+    <div class="ban the" data-diem data-ma-goi-cu={maGoiCu}>
       <h1 data-o="ten">{t.tieuDe}</h1>
       <p data-o="dang-doc">{t.dangDoc}</p>
       <p class="loi" data-o="loi" role="alert" hidden data-hong={t.loiHong} data-het-han={t.loiHetHan} data-phien-ban-la={t.loiMoiHon} />

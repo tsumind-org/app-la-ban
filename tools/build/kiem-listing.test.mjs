@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { kiemListing, phanTichListing } from './kiem-listing-luat.mjs';
 
-const md = ({ ten = 'La bàn - TsuDev Compass', ngan = 'La bàn bắc thực', day = 'Mô tả.' } = {}) => `
+const md = ({ ten = 'La bàn - TsuMIND Compass', ngan = 'La bàn bắc thực', day = 'Mô tả.' } = {}) => `
 <!-- listing:vi -->
 ### Tên
 ${ten}
@@ -17,7 +17,7 @@ ${day}
 
 test('đọc đúng 3 mục, mô tả nhiều đoạn', () => {
   const ds = phanTichListing(md({ day: 'Dòng 1.\n\nDòng 2.' }));
-  assert.equal(ds.vi.ten, 'La bàn - TsuDev Compass');
+  assert.equal(ds.vi.ten, 'La bàn - TsuMIND Compass');
   assert.equal(ds.vi.day, 'Dòng 1.\n\nDòng 2.');
   assert.deepEqual(kiemListing(ds), []);
 });

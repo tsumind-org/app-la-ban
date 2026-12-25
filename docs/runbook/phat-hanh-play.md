@@ -29,6 +29,8 @@ node tools/build/kiem-listing.mjs   # độ dài tên / mô tả ngắn / mô t�
   rồi "Đăng ký quyền truy cập bản phát hành công khai". Internal testing không bị điều kiện này -> R2b làm được ngay khi
   xác minh xong; R4 phụ thuộc thêm 14 ngày thử kín. Người dùng gom >= 12 Gmail.
 
+> **26/12/2026 (ADR-0005)**: mã gói đổi thành `com.tsumind.laban`. Các mục 2 và 3 dưới đây là lịch sử của mục app cũ `com.tsudev.laban`; phải tạo mục app mới.
+
 ## 2. Tạo ứng dụng + Play App Signing (ĐÃ XONG 04/11/2026 - Q63)
 
 - App "La bàn - TsuDev Compass" (`com.tsudev.laban`, app id 4973918380597875482) đã tạo. Bản AAB đầu tải lên không qua
@@ -61,23 +63,9 @@ lên cùng kênh (build: `./tools/build/build-aab.sh`, chép sang `C:\Users\devn
 4. Cổng R2: cài từ link opt-in trên Galaxy M32 -> mở app -> SOC thấy thiết bị có phán quyết app `PLAY_RECOGNIZED`.
 5. Đo download size Play hiển thị (Android vitals > App size) và đối chiếu `kich-thuoc.txt`.
 
-## 4. Kỳ duyệt: kill-switch + miễn trừ thiết bị duyệt
+## 4. Kỳ duyệt
 
-Trước mỗi lần gửi duyệt: E0 + E1 ở `docs/store/huong-dan-play-console.md` (SOC tích `chanDevMode` four-eyes,
-`./tools/build/ky-duyet-play.sh bat`, miễn trừ ASN Google); duyệt xong E2 (`ky-duyet-play.sh tat`).
-
-### 4a. Miễn trừ thiết bị duyệt / pre-launch (agent-laban, Worker)
-
-Thiết bị duyệt của Google và pre-launch report (Firebase Test Lab) có thể là giả lập / máy đã mở khoá -> điểm rủi ro cao.
-Không dùng định danh phần cứng (CLAUDE.md) -> thêm quy tắc cho phép (`choPhep`, khớp `asn`) ở SOC cho ASN của Google
-(AS15169, AS396982) trong thời gian duyệt, có hạn + lý do + audit; gỡ sau khi duyệt xong. Trạng thái `banned` (màn khoá)
-không bao giờ áp tự động cho thiết bị khớp quy tắc này.
-
-Cách làm (đã có từ 02/11/2026): SOC -> **Can thiệp** -> mục **Danh sách cho phép** -> nút **ASN Google Play review**
-(điền AS15169 + AS396982) -> chọn hạn 7 hoặc 30 ngày -> lý do + passkey (Security Admin). Worker chuyển ASN của kết nối
-(`request.cf.asn`) vào Threat Engine cho mọi sự kiện (app, bẫy, giới hạn tốc độ, khiên web), nên thiết bị qua mạng Google
-được cho điểm 0 + rule chỉ shadow (vẫn ghi sự kiện để xem lại). Gỡ bằng nút **Gỡ miễn trừ** khi duyệt xong. Mọi lần thêm /
-gỡ ghi audit `cho-phep:them` / `cho-phep:go`.
+Không còn bước tắt chặn hay miễn trừ thiết bị duyệt (ADR-0004, ADR-0005). Danh sách kiểm: Phần E ở `docs/store/huong-dan-play-console.md`.
 
 ## 5. Sau duyệt
 

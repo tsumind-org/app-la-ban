@@ -30,7 +30,7 @@ void main() {
     expect(c(Flavor.dev).appName, 'La bàn DEV');
     expect(c(Flavor.staging).appName, 'La bàn STG');
     expect(c(Flavor.prod).appName, 'La bàn');
-    expect(c(Flavor.prod).goi, 'com.tsudev.laban');
-    expect(c(Flavor.dev).goi, 'com.tsudev.laban.dev');
+    expect(c(Flavor.prod).goi, 'com.tsumind.laban');
+    expect(c(Flavor.dev).goi, 'com.tsumind.laban.dev');
   });
 }

@@ -1,3 +1,5 @@
+// ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:map_feature/map_feature.dart';
 import 'package:test_kit/test_kit.dart';
@@ -62,5 +64,22 @@ void main() {
     await tester.tap(find.byTooltip('Bản đồ ngoại tuyến'));
     await tester.pumpAndSettle();
     expect(find.byType(ManVungOffline), findsOneWidget);
+  });
+
+  testWidgets('ghi nguồn: luôn thấy, chạm mở hộp trong app rồi đóng', (
+    tester,
+  ) async {
+    await tester.pumpWidget(banDoThu(const ManBanDo(), o: oChup.first));
+    expect(find.text('© OpenStreetMap'), findsOneWidget);
+    // Sát góc dưới trái: phủ nút ghi nguồn của MapLibre.
+    final o = tester.getRect(find.byTooltip('Nguồn dữ liệu bản đồ'));
+    expect(o.left, 0);
+    expect(o.bottom, tester.getRect(find.byType(Scaffold)).bottom);
+    await tester.tap(find.text('© OpenStreetMap'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('openstreetmap.org/copyright'), findsOneWidget);
+    await tester.tap(find.text('Đóng'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
   });
 }

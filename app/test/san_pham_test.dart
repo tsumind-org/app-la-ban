@@ -13,9 +13,9 @@ void main() {
     expect(dong.substring('version:'.length).trim(), phienBanApp);
   });
 
-  test('bản miễn phí: gói com.tsudev.laban, phiên bản của app này', () {
+  test('bản miễn phí: gói com.tsumind.laban, phiên bản của app này', () {
     final c = cauHinhMienPhi(Flavor.prod);
-    expect(c.goi, 'com.tsudev.laban');
+    expect(c.goi, 'com.tsumind.laban');
     expect(c.phienBan, phienBanApp);
   });
 
