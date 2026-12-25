@@ -229,41 +229,54 @@ void main() {
     expect(find.byType(SnackBar), findsOneWidget);
   });
 
-  testWidgets('Cập nhật ngay hỏi xác nhận rồi mới mở trang tải', (t) async {
-    datHeThong(t, oChup.first);
-    final mo = <String>[];
-    await t.pumpWidget(
-      ProviderScope(
-        overrides: [congCapNhatProvider.overrideWithValue(await congDaKhoa(t))],
-        child: MaterialApp(
-          localizationsDelegates: const [
-            LbL10n.delegate,
-            // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
-            GlobalCupertinoLocalizations.delegate,
+  for (final (kenh, trang, nut) in [
+    ('github', trangTai, 'Mở trang tải bản mới'),
+    ('play', trangPlay, 'Mở Google Play'),
+  ]) {
+    testWidgets('kênh $kenh: Cập nhật ngay hỏi xác nhận rồi mới mở', (t) async {
+      datHeThong(t, oChup.first);
+      final mo = <String>[];
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [
+            congCapNhatProvider.overrideWithValue(await congDaKhoa(t)),
           ],
-          locale: const Locale('vi'),
-          supportedLocales: const [Locale('vi')],
-          builder: (_, con) => KhungCapNhat(
-            moTrang: (u) async {
-              mo.add('$u');
-              return true;
-            },
-            child: con!,
+          child: MaterialApp(
+            localizationsDelegates: const [
+              LbL10n.delegate,
+              // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            locale: const Locale('vi'),
+            supportedLocales: const [Locale('vi')],
+            builder: (_, con) => KhungCapNhat(
+              kenh: kenh,
+              moTrang: (u) async {
+                mo.add('$u');
+                return true;
+              },
+              child: con!,
+            ),
+            home: const SizedBox(),
           ),
-          home: const SizedBox(),
         ),
-      ),
-    );
-    await t.pumpAndSettle();
-    await t.tap(find.text('Cập nhật ngay'));
-    await t.pumpAndSettle();
-    expect(mo, isEmpty);
-    await t.tap(find.text('Mở trang tải bản mới'));
-    await t.pumpAndSettle();
-    expect(mo, [trangTai]);
+      );
+      await t.pumpAndSettle();
+      await t.tap(find.text('Cập nhật ngay'));
+      await t.pumpAndSettle();
+      expect(mo, isEmpty);
+      await t.tap(find.text(nut));
+      await t.pumpAndSettle();
+      expect(mo, [trang]);
+    });
+  }
+
+  test('mã app trùng cấu hình Android', () {
+    final g = File('../../app/android/app/build.gradle.kts');
+    expect(g.readAsStringSync(), contains('applicationId = "$maApp"'));
   });
 
   testWidgets('mất mạng: dùng app bình thường', (t) async {

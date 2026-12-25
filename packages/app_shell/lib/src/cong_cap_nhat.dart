@@ -20,8 +20,14 @@ const kenhPhatHanh = String.fromEnvironment(
   defaultValue: 'github',
 );
 
-/// Trang tải bản mới.
+/// Trang tải bản mới trên website.
 const trangTai = 'https://compass.tsumind.com/tai-ve/';
+
+/// Mã app bản phát hành (`applicationId` ở `app/android/app/build.gradle.kts`).
+const maApp = 'com.tsudev.laban';
+
+/// Trang của app trên Google Play.
+const trangPlay = 'https://play.google.com/store/apps/details?id=$maApp';
 
 /// Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2). null: chế độ an toàn hoặc test.
 final congCapNhatProvider = Provider<TsuUpdateGate?>((_) => null);
@@ -83,10 +89,19 @@ TsuUpdateGate taoCongCapNhat(
 /// Bọc toàn app (MaterialApp.builder): có bản mới thì chỉ còn màn cập nhật.
 /// Khi khoá, app bên dưới bị gỡ hẳn để nhả cảm biến, camera và vị trí.
 class KhungCapNhat extends ConsumerWidget {
-  const new({required this.child, this.moTrang = moTrangLaBan, super.key});
+  const new({
+    required this.child,
+    this.moTrang = moTrangLaBan,
+    this.kenh = kenhPhatHanh,
+    super.key,
+  });
 
   final Widget child;
   final Future<bool> Function(Uri) moTrang;
+
+  /// Bản cài từ Google Play phải cập nhật ở đó: gói tải từ website có thể mang
+  /// chữ ký khác nên không cài đè được.
+  final String kenh;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,9 +111,10 @@ class KhungCapNhat extends ConsumerWidget {
       gate: gate,
       onUpdate: (c) => showTsuOpenExternal(
         c,
-        trangTai,
+        kenh == 'play' ? trangPlay : trangTai,
         ten: 'La bàn',
-        dich: 'trang tải bản mới',
+        dich: kenh == 'play' ? 'Google Play' : 'trang tải bản mới',
+        policy: const TsuLinkPolicy(applicationId: maApp),
         launcher: moTrang,
       ),
       onExport: (c) => _xuat(c, ref),
