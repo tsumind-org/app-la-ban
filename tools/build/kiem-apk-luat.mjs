@@ -2,7 +2,7 @@
 // Dùng bởi tools/build/kiem-apk.mjs (gọi trong phat-hanh-apk.sh trước khi tải lên).
 
 /** Thành phần được phép exported không cần quyền: chỉ màn chính (launcher). */
-export const EXPORTED_CHO_PHEP = new Set(['com.tsudev.laban.MainActivity']);
+export const EXPORTED_CHO_PHEP = new Set(['com.tsumind.laban.MainActivity']);
 
 /** Quyền chỉ hệ thống / adb có (protectionLevel signature|privileged): exported kèm quyền này không mở cho app khác. */
 export const QUYEN_HE_THONG = new Set(['android.permission.DUMP']);

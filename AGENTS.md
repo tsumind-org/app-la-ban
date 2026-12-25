@@ -1,4 +1,4 @@
-# CLAUDE.md - app "La bàn" (Smart Compass) · `compass.tsudev.com`
+# CLAUDE.md - app "La bàn" (Smart Compass) · `compass.tsumind.com`
 
 Repo ĐỘC LẬP `~/projects/app-la-ban` (GitHub private, tên chốt ở N0). Không dùng chung mã, dữ liệu, bí mật, Worker, D1, Pages
 project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `ttpvhcc`, `wedding-sumy`, ...). ĐỪNG sửa tệp ngoài thư mục này.
@@ -7,7 +7,7 @@ project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `t
 > này rồi chạy `./agents.sh sync-agents-md` (cổng phát hành kiểm tra hai tệp trùng nhau).
 
 ## Sản phẩm (tóm tắt - chi tiết ở kế hoạch)
-- App la bàn Flutter cho Android + iOS, chỉ tiếng Việt, giao diện đen tuyền + tím của hệ tsudev (Q68, mặc định Tối; logo kim cyan / coral riêng), bộ icon riêng.
+- App la bàn Flutter cho Android + iOS, chỉ tiếng Việt, giao diện đen tuyền + tím của hệ TsuMIND (Q68, mặc định Tối; logo kim cyan / coral riêng), bộ icon riêng.
 - App không gửi dữ liệu người dùng, không giám sát thiết bị (ADR-0004); máy chủ giám sát còn chạy cho bản 0.1.0-beta.17 trở về trước. Web (landing + admin) có lớp khiên chống sao chép / DevTools + CSP nghiêm.
 - Phát hành Google Play + App Store; KHÔNG quảng cáo (Q69 - luật lớp + build-aab.sh chặn); KHÔNG bán gì, không lối góp tiền (ADR-0003).
 
@@ -26,7 +26,7 @@ packages/               core · design_system · sensors · compass_feature · l
                         ar_feature · settings_feature · security_sdk · storage · i18n
                         app_shell (vỏ app: entry, DI, router, theme - nhận CauHinhSanPham)
 workers/api/            Worker la-ban-api: src/ (routes, threat/, attest/, admin/) · migrations/ (D1, BẤT BIẾN) · wrangler.toml
-web/landing/            Astro - compass.tsudev.com
+web/landing/            Astro - compass.tsumind.com
 web/admin/              Vite React - SOC dashboard
 web/shield/             gói @laban/web-shield (chống sao chép / DevTools) dùng chung cho landing + admin
 design/                 tokens.json (nguồn duy nhất) · logo/ · icons/ · store/ · LICENSES

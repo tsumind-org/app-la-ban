@@ -75,6 +75,16 @@ void main() {
     });
   }
 
+  test('GPX do app mã gói cũ xuất: nhập đủ, giữ id và giờ sửa', () {
+    const mienCu = 'compass.tsudev.com'; // TMNC-EXCEPTION
+    final cu = xuatGpx(
+      mau,
+      luc: 1761800000000,
+    ).replaceAll('compass.tsumind.com', mienCu);
+    expect(cu, contains(mienCu));
+    expect(nhapTep(cu).diem.map(tuNhap).toList(), mau);
+  });
+
   test('GPX của app khác: không tên, cmt thay desc, có trk bỏ qua, toạ độ '
       'hỏng bị bỏ', () {
     const s = '''

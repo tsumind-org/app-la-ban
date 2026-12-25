@@ -3,7 +3,7 @@
 #   1. kiểm: đang ở main (hoặc HEAD tách rời) sạch, trùng origin/main, có khoá upload ngoài repo, tag chưa tồn tại
 #   2. build prod release --obfuscate --split-debug-info: một APK cho mỗi ABI - arm64-v8a (gần như mọi máy) + armeabi-v7a (máy 32-bit) - KHÔNG universal (QUYET_DINH Q36)
 #   3. apksigner verify + so chứng chỉ với khoá upload, SHA-256
-#   4. R2 la-ban-cdn/android/ (tên có phiên bản, bất biến) + latest.json -> compass-cdn.tsudev.com/android/
+#   4. R2 la-ban-cdn/android/ (tên có phiên bản, bất biến) + latest.json -> compass-cdn.tsumind.com/android/
 #   5. GitHub Release pre-release v<phiên bản> kèm SHA256SUMS
 #   (trước 4: tools/build/kiem-virustotal.sh - có cờ thì dừng, phiếu AV1)
 # --thu: chỉ build + kiểm (không tải lên, không cần main sạch). Phiên bản lấy từ app/pubspec.yaml (vd 0.1.0-beta.1+1).
@@ -85,7 +85,7 @@ const fs = require('node:fs');
 const sums = Object.fromEntries(fs.readFileSync(`${ra}/SHA256SUMS.txt`, 'utf8').trim().split('\n').map((d) => d.split(/\s+/).reverse()));
 const tep = (loai) => {
   const tenTep = `la-ban_${ten}_android-${loai}.apk`;
-  return { loai, ten: tenTep, url: `https://compass-cdn.tsudev.com/android/${tenTep}`, co: fs.statSync(`${ra}/${tenTep}`).size, sha256: sums[tenTep] };
+  return { loai, ten: tenTep, url: `https://compass-cdn.tsumind.com/android/${tenTep}`, co: fs.statSync(`${ra}/${tenTep}`).size, sha256: sums[tenTep] };
 };
 process.stdout.write(JSON.stringify({
   phienBan: ten, maPhienBan: Number(ma), ngay: new Date().toISOString(), minSdk: Number(minSdk), chungChiSha256: cert,
@@ -114,7 +114,7 @@ put "$RA/latest.json" android/latest.json 'application/json' 'public, max-age=60
 
 for f in "$RA"/*.apk; do
   b=$(basename "$f")
-  THAT=$(curl -sfL "https://compass-cdn.tsudev.com/android/$b" | sha256sum | cut -d' ' -f1)
+  THAT=$(curl -sfL "https://compass-cdn.tsumind.com/android/$b" | sha256sum | cut -d' ' -f1)
   grep -q "$THAT  $b" "$RA/SHA256SUMS.txt" || { echo "SHA-256 bản trên CDN khác bản build: $b" >&2; exit 1; }
 done
 echo "✓ CDN đúng SHA-256"
@@ -122,7 +122,7 @@ echo "✓ CDN đúng SHA-256"
 if [ "$GITHUB" = 1 ]; then
   export GH_TOKEN="${GH_TOKEN:-$(gh auth token --user tsumind-dev)}"
   {
-    echo "Bản thử nghiệm Android (APK ký bằng khoá upload TsuDev, chưa qua Google Play)."
+    echo "Bản thử nghiệm Android (APK ký bằng khoá upload TsuMIND, chưa qua Google Play)."
     echo
     echo "- \`la-ban_${TEN}_android-arm64.apk\`: điện thoại Android 64-bit đời mới (khuyên dùng)"
     echo "- \`la-ban_${TEN}_android-armv7.apk\`: máy Android 32-bit đời cũ (Android $MIN_SDK+) - chỉ dùng khi bản arm64 không cài được"

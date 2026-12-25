@@ -13,7 +13,7 @@ export type BanApk = {
   tep: TepApk[];
 };
 
-export const URL_LATEST = 'https://compass-cdn.tsudev.com/android/latest.json';
+export const URL_LATEST = 'https://compass-cdn.tsumind.com/android/latest.json';
 
 function hopLe(x: unknown): x is BanApk {
   const b = x as BanApk;
@@ -22,7 +22,7 @@ function hopLe(x: unknown): x is BanApk {
     /^[0-9a-f]{64}$/.test(b.chungChiSha256 ?? '') &&
     Array.isArray(b.tep) &&
     b.tep.length > 0 &&
-    b.tep.every((t) => t.url.startsWith('https://compass-cdn.tsudev.com/android/') && /^[0-9a-f]{64}$/.test(t.sha256) && t.co > 0)
+    b.tep.every((t) => t.url.startsWith('https://compass-cdn.tsumind.com/android/') && /^[0-9a-f]{64}$/.test(t.sha256) && t.co > 0)
   );
 }
 

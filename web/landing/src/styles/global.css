@@ -51,7 +51,7 @@
 :root {
   --rong: 1120px;
   --le: max(16px, calc((100% - var(--rong)) / 2));
-  /* Q68 + STD50: nền đen tuyền liền mạch của hệ tsudev, màu nhấn cam kim la bàn (compass, hue 47) chỉ ở điểm nhấn, một
+  /* Q68 + STD50: nền đen tuyền liền mạch của hệ TsuMIND, màu nhấn cam kim la bàn (compass, hue 47) chỉ ở điểm nhấn, một
      quầng TĨNH ở đỉnh trang; gradient màu chính -> nhấn chỉ cho chữ nhấn, không cho nút. */
   --gradient: linear-gradient(90deg, var(--lb-color-gradient-start), var(--lb-color-gradient-end));
   --nen-hero: transparent;

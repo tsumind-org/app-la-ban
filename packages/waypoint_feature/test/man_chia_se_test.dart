@@ -69,7 +69,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('gui-link')));
     await tester.pumpAndSettle();
     expect(nt.chiaSe.single, link());
-    expect(link(), startsWith('https://compass.tsudev.com/w/'));
+    expect(link(), startsWith('https://compass.tsumind.com/w/'));
   });
 
   testWidgets('cờ chia sẻ tắt -> không tạo link', (tester) async {

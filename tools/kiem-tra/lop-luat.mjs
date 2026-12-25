@@ -22,7 +22,7 @@ export const TANG = {
 };
 
 /**
- * Gói nội bộ / SDK mang quảng cáo. Q69 (T4, tsudev-standards PRODUCT_POLICY mục 3): KHÔNG gói / app nào trong workspace
+ * Gói nội bộ / SDK mang quảng cáo. Q69 (T4, tsumind-standards PRODUCT_POLICY mục 3): KHÔNG gói / app nào trong workspace
  * được phụ thuộc (kể cả dev_dependencies) - bản miễn phí cũng không quảng cáo; AAB còn được kiểm dex + `AD_ID` ở build-aab.sh.
  */
 export const GOI_QUANG_CAO = new Set([

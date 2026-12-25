@@ -7,9 +7,10 @@ import 'package:map_feature/src/du_lieu/vung_offline.dart';
 // điểm (waypoint_feature), vị trí
 // (location_feature), hướng (compass_feature) vào các provider dưới đây.
 
-/// Gốc Worker phục vụ /ban-do (theo flavor).
+/// Gốc máy chủ ô bản đồ (`/ban-do`): chỉ phát bản đồ, không lưu nhật ký
+/// (ADR-0005). Mọi môi trường dùng chung vì dữ liệu công khai.
 final gocBanDoProvider = Provider<String>(
-  (_) => 'https://compass-api.tsudev.com',
+  (_) => 'https://compass-map.tsumind.com',
 );
 
 /// Điểm vẽ trên bản đồ.

@@ -1,4 +1,4 @@
-group = "com.tsudev.laban.storage"
+group = "com.tsumind.laban.storage"
 version = "1.0"
 
 buildscript {
@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tsudev.laban.storage"
+    namespace = "com.tsumind.laban.storage"
     compileSdk = 36
 
     compileOptions {

@@ -51,7 +51,7 @@ printf '%s\n' "$DOI" | grep -qE '^(workers|web|tools)/|^(package(-lock)?\.json|t
 if [ "$CHE_DO" = day-du ] || [ "$WEB_DOI" = 1 ]; then
   buoc "Web: lint + typecheck + test"
   npx eslint --max-warnings 0 .
-  for ws in workers/api web/shield web/admin web/landing; do
+  for ws in workers/api workers/ban-do web/shield web/admin web/landing; do
     if [ "$CHE_DO" = day-du ] || ws_doi "$ws" || printf '%s\n' "$DOI" | grep -qE '^(package-lock\.json|tsconfig\.base\.json)$'; then
       echo "-- $ws"
       npm run typecheck -w "$ws" --if-present --silent
@@ -95,6 +95,7 @@ if [ "$CHE_DO" = day-du ]; then
   npm run build -w web/admin --silent
   node web/status/build.mjs >/dev/null
   npm run build -w workers/api --silent >/dev/null
+  npm run build -w workers/ban-do --silent >/dev/null
   node tools/kiem-tra/ve-sinh-ban-build.mjs web/landing/dist web/admin/dist web/status/dist
 
   buoc "Quét bí mật"

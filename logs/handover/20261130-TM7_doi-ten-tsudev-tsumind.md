@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-TM7-app-la-ban
 - **Từ**: phiên điều phối `tsudev-standards` (lane B `TM-B-phieu-repo`, phiếu gốc `20261130-TM7R`) - **Đến**: phiên agent của repo `app-la-ban`
 - **Thời điểm**: 02:41 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Phiên bản phiếu**: 3 (30/11/2026, theo D-14..D-18; thay bản 1-2 cùng ngày)
 - **Nhánh git**: tự tạo `chore/tm7-doi-ten-tsumind` từ `main` (một PR riêng, không trộn tính năng)
 
@@ -128,7 +128,10 @@ Phân loại repo: **sản phẩm**.
 
 ## 7. Kết quả xử lý (agent repo `app-la-ban` điền)
 
--
+- 26/12/2026, ADR-0005. Mã gói `com.tsumind.laban`, App Links, liên kết chia sẻ, tài liệu, trang web đã đổi; cổng tên đạt và bật trong CI.
+- `allowlist-legacy.txt` giữ lịch sử, máy chủ giám sát sắp dừng, và liên kết của app mã gói cũ.
+- B8: Android coi mã gói mới là app khác nên không đọc được dữ liệu cũ. Người dùng thử chuyển điểm mốc bằng tệp. Khoá ký giữ nguyên.
+- Phần chờ ở `docs/PLAN.md` Phase TM7: mục app mới trên Google Play, `compass-cdn.tsumind.com`, dọn mã máy chủ cũ.
 
 ---
 

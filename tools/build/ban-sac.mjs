@@ -1,4 +1,4 @@
-// Bản sắc sản phẩm (tsudev-standards v5.0.0, phiếu STD50): bảng màu KHÔNG khai tại repo này.
+// Bản sắc sản phẩm (tsumind-standards v5.0.0, phiếu STD50): bảng màu KHÔNG khai tại repo này.
 // Lớp nền (nền / chữ / viền / trạng thái) lấy từ .standards/tokens/design-tokens.json, lớp sản phẩm
 // (màu chính / nhấn / glow) lấy từ .standards/tokens/products/compass.json, rồi ánh xạ sang tên vai trò
 // của design_system (LbColors) lúc build. Hàm THUẦN: gopMau(nen, sanPham); docTokens() đọc tệp.

@@ -23,5 +23,5 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.tsudev.laban.diem
+        package: com.tsumind.laban.diem
         pluginClass: DiemPlugin

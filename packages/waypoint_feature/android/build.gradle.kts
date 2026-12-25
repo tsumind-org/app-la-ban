@@ -1,4 +1,4 @@
-group = "com.tsudev.laban.diem"
+group = "com.tsumind.laban.diem"
 version = "1.0"
 
 buildscript {
@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tsudev.laban.diem"
+    namespace = "com.tsumind.laban.diem"
     compileSdk = 36
 
     compileOptions {

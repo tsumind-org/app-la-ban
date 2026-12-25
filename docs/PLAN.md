@@ -12,8 +12,8 @@
 - [x] Phạm vi: gỡ hẳn phần gửi dữ liệu và giám sát thiết bị (chủ dự án duyệt 26/12/2026, ADR-0004).
 - [x] Gỡ các lệnh gọi `/v1/device/*`, `/v1/session/*`, `/v1/events`, `/v1/app/su-co`, `/v1/status`, `/v1/config` ở app.
 - [x] Sửa trang quyền riêng tư, tờ khai An toàn dữ liệu, ghi chú cho người duyệt.
-- [ ] 👤 Bản đồ: app tải ô bản đồ từ máy chủ của mình. Chọn đóng gói sẵn trong app hay xin ngoại lệ ở bộ quy ước (khuôn E5 không cho đích cố định).
-- [ ] Thêm `network-egress.json` và cổng vào CI, sau khi chốt nguồn bản đồ.
+- [x] Bản đồ: máy chủ riêng không lưu nhật ký, theo ngoại lệ ADR-0057 của bộ quy ước (chủ dự án duyệt 26/12/2026, ADR-0005).
+- [x] Thêm `network-egress.json`; `check-standards.sh` trong CI chạy cổng này.
 - [ ] 👤 Dừng máy chủ giám sát và xoá dữ liệu đã nhận, sau khi mọi người dùng thử đã rời bản 0.1.0-beta.17.
 
 ## Phase CN2 - Cập nhật một chạm (LO-0072, DP-0003)
@@ -37,11 +37,13 @@
 
 **Nghiệm thu**: `NAMING_LEGACY=full NAMING_STRICT=1 check-naming.sh` đạt và bật trong CI. Đo 25/12/2026: 925 dòng.
 
-- [ ] Nếu Phase NB1 gỡ máy chủ thì không dựng `compass-api.tsumind.com`; nếu giữ thì dựng trước khi đổi nơi gọi.
-- [ ] Chuyển `latest.json` và tệp APK khỏi `compass-cdn.tsudev.com`.
-- [ ] Mã gói `com.tsudev.laban`: chưa lên Google Play nên đổi trước lần nộp đầu; sau khi nộp thì không đổi được.
-- [ ] App Links và liên kết chia sẻ sang `compass.tsumind.com`, vẫn mở được liên kết cũ.
-- [ ] Allowlist cho lịch sử; đổi phần còn lại.
+- [x] Không dựng `compass-api.tsumind.com`: máy chủ giám sát sẽ dừng (Phase NB1); bản đồ chạy ở `compass-map.tsumind.com`.
+- [ ] Mã đã đọc và ghi `compass-cdn.tsumind.com`; gắn tên miền này vào kho `la-ban-cdn` trước lần phát hành APK kế.
+- [x] Mã gói `com.tsumind.laban` (ADR-0005).
+- [ ] 👤 Tạo mục app mới trên Google Play với mã gói mới; agent thay vân tay khoá ký ở `flavor.dart` và `assetlinks.json`.
+- [x] App Links và liên kết chia sẻ sang `compass.tsumind.com`, vẫn mở được liên kết cũ.
+- [x] `allowlist-legacy.txt` cho lịch sử và máy chủ sắp dừng; cổng tên bật trong CI.
+- [ ] Khi dừng máy chủ giám sát: gỡ `workers/api`, `web/admin`, `web/shield`, `web/status`, `tools/cloudflare`, `tools/thu` rồi bỏ các dòng tương ứng ở `allowlist-legacy.txt`.
 
 ## Phase GD1 - Logo và biểu tượng (HD-0117, HD-0154)
 
@@ -55,7 +57,7 @@
 **Nghiệm thu**: ca test ở `.standards/docs/templates/MO_NGOAI_APP.md` mục 3 điểm 9 đạt.
 
 - [x] Liên kết chính sách, trang tải và Google Play đi qua hộp xác nhận của gói `tsumind_ui`; chỉ mở địa chỉ trong danh sách cho phép. App không còn liên kết yêu cầu xoá dữ liệu và khiếu nại (ADR-0004).
-- [ ] Nút ghi nguồn OpenStreetMap trên bản đồ do MapLibre tự mở trình duyệt: thay bằng ghi nguồn của app khi chốt nguồn bản đồ (Phase NB1).
+- [x] Ghi nguồn OpenStreetMap là dòng chữ của app, phủ nút của MapLibre (nút đó tự mở trình duyệt).
 
 ## Phase RQ1 - Lý do cho cảnh báo còn mở
 
@@ -71,7 +73,7 @@
 
 ⏰ 26/12/2026 - điều kiện: NB1, VI1 và đổi mã gói ở TM7 xong - lý do: chủ dự án ấn định ngày (DP-0010).
 
-- [ ] 👤 Màn chặn chế độ Nhà phát triển (Q57): không còn tắt được từ xa, trong khi máy thử tự động của Google thường bật gỡ lỗi. Chọn bỏ chặn hoặc chỉ cảnh báo trước khi gửi duyệt.
+- [x] Bỏ màn chặn chế độ Nhà phát triển (chủ dự án duyệt 26/12/2026, ADR-0005).
 - [ ] Sửa `docs/store/data-safety.md`, `play-listing.md` cho khớp bản sẽ gửi; chủ dự án bấm gửi.
 
 ## Kế hoạch huy hiệu
@@ -88,5 +90,5 @@ Theo `CERTIFICATION.md` mục 3. Repo công khai, giấy phép riêng (mọi quy
 
 ## Việc cần chủ dự án
 
-- [ ] Chốt nguồn bản đồ và việc dừng máy chủ giám sát (Phase NB1).
-- [ ] Chốt màn chặn chế độ Nhà phát triển (Phase Play Console).
+- [ ] Duyệt việc dừng máy chủ giám sát và xoá dữ liệu (Phase NB1).
+- [ ] Tạo mục app mới trên Google Play (Phase TM7).

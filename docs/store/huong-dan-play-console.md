@@ -1,6 +1,6 @@
-# Hướng dẫn điền Google Play Console - La bàn (`com.tsudev.laban`)
+# Hướng dẫn điền Google Play Console - La bàn (`com.tsumind.laban`)
 
-Cập nhật 04/11/2026 (bản 2: khoá ký Play, trang Được bảo vệ bằng Play, E0-E2 từng bước) theo ảnh chụp Play Console tiếng Việt của tài khoản cá nhân **TsuDev** (mã 6673606179625007616,
+Cập nhật 04/11/2026 (bản 2: khoá ký Play, trang Được bảo vệ bằng Play, E0-E2 từng bước) theo ảnh chụp Play Console tiếng Việt của tài khoản cá nhân **TsuMIND** (mã 6673606179625007616,
 app 4973918380597875482). Người dùng bấm trong Play Console; agent chuẩn bị AAB, nội dung và bật / tắt kill-switch.
 Nguồn nội dung dán: `docs/store/play-listing.md` (listing), `docs/store/data-safety.md` (An toàn dữ liệu),
 `docs/store/ghi-chu-reviewer.md` (người duyệt), runbook `docs/runbook/phat-hanh-play.md` (PEPK).
@@ -11,13 +11,11 @@ Trạng thái lúc chụp: "Hoàn tất bước thiết lập ứng dụng" **2/
 Thứ tự làm đề xuất: Phần A (9 mục còn lại) -> Phần B (thử nội bộ, làm song song được) -> Phần C (thử kín 12 người x 14 ngày)
 -> Phần D (đăng ký + phát hành công khai).
 
-> **Ba bẫy chặn duyệt, đọc trước:**
-> 1. **Chặn chế độ Nhà phát triển (Q57).** Bản prod hiện màn "Hãy tắt chế độ Nhà phát triển" khi máy bật Developer options
->    / gỡ lỗi USB (đã kiểm trên M32 04/11). Máy pre-launch report (Firebase Test Lab) LUÔN bật ADB, máy người duyệt thường
->    cũng bật -> họ chỉ thấy màn chặn -> báo "ứng dụng không hoạt động" (chính sách Chức năng tối thiểu / Ứng dụng bị hỏng).
->    TRƯỚC mỗi lần gửi duyệt (thử kín, công khai, bản cập nhật) làm E0 + E1; duyệt xong làm E2.
-> 2. **Miễn trừ ASN Google ở SOC** (runbook phat-hanh-play mục 4) - để thiết bị duyệt không bị Threat Engine cấm.
-> 3. **Khai báo phải khớp bản AAB.** Mục nào khai "Không" (quảng cáo, mã quảng cáo...) thì AAB không được có SDK / quyền
+> **Đọc trước:**
+> - Mã gói mới là `com.tsumind.laban` (ADR-0005): **tạo mục app mới**, không dùng lại mục `com.tsudev.laban`. Google sinh khoá ký mới: gửi vân tay SHA-256
+>   cho agent để thay `chungChiPlay` và `assetlinks.json` trước khi dựng gói.
+> - App không còn chặn chế độ Nhà phát triển và không còn giám sát thiết bị, nên máy duyệt của Google vào app bình thường, không cần bước tắt chặn.
+> - **Khai báo phải khớp bản AAB.** Mục nào khai "Không" (quảng cáo, mã quảng cáo...) thì AAB không được có SDK / quyền
 >    tương ứng (`build-aab.sh` đã kiểm quyền + lớp quảng cáo). Không bao giờ có quảng cáo (Q69).
 
 ---
@@ -28,15 +26,14 @@ Vào: menu trái **Trang tổng quan** -> khối "Hoàn tất bước thiết l�
 (góc dưới phải), rồi mũi tên "<- Trang tổng quan" để quay lại. Dòng xong sẽ bị gạch ngang.
 
 ### A1. Chính sách quyền riêng tư - ĐÃ XONG
-Kiểm lại URL đã nhập là `https://compass.tsudev.com/quyen-rieng-tu` (đo 04/11: trả 200).
+Kiểm lại URL đã nhập là `https://compass.tsumind.com/quyen-rieng-tu` (đo 04/11: trả 200).
 
 ### A2. Thông tin đăng nhập (trước là "Quyền truy cập vào ứng dụng") - ĐÃ XONG, giữ nguyên
 - "Có phần nào trong ứng dụng của bạn bị hạn chế không?" -> **Không** (đúng: không tài khoản, không đăng nhập).
-- Màn chặn chế độ Nhà phát triển KHÔNG khai ở đây (không phải "quyền truy cập bị hạn chế") - xử lý bằng kill-switch E1.
 
 ### A3. Quảng cáo (ảnh 03)
 - Chọn **"Không, ứng dụng của tôi không chứa quảng cáo"** -> **Lưu**.
-- Lý do: AAB không có SDK quảng cáo và sẽ không bao giờ có (Q69, 19/11/2026 - chính sách toàn hệ TsuDEV; M1b AdMob đã
+- Lý do: AAB không có SDK quảng cáo và sẽ không bao giờ có (Q69, 19/11/2026 - chính sách toàn hệ TsuMIND; M1b AdMob đã
   huỷ). `build-aab.sh` chặn AAB có lớp quảng cáo / quyền `AD_ID`.
 - Mục này phải xong trước A5 (ảnh 05 báo "Hoàn thành phần Quảng cáo").
 
@@ -99,7 +96,7 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
 2. Khối **Thông tin liên hệ** -> **Chỉnh sửa**:
    - Địa chỉ email: `contact@tsumind.com` (bắt buộc, hiển thị công khai - phải nhận được thư).
    - Số điện thoại: để trống (không bắt buộc, tránh lộ số cá nhân).
-   - Trang web: `https://compass.tsudev.com`
+   - Trang web: `https://compass.tsumind.com`
    - **Lưu**.
 3. (Nếu có mục **Thông tin bên ngoài / Tiếp thị**) để mặc định.
 
@@ -107,7 +104,7 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
 Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng > Trang thông tin trên Cửa hàng Play > Trang thông tin mặc định**.
 1. Ngôn ngữ: **Mặc định - Tiếng Việt - vi** (giữ). Khối "Nhập bản dịch bằng AI" -> **Đóng** (dùng bản dịch tay ở bước 4).
 2. **Thành phần văn bản phổ biến** - chép từ `docs/store/play-listing.md` khối `listing:vi`:
-   - Tên ứng dụng: `La bàn - TsuDev Compass` (23/30 ký tự).
+   - Tên ứng dụng: `La bàn - TsuMIND Compass` (23/30 ký tự).
    - Mô tả ngắn: dòng dưới "### Mô tả ngắn" (<= 80).
    - Mô tả đầy đủ: toàn bộ khối dưới "### Mô tả đầy đủ" (<= 4000; `node tools/build/kiem-listing.mjs` đã kiểm).
 3. **Thành phần đồ hoạ**:
@@ -137,7 +134,7 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
 
 ### B1. Nhân viên kiểm thử (ảnh `..._nhan-vien-kiem-thu`)
 1. Tab **Nhân viên kiểm thử** -> **Tạo danh sách email**.
-2. Tên danh sách: `TsuDev noi bo`. Thêm email (Gmail đăng nhập Play trên M32 + email của bạn), mỗi dòng một email hoặc
+2. Tên danh sách: `TsuMIND noi bo`. Thêm email (Gmail đăng nhập Play trên M32 + email của bạn), mỗi dòng một email hoặc
    cách dấu phẩy -> **Lưu thay đổi**.
 3. Tích chọn danh sách vừa tạo. **Phản hồi**: URL hoặc email -> `contact@tsumind.com`. -> **Lưu** (góc dưới phải).
 4. Kéo xuống "Cách người thử nghiệm tham gia" -> **Sao chép đường liên kết** (dạng
@@ -145,7 +142,7 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
 
 ### B2. Khoá ký ứng dụng - ĐÃ CHỐT: Google Play tạo khoá (04/11/2026, Q63)
 Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự tạo khoá ký ứng dụng**. Khoá này cố định cho
-`com.tsudev.laban`, KHÔNG làm lại PEPK (Play chỉ cho "nâng cấp khoá" một lần, không cần).
+`com.tsumind.laban`, KHÔNG làm lại PEPK (Play chỉ cho "nâng cấp khoá" một lần, không cần).
 - Đã đo trên M32 (bản cài từ Play, `apksigner`): chứng chỉ ký ứng dụng SHA-256
   `B8:4D:41:91:96:14:1B:48:C7:46:09:82:4B:3F:F4:1E:BC:C3:F5:1F:86:C9:4B:56:1F:BB:D2:04:40:F1:8B:7B`.
   Khoá upload (ký AAB agent tải lên + APK tải trực tiếp) vẫn là `CF:09:E7:...:F6:BD`.
@@ -182,7 +179,7 @@ Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự t�
    Play** -> cài. Bản prod chặn khi bật ADB -> muốn mở app phải tắt Developer options, hoặc agent bật E1 tạm thời.
 6. Agent kiểm SOC: thiết bị mới có phán quyết app `PLAY_RECOGNIZED` (cổng R2) + so download size với `kich-thuoc.txt`.
 
-Đã xong 04/11/2026: bản `16 (0.1.0-beta.16)` lên Thử nghiệm nội bộ, danh sách `TsuDev Compass noi bo` (2 người), link
+Đã xong 04/11/2026: bản `16 (0.1.0-beta.16)` lên Thử nghiệm nội bộ, danh sách `TsuMIND Compass noi bo` (2 người), link
 tham gia `https://play.google.com/apps/internaltest/4700876326543944136`; M32 cài từ Play (installer
 `com.android.vending`) và mở được. Bản kế tiếp (beta.17, có chứng chỉ Play) tải lên cùng kênh: **Tạo bản phát hành
 mới** -> tải AAB -> ghi chú -> **Lưu và xuất bản**; người thử nhận cập nhật qua Play (vài phút - vài giờ).
@@ -199,7 +196,7 @@ tham gia, liên tục >= 14 ngày**. Nên mời 15-20 người để dư khi có
 khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nước ngoài) -> **Lưu**.
 
 ### C2. Chọn người thử nghiệm
-- Tab **Người kiểm thử** -> **Tạo danh sách email** `TsuDev thu kin` -> dán >= 12 Gmail (người dùng gom) -> **Lưu**; hoặc dùng
+- Tab **Người kiểm thử** -> **Tạo danh sách email** `TsuMIND thu kin` -> dán >= 12 Gmail (người dùng gom) -> **Lưu**; hoặc dùng
   một Google Group (`...@googlegroups.com`) để người thử tự vào.
 - Email phản hồi: `contact@tsumind.com` -> **Lưu** -> sao chép link tham gia gửi cho từng người.
 - Mỗi người PHẢI: mở link bằng đúng Gmail đó -> **Trở thành người thử nghiệm** -> cài từ Play -> giữ app cài suốt 14 ngày,
@@ -208,7 +205,7 @@ khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nư�
 ### C3. Tạo và gửi bản phát hành
 1. **Tạo bản phát hành mới** -> **Thêm từ thư viện** chọn AAB đã tải ở B3 (hoặc **Thăng cấp bản phát hành** từ Thử nội bộ).
 2. Ghi chú phát hành tiếng Việt (như B3, đổi chữ "nội bộ" -> "thử kín").
-3. **TRƯỚC khi gửi: làm mục E1** (kill-switch chế độ Nhà phát triển + miễn trừ ASN Google).
+3. Trước khi gửi: đi hết danh sách kiểm ở Phần E.
 4. **Tiếp theo** -> **Lưu** -> **Tổng quan về việc xuất bản** -> **Gửi N thay đổi để xem xét**. Duyệt lần đầu thường 1-7 ngày.
 5. Có bản bị từ chối -> email + **Trung tâm chính sách**: chụp gửi agent, KHÔNG gửi lại khi chưa sửa.
 6. Ngày đủ 12 người ghi vào `AGENTS_LOG.md` (agent) - mốc 14 ngày tính từ đó.
@@ -220,7 +217,7 @@ khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nư�
 ### D1. Đăng ký phát hành công khai (sau >= 14 ngày thử kín, >= 12 người)
 Trang tổng quan -> **Đăng ký phát hành công khai** (nút sáng khi đủ 3 điều kiện). Câu trả lời gợi ý (tiếng Việt, cụ thể,
 không bịa số liệu - điền số thật lúc đó):
-- **Bạn tuyển người thử thế nào?** Người quen, đồng nghiệp và người dùng bản beta APK trên compass.tsudev.com; đủ máy
+- **Bạn tuyển người thử thế nào?** Người quen, đồng nghiệp và người dùng bản beta APK trên compass.tsumind.com; đủ máy
   Samsung / Xiaomi / Oppo, Android 8-14, có máy không có từ kế.
 - **Người thử dùng những tính năng nào?** La bàn bắc thực + hiệu chuẩn, điểm mốc + dẫn đường, bản đồ ngoại tuyến, Camera AR,
   chia sẻ điểm bằng link / QR, chế độ sáng / tối, TalkBack.
@@ -235,75 +232,24 @@ Google trả lời trong ~7 ngày. Bị từ chối -> kéo dài thử kín thê
 1. **Kiểm thử và phát hành > Phát hành công khai > Quốc gia / khu vực**: Việt Nam (+ nước khác nếu muốn) -> **Lưu**.
 2. **Tạo bản phát hành mới** -> AAB R4 (versionCode mới, agent build) -> ghi chú tiếng Việt.
 3. **Phát hành theo giai đoạn**: 20 % -> theo dõi Android vitals 2-3 ngày -> 50 % -> 100 %.
-4. Làm **E1** -> **Tổng quan về việc xuất bản** -> bật **Quản lý việc xuất bản** (để tự bấm xuất bản sau khi duyệt) ->
+4. **Tổng quan về việc xuất bản** -> bật **Quản lý việc xuất bản** (để tự bấm xuất bản sau khi duyệt) ->
    **Gửi để xem xét**.
-5. Duyệt xong: agent đổi nút "Google Play - sắp có" ở `/tai-ve` thành link Play; làm **E2**.
+5. Duyệt xong: agent đổi nút "Google Play - sắp có" ở `/tai-ve` thành link Play.
 
 ---
 
-## Phần E - Trước và sau MỖI lần gửi duyệt (thử kín, công khai, mọi bản cập nhật)
+## Phần E - Danh sách kiểm trước MỖI lần bấm "Gửi để xem xét"
 
-Mục tiêu: máy của người duyệt / pre-launch report (luôn bật ADB, nhiều máy là giả lập, IP thuộc mạng Google) mở app thấy
-đầy đủ tính năng, không bị màn chặn chế độ Nhà phát triển (Q57) và không bị Threat Engine cấm. Ba lớp phải tắt đủ
-(thiếu một lớp vẫn có thể bị từ chối "ứng dụng không hoạt động"):
+1. **Trang tổng quan**: "Hoàn tất bước thiết lập ứng dụng" đủ 11/11 (Phần A).
+2. **Tổng quan về việc xuất bản**: không còn lỗi đỏ; cảnh báo vàng đọc hết.
+3. **Chính sách quyền riêng tư** mở được: `https://compass.tsumind.com/privacy/`.
+4. **Bản AAB** là bản mới nhất agent dựng (versionCode cao hơn mọi bản đã tải), đã có vân tay khoá ký của mục app mới.
+5. **An toàn dữ liệu (A6)** và **Quảng cáo (A3)** khớp bản AAB: không quảng cáo, không mua trong ứng dụng, theo `docs/store/data-safety.md`.
+6. **Thông tin đăng nhập (A2)**: không cần đăng nhập.
+7. **Ghi chú cho người duyệt**: dán từ `docs/store/ghi-chu-reviewer.md`.
+8. Gửi, rồi báo agent ngày giờ gửi.
 
-| Lớp | Ai làm | Tắt gì |
-|---|---|---|
-| E1.1 App | người dùng ở SOC (four-eyes) | màn chặn trong app (cờ `chanDevMode` của Remote Config ký số) |
-| E1.2 Worker | agent (`./tools/build/ky-duyet-play.sh bat`) | 403 `che-do-nha-phat-trien` ở route nghiệp vụ (`CHAN_DEV_MODE=0`) |
-| E1.3 Threat Engine | người dùng ở SOC | cấm / hạn chế tự động thiết bị qua ASN Google (miễn trừ AS15169 + AS396982) |
-
-### E0. Danh sách kiểm trước khi bấm "Gửi để xem xét" (đánh dấu từng dòng)
-1. **Trang tổng quan**: "Hoàn tất bước thiết lập ứng dụng" 11/11 gạch ngang (Phần A). Thiếu mục nào Play không cho gửi.
-2. **Tổng quan về việc xuất bản**: không còn lỗi đỏ; cảnh báo vàng đọc hết (thiếu ký hiệu gỡ lỗi = chấp nhận được).
-3. **Chính sách quyền riêng tư** mở được: `https://compass.tsudev.com/quyen-rieng-tu` (agent đo `curl -sL`).
-4. **Bản AAB** là bản mới nhất agent build (versionCode cao hơn mọi bản đã tải), targetSdk 36, đã có chứng chỉ Play (>= beta.17).
-5. **An toàn dữ liệu (A6)** và **Quảng cáo (A3)** khớp bản AAB: "Không có quảng cáo" (Q69 - vĩnh viễn); không có mua trong ứng dụng (ADR-0003).
-6. **Thông tin đăng nhập (A2)**: "Không cần đăng nhập" - app không có tài khoản; mọi tính năng mở ngay.
-7. **Ghi chú cho người duyệt** (`docs/store/ghi-chu-reviewer.md`, dán vào ô ghi chú bản phát hành nếu Play hỏi): giải thích
-   app cần cảm biến từ trường / vị trí, chạy ngoại tuyến, cơ chế bảo mật chỉ chặn máy root / bị can thiệp.
-8. **E1.1 - E1.3 đã xong** và agent đã báo "kiểm E1 đạt" (bước E1.4).
-9. Gửi -> ghi ngày giờ gửi vào `AGENTS_LOG.md` (báo agent) để đếm hạn E1 (30 ngày).
-
-> **26/12/2026 (ADR-0004)**: app sau `0.1.0-beta.17` không còn đọc cấu hình từ xa nên E1.1 và E2 không có tác dụng với bản mới. Cách xử
-> lý màn chặn Nhà phát triển khi Google duyệt: xem Phase Play Console trong `docs/PLAN.md`, chốt trước khi gửi.
-
-### E1. Tắt chặn cho kỳ duyệt (làm TRƯỚC khi gửi, cùng ngày)
-**E1.1 - App (SOC, cần 2 Security Admin):**
-1. Mở `https://compass-admin.tsudev.com` -> đăng nhập Access (mã PIN email) -> passkey.
-2. Menu **Cấu hình từ xa** -> thẻ **Ứng dụng (Remote Config)**.
-3. Khối **Tắt tính năng từ xa (kill-switch)** -> tích **Chặn chế độ Nhà phát triển**. KHÔNG tích ô nào khác (Bản đồ, Camera
-   AR... sẽ biến mất với người duyệt). Giữ nguyên mã build tối thiểu / khuyến nghị và CA gốc.
-4. **Hiệu lực (ngày)**: `30`. Lý do: `Google Play duyet ban <versionCode>`. -> **Đề xuất thay đổi** -> passkey.
-5. Người thứ hai (Security Admin khác) đăng nhập -> **Cấu hình từ xa** -> mục **Yêu cầu** -> **Duyệt và ký** -> passkey.
-   Thông báo "Đã ký và đưa gói mới lên" + **Chữ ký hợp lệ** ở gói đang phục vụ.
-6. Chỉ có MỘT Security Admin: báo agent - agent ký bằng công cụ ngoại tuyến (`tools/cau-hinh/ky-cau-hinh.mjs dua-len-app
-   --env prod --tat chanDevMode ...` giữ nguyên các giá trị đang phục vụ), ghi audit thủ công vào `AGENTS_LOG.md`.
-
-**E1.2 - Worker (agent):** `./tools/build/ky-duyet-play.sh bat` -> đặt `CHAN_DEV_MODE = "0"` ở env prod, deploy prod, in
-phiên bản Worker; agent commit thay đổi `wrangler.toml` qua PR nhỏ (để deploy sau không bật lại chặn ngoài ý muốn).
-
-**E1.3 - Miễn trừ ASN Google (SOC, 1 Security Admin):**
-1. Menu **Can thiệp** -> kéo xuống **Danh sách cho phép (miễn trừ)**.
-2. Bấm **ASN Google Play review** (tự điền AS15169 + AS396982) -> **Thời hạn** `30 ngày` -> lý do `Google Play duyet` ->
-   **Thêm miễn trừ** -> passkey. Bảng hiện 2 dòng `asn` còn hạn.
-
-**E1.4 - Kiểm (agent + người dùng, 5 phút):** trên M32 bật Developer options + gỡ lỗi USB -> mở bản cài từ Play -> vuốt
-xuống làm mới (hoặc đóng / mở lại app sau 1-2 phút để app lấy `/v1/config`) -> app dùng bình thường, KHÔNG màn chặn.
-Agent đo `./tools/build/ky-duyet-play.sh trang-thai` (giá trị `CHAN_DEV_MODE` trong `wrangler.toml` prod + bản Worker
-đang chạy). Đạt -> gửi duyệt (E0.9).
-
-**Pre-launch report** (Kiểm thử > Báo cáo trước khi ra mắt): giữ BẬT khi E1 đã xong - báo cáo có ảnh từng màn, giúp thấy lỗi
-trước người duyệt. Báo cáo có màn "Hãy tắt chế độ Nhà phát triển" = E1 chưa có hiệu lực lúc máy thử chạy -> sửa E1 rồi
-gửi lại (không cần bản AAB mới).
-
-### E2. Sau khi được duyệt (bật lại chặn theo Q57)
-1. Email "Bản cập nhật đã được phê duyệt" / trạng thái **Đã xuất bản** -> báo agent.
-2. SOC -> **Cấu hình từ xa** -> bỏ tích **Chặn chế độ Nhà phát triển** -> Đề xuất -> người thứ hai **Duyệt và ký**.
-3. Agent: `./tools/build/ky-duyet-play.sh tat` (`CHAN_DEV_MODE = "1"` + deploy prod + PR).
-4. SOC -> **Can thiệp** -> **Danh sách cho phép** -> **Gỡ miễn trừ** cả hai dòng ASN Google.
-5. Kiểm: M32 bật gỡ lỗi USB -> bản Play hiện màn chặn; tắt -> dùng lại <= 5 s.
-6. Agent ghi `AGENTS_LOG.md` thời điểm bật / tắt. Mỗi bản cập nhật gửi duyệt sau này lặp lại E0 -> E1 -> E2.
+Giữ **báo cáo trước khi ra mắt** BẬT: báo cáo có ảnh từng màn, giúp thấy lỗi trước người duyệt.
 
 ---
 

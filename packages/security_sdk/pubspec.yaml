@@ -1,5 +1,5 @@
 name: security_sdk
-description: "Chặn chế độ Nhà phát triển, mở trang của La bàn. Không gọi mạng."
+description: "Mở trang của La bàn, xoá khoá thiết bị của bản cũ. Không gọi mạng."
 publish_to: none
 resolution: workspace
 environment:
@@ -16,5 +16,5 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.tsudev.laban.security
+        package: com.tsumind.laban.security
         pluginClass: ThietBiPlugin

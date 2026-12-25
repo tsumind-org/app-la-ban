@@ -1,0 +1,41 @@
+# Nơi còn tên cũ có chủ đích (check-naming.sh, GNU grep BRE). Mỗi nhóm có lý do.
+# Lịch sử, giữ nguyên văn.
+^logs/
+^AGENTS_LOG\.md:
+^AGENTS_BOARD\.md:
+^QUYET_DINH\.md:
+^\.standards-ung-ho-bo-qua:
+^docs/phieu/
+^docs/ke-hoach/
+^docs/kiem-thu/
+^docs/adr/
+^docs/PLAN\.md:
+^docs/BAY_DA_GAP\.md:
+^docs/store/antivirus\.md:
+^docs/store/doi-chieu-play-console\.md:
+^docs/runbook/phat-hanh-play\.md:
+# Máy chủ giám sát của bản 0.1.0-beta.17 trở về trước, dừng khi chủ dự án duyệt (docs/PLAN.md Phase NB1).
+^workers/api/
+^web/admin/
+^web/shield/
+^web/status/
+^tools/cloudflare/
+^tools/thu/
+^web/landing/public/_headers:
+^web/landing/src/lib/khieu-nai\.ts:
+^web/landing/test/khieu-nai\.test\.ts:
+^docs/chi-phi\.md:
+^docs/runbook/\(admin-soc\|bat-canh-bao-telegram\|chuan-bi-s2-s6\|cong-cu-quet\|csp-bao-cao\|khien-web\|trien-khai-cloudflare\)\.md:
+# App đã cài mã gói cũ vẫn mở được liên kết của nó.
+^web/landing/public/\.well-known/assetlinks\.json:
+# Đọc lựa chọn giao diện đã lưu của người từng vào trang.
+^web/landing/public/js/theme\.js:
+# Bản sao bộ quy ước.
+^scripts/check-standards\.sh:
+# Dữ liệu test: mã QR của liên kết cũ, app phải còn đọc được.
+^packages/waypoint_feature/test/du_lieu/qr_npm\.json:
+# Thư mục cấu hình đã có trên máy người vận hành.
+^tools/build/kiem-virustotal\.sh:
+# Nhắc đích danh mục app cũ và máy chủ cũ.
+^docs/store/huong-dan-play-console\.md:.*không dùng lại mục
+^README\.md:.*compass-\(api\|admin\)\.tsudev\.com

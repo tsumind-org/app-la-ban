@@ -2,8 +2,8 @@
 import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Miniflare } from 'miniflare';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BANG_MAU, BO_TILE, kieuBanDo, phanTichDuongDan, tepChoZoom } from '../src/thuan/ban-do';
-import { docHeader, giaiThuMuc, timMuc, zxyRaId } from '../src/thuan/pmtiles';
+import { BANG_MAU, BO_TILE, kieuBanDo, phanTichDuongDan, tepChoZoom } from '../../ban-do/src/thuan/ban-do';
+import { docHeader, giaiThuMuc, timMuc, zxyRaId } from '../../ban-do/src/thuan/pmtiles';
 // Công cụ dựng tệp (tools/build) - dùng để tạo archive thử, đồng thời kiểm hai bên đọc / ghi khớp nhau.
 import { dungThuMuc, ghiHeader } from '../../../tools/build/pmtiles-luat.mjs';
 import { taoMf } from './tich-hop/mf';

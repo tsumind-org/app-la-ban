@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "product": "compass",
+  "kind": "app",
+  "update_hosts": [
+    "tsumind.com"
+  ],
+  "store": [
+    "play"
+  ],
+  "local_network": false,
+  "allow_open_in_browser": [
+    "play.google.com",
+    "www.openstreetmap.org"
+  ],
+  "map_tiles": {
+    "adr": "docs/adr/0005-ban-do-tu-may-chu-rieng-va-ma-goi-moi.md",
+    "hosts": [
+      "compass-map.tsumind.com"
+    ],
+    "purpose": "Tải ô bản đồ Việt Nam khi người dùng mở tab Bản đồ hoặc tải vùng dùng ngoại tuyến"
+  },
+  "exceptions": [],
+  "scan_exclude": [
+    "workers/api/*",
+    "web/admin/*",
+    "web/shield/*",
+    "web/status/*",
+    "web/landing/src/lib/khieu-nai.ts",
+    "web/landing/public/_headers",
+    "tools/*"
+  ]
+}

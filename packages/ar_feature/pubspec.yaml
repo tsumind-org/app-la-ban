@@ -19,5 +19,5 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.tsudev.laban.ar
+        package: com.tsumind.laban.ar
         pluginClass: CameraArPlugin

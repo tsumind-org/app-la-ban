@@ -5,7 +5,7 @@ import 'package:waypoint_feature/src/domain/diem_moc.dart';
 
 /// Gốc link chia sẻ - App Links (assetlinks.json trên landing) mở thẳng app;
 /// máy chưa cài app thấy trang xem điểm trên landing.
-const gocLinkChiaSe = 'https://compass.tsudev.com/w/';
+const gocLinkChiaSe = 'https://compass.tsumind.com/w/';
 
 /// Ghi chú trong link bị cắt còn chừng này ký tự (giữ QR đủ thưa để quét).
 const ghiChuChiaSeToiDa = 140;

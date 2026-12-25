@@ -9,7 +9,6 @@ import 'package:app_shell/src/cong_cap_nhat.dart';
 import 'package:app_shell/src/diem.dart';
 import 'package:app_shell/src/flavor.dart';
 import 'package:app_shell/src/luu_tru.dart';
-import 'package:app_shell/src/phat_trien.dart';
 import 'package:app_shell/src/phien_ban.dart';
 import 'package:app_shell/src/rieng_tu.dart';
 import 'package:compass_feature/compass_feature.dart';
@@ -39,8 +38,8 @@ Future<void> khoiDong(CauHinhSanPham cauHinh) async {
 /// Mở kho lưu trữ (canh gác crash -> cài đặt -> CSDL mã hoá) rồi dựng cây
 /// app với các provider đã nối. Lỗi kho -> vẫn chạy, ở chế độ an toàn.
 /// [ghiDeThem]: thay nguồn nền tảng khác trong test (ví dụ cảm biến).
-/// [that]: app chạy thật - bật cổng cập nhật, chặn chế độ Nhà phát triển, ghi
-/// sự cố. Test để tắt (không mạng, không kênh nền tảng).
+/// [that]: app chạy thật - bật cổng cập nhật, ghi sự cố. Test để tắt (không
+/// mạng, không kênh nền tảng).
 Future<Widget> dungApp(
   CauHinhSanPham cauHinh, {
   KhoKhoa khoKhoa = const KhoKhoaNenTang(),
@@ -81,13 +80,9 @@ Future<Widget> dungApp(
     hang = HangBaoLoi(TepJson.mo('${kho.thuMuc}/bao_cao_loi.json'));
     batLoi(hang, phienBanApp);
   }
-  // S11 (Q57): theo dõi Developer options, chỉ chặn tại máy.
-  final phatTrien = that ? (GiamSatPhatTrien()..batDau()) : null;
   return ProviderScope(
     overrides: [
       khoLuuTruProvider.overrideWithValue(kho),
-      giamSatPhatTrienProvider.overrideWithValue(phatTrien),
-      banProdProvider.overrideWithValue(flavor == Flavor.prod),
       congCapNhatProvider.overrideWithValue(capNhat),
       if (kho != null) ...[
         khoCaiDatProvider.overrideWithValue(KhoCaiDatTep(kho.caiDat)),
@@ -102,7 +97,7 @@ Future<Widget> dungApp(
       ] else
         anToanProvider.overrideWithValue(LyDoAnToan.migrationLoi),
       ...noiDiem(kho),
-      ...noiBanDo(flavor),
+      ...noiBanDo(),
       ...noiAr(),
       ...noiRiengTu(kho, baoLoi: hang),
       ...ghiDeThem,

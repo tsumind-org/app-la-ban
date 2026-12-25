@@ -3,7 +3,7 @@ import 'package:map_feature/map_feature.dart';
 
 void main() {
   test('URL style theo giao diện', () {
-    const g = 'https://compass-api.tsudev.com';
+    const g = 'https://compass-map.tsumind.com';
     expect(urlKieuBanDo(g, toi: false), '$g/ban-do/kieu/sang-vi.json');
     expect(urlKieuBanDo(g, toi: true), '$g/ban-do/kieu/toi-vi.json');
     expect(moiUrlKieu(g).toSet().length, 2);

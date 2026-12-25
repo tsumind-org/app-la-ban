@@ -1,7 +1,8 @@
 # Runbook - tile bản đồ (A7a, QUYET_DINH Q38)
 
 Tile vector Việt Nam (đất liền + Hoàng Sa + Trường Sa) trích từ bản PMTiles hành tinh của Protomaps (dữ liệu
-© OpenStreetMap, ODbL), lưu ở R2 `la-ban-cdn/ban-do/<bộ>/`, Worker `la-ban-api` phục vụ dạng XYZ ở `/ban-do/*`.
+© OpenStreetMap, ODbL), lưu ở R2 `la-ban-cdn/ban-do/<bộ>/`, Worker `la-ban-ban-do` (`workers/ban-do`, không nhật ký - ADR-0005) phục vụ dạng XYZ ở
+`https://compass-map.tsumind.com/ban-do/*`. Bản app 0.1.0-beta.17 trở về trước còn gọi `la-ban-api`, dùng chung mã.
 
 ## Làm mới bộ tile (vài tháng một lần)
 
@@ -19,7 +20,7 @@ for t in vn-0-13 vn-14; do
 done
 ```
 
-Rồi đổi `BO_TILE` trong `workers/api/src/thuan/ban-do.ts` -> PR -> deploy staging rồi prod. Bộ cũ GIỮ trên R2 ít nhất
+Rồi đổi `BO_TILE` trong `workers/ban-do/src/thuan/ban-do.ts` -> PR -> deploy cả hai Worker. Bộ cũ GIỮ trên R2 ít nhất
 30 ngày: vùng offline đã tải trên máy trỏ URL bộ cũ (Worker trả 404 cho bộ khác `BO_TILE` -> app phải tải lại vùng; A7b
 xử lý). Mỗi tệp phải < 300 MiB (giới hạn `wrangler r2 object put`); vượt thì tách thêm theo zoom ở `TEP_TILE`.
 
@@ -28,8 +29,8 @@ Mạng tới build.protomaps.com hay đứt giữa chừng: công cụ tự th�
 ## Kiểm sau deploy
 
 ```bash
-curl -s -o /dev/null -w '%{http_code} %{size_download}\n' https://compass-api.tsudev.com/ban-do/$B/13/6504/3606.mvt   # 200, ~170 KB (Hà Nội)
-curl -s https://compass-api.tsudev.com/ban-do/kieu/sang-vi.json | head -c 200
+curl -s -o /dev/null -w '%{http_code} %{size_download}\n' https://compass-map.tsumind.com/ban-do/$B/13/6504/3606.mvt   # 200, ~170 KB (Hà Nội)
+curl -s https://compass-map.tsumind.com/ban-do/kieu/sang-vi.json | head -c 200
 ```
 
 ## Glyph

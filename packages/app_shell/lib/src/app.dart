@@ -1,6 +1,5 @@
 import 'package:app_shell/src/cong_cap_nhat.dart';
 import 'package:app_shell/src/flavor.dart';
-import 'package:app_shell/src/phat_trien.dart';
 import 'package:app_shell/src/router.dart';
 import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
@@ -29,9 +28,8 @@ class LaBanApp extends ConsumerWidget {
       },
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
-      // Chặn chế độ Nhà phát triển rồi khoá chờ cập nhật, phủ trên mọi màn.
-      builder: (_, child) =>
-          KhungPhatTrien(child: KhungCapNhat(child: child ?? const SizedBox())),
+      // Khoá chờ cập nhật, phủ trên mọi màn.
+      builder: (_, child) => KhungCapNhat(child: child ?? const SizedBox()),
       theme: LbTheme.light,
       darkTheme: LbTheme.dark,
       themeMode: switch (cheDo) {

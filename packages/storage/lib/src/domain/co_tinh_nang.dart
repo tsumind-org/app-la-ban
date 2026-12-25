@@ -7,7 +7,7 @@ enum CoTinhNang {
   dongBo;
 
   /// Mặc định khi chưa có ghi đè: mọi cờ bật. Q69: không còn cờ quảng
-  /// cáo (TsuDEV không quảng cáo); khoá `quangCao` / `quang-cao` cũ trong
+  /// cáo (TsuMIND không quảng cáo); khoá `quangCao` / `quang-cao` cũ trong
   /// JSON bị bỏ qua như khoá lạ.
   bool get macDinh => true;
 }

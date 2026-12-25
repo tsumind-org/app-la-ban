@@ -1,4 +1,4 @@
-# Bộ nhận diện "La bàn" (TsuDev Compass)
+# Bộ nhận diện "La bàn" (TsuMIND Compass)
 
 Chốt 28/10/2026 (phase N1): người dùng chọn **phương án B - Vòng tối giản + kim kim cương** trong 3 phương án
 (`design/logo/phuong-an/so-sanh.png`; A hoa gió cổ điển, C sao bốn cánh trong ô bo tròn - giữ làm lưu trữ, không dùng).
@@ -56,7 +56,7 @@ bằng font khác.
 
 ## 5. Màu và chữ
 
-- Nguồn: `design/tokens.json` (Spec §2.1). **Từ Q68 (10/11/2026) giao diện dùng bảng đen tuyền + tím của hệ tsudev**:
+- Nguồn: `design/tokens.json` (Spec §2.1). **Từ Q68 (10/11/2026) giao diện dùng bảng đen tuyền + tím của hệ TsuMIND**:
   `primary` tím `#A970FF` là NỀN (chữ `onPrimary` mực đen), không làm màu chữ trên nền sáng; chữ nhấn dùng `primaryDeep`
   (Sáng `#7C3AED`, Tối `#C4A1FF`). Kim logo GIỮ cyan / coral (nhận diện riêng của La bàn, mục 2). Coral `#FF6D00` trên nền sáng 2,7:1 -> chỉ làm hình có viền / chữ trên coral dùng
   `onAccent`; chữ màu coral dùng `accentStrong`. Biến thể `*Strong` là bản an toàn cho chữ trạng thái.

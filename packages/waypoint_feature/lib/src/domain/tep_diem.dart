@@ -14,7 +14,7 @@ enum DinhDangTep {
 
 /// Namespace mở rộng của app trong GPX (giữ id + giờ sửa để nhập lại không
 /// mất dữ liệu). Không cần trỏ tới tài liệu thật.
-const nsLaBan = 'https://compass.tsudev.com/xmlns/1';
+const nsLaBan = 'https://compass.tsumind.com/xmlns/1';
 
 /// Số điểm tối đa nhận trong một tệp (chống tệp quá lớn làm treo máy).
 const diemNhapToiDa = 10000;
@@ -47,7 +47,7 @@ String xuatGpx(List<DiemMoc> ds, {required int luc}) {
   final b = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
     ..writeln(
-      '<gpx version="1.1" creator="La ban - TsuDev" '
+      '<gpx version="1.1" creator="La ban - TsuMIND" '
       'xmlns="http://www.topografix.com/GPX/1/1" xmlns:laban="$nsLaBan">',
     )
     ..writeln('  <metadata><time>${_gio(luc)}</time></metadata>');

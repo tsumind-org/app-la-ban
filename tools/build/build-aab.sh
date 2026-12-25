@@ -58,8 +58,13 @@ CO=$(keytool -printcert -jarfile "$AAB" | sed -n 's/.*SHA256: //p' | head -1 | t
 # Máy người dùng thấy chữ ký do Play ký lại. Vân tay ghim trong app phải là khoá đang khai ở assetlinks.json, lệch là khoá mọi người dùng Play.
 PLAY=$(sed -n "/chungChiPlay =/,/;/s/.*'\([0-9a-f]\{64\}\)'.*/\1/p" packages/app_shell/lib/src/flavor.dart)
 [ -n "$PLAY" ] || { echo "Không đọc được chungChiPlay ở flavor.dart" >&2; exit 1; }
-LINKS=$(curl -fsS --proto =https --max-time 20 https://compass.tsumind.com/.well-known/assetlinks.json | tr -d ':' | tr 'A-F' 'a-f')
-grep -q "$PLAY" <<<"$LINKS" || { echo "chungChiPlay ($PLAY) không có trong assetlinks.json đang chạy" >&2; exit 1; }
+LINKS=$(curl -fsS --proto =https --max-time 20 https://compass.tsumind.com/.well-known/assetlinks.json)
+python3 -I -c 'import json, sys
+goi, van = sys.argv[1:]
+ds = [t["target"] for t in json.load(sys.stdin)]
+co = {v.replace(":", "").lower() for t in ds if t.get("package_name") == goi for v in t["sha256_cert_fingerprints"]}
+sys.exit(van not in co)' com.tsumind.laban "$PLAY" <<<"$LINKS" ||
+  { echo "chungChiPlay ($PLAY) chưa khai cho com.tsumind.laban trong assetlinks.json đang chạy" >&2; exit 1; }
 
 # bundletool + phụ thuộc từ cache Gradle (bản mới nhất có sẵn).
 C="$GRADLE_USER_HOME/caches/modules-2/files-2.1"

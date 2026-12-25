@@ -1,5 +1,4 @@
 import 'package:app_shell/src/diem.dart';
-import 'package:app_shell/src/flavor.dart';
 import 'package:compass_feature/compass_feature.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
@@ -9,13 +8,9 @@ import 'package:map_feature/map_feature.dart';
 import 'package:waypoint_feature/waypoint_feature.dart';
 
 /// Nối tab Bản đồ (A7b) với phần còn lại của app (tính năng không gọi nhau):
-/// gốc Worker theo flavor, điểm của waypoint_feature, vị trí + quyền của
+/// điểm của waypoint_feature, vị trí + quyền của
 /// location_feature, hướng bắc thực của compass_feature.
-List<Override> noiBanDo(Flavor flavor) => [
-  // dev: `wrangler dev` không có tile R2 -> dùng /ban-do của staging (công khai).
-  gocBanDoProvider.overrideWithValue(
-    (flavor == Flavor.dev ? Flavor.staging : flavor).apiGoc.toString(),
-  ),
+List<Override> noiBanDo() => [
   diemBanDoProvider.overrideWith(
     (ref) => [
       for (final d in ref.watch(dsDiemProvider).value ?? const <DiemMoc>[])

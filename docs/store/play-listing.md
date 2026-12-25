@@ -6,14 +6,14 @@ Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", 
 
 | Mục | Giá trị |
 |---|---|
-| Gói | `com.tsudev.laban` (flavor prod) |
-| Tên nhà phát triển | TsuDev |
+| Gói | `com.tsumind.laban` (flavor prod) |
+| Tên nhà phát triển | TsuMIND |
 | Danh mục | Ứng dụng > Công cụ (Tools) |
 | Thẻ | Compass, Navigation, Outdoor |
 | Email liên hệ | contact@tsumind.com |
-| Website | https://compass.tsudev.com |
+| Website | https://compass.tsumind.com |
 | Chính sách quyền riêng tư | https://compass.tsumind.com/privacy/ |
-| Quảng cáo | **Không** - vĩnh viễn (Q69: sản phẩm TsuDEV không quảng cáo) |
+| Quảng cáo | **Không** - vĩnh viễn (Q69: sản phẩm TsuMIND không quảng cáo) |
 | Mua trong ứng dụng | Không (ADR-0003) |
 | Biểu tượng 512 x 512 | `design/store/play-icon-512.png` |
 | Ảnh nổi bật 1024 x 500 | `design/store/play-feature-1024x500.png` (`node tools/build/thuong-hieu.mjs` sinh) |
@@ -23,13 +23,13 @@ Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", 
 ## vi-VN
 
 ### Tên
-La bàn - TsuDev Compass
+La bàn - TsuMIND Compass
 
 ### Mô tả ngắn
 Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến - không quảng cáo
 
 ### Mô tả đầy đủ
-La bàn của TsuDev chỉ hướng chính xác, mượt và hoạt động hoàn toàn ngoại tuyến - cho đi rừng, đi biển, đo hướng nhà và làm việc ngoài trời.
+La bàn của TsuMIND chỉ hướng chính xác, mượt và hoạt động hoàn toàn ngoại tuyến - cho đi rừng, đi biển, đo hướng nhà và làm việc ngoài trời.
 
 CHÍNH XÁC TỪ CẢM BIẾN TỚI CON SỐ
 • Bắc thực tính bằng mô hình từ trường thế giới WMM theo vị trí và ngày, chạy ngay trên máy - không cần mạng.
