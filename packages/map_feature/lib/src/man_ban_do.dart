@@ -84,7 +84,15 @@ class _ManBanDoState extends ConsumerState<ManBanDo> {
       ),
       body: Stack(
         children: [
-          Positioned.fill(child: banDo),
+          // Nút ghi nguồn của thư viện nằm trong khung native: không cho trình
+          // đọc màn hình chạm tới, _GhiNguon thay nó.
+          Positioned.fill(
+            child: Semantics(
+              label: l10n.tabMap,
+              excludeSemantics: true,
+              child: banDo,
+            ),
+          ),
           const Positioned(left: 0, bottom: 0, child: _GhiNguon()),
           PositionedDirectional(
             // Chặn cả hai mép: nhãn dài xuống dòng thay vì tràn màn hẹp.

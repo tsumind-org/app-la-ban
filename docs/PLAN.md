@@ -38,7 +38,8 @@
 **Nghiệm thu**: `NAMING_LEGACY=full NAMING_STRICT=1 check-naming.sh` đạt và bật trong CI. Đo 25/12/2026: 925 dòng.
 
 - [x] Không dựng `compass-api.tsumind.com`: máy chủ giám sát sẽ dừng (Phase NB1); bản đồ chạy ở `compass-map.tsumind.com`.
-- [ ] Mã đã đọc và ghi `compass-cdn.tsumind.com`; gắn tên miền này vào kho `la-ban-cdn` trước lần phát hành APK kế.
+- [x] Mã đọc và ghi `compass-cdn.tsumind.com` (đang chạy).
+- [ ] Thử trên máy thật: chạm và trình đọc màn hình ở góc dưới trái bản đồ không mở trình duyệt.
 - [x] Mã gói `com.tsumind.laban` (ADR-0005).
 - [ ] 👤 Tạo mục app mới trên Google Play với mã gói mới; agent thay vân tay khoá ký ở `flavor.dart` và `assetlinks.json`.
 - [x] App Links và liên kết chia sẻ sang `compass.tsumind.com`, vẫn mở được liên kết cũ.

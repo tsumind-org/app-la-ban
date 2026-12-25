@@ -1,7 +1,7 @@
 # Hướng dẫn điền Google Play Console - La bàn (`com.tsumind.laban`)
 
 Cập nhật 04/11/2026 (bản 2: khoá ký Play, trang Được bảo vệ bằng Play, E0-E2 từng bước) theo ảnh chụp Play Console tiếng Việt của tài khoản cá nhân **TsuMIND** (mã 6673606179625007616,
-app 4973918380597875482). Người dùng bấm trong Play Console; agent chuẩn bị AAB, nội dung và bật / tắt kill-switch.
+app 4973918380597875482). Người dùng bấm trong Play Console; agent chuẩn bị AAB và nội dung.
 Nguồn nội dung dán: `docs/store/play-listing.md` (listing), `docs/store/data-safety.md` (An toàn dữ liệu),
 `docs/store/ghi-chu-reviewer.md` (người duyệt), runbook `docs/runbook/phat-hanh-play.md` (PEPK).
 
@@ -176,8 +176,8 @@ Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự t�
 4. **Tiếp theo** -> trang xem lại: cảnh báo vàng (vd thiếu tệp gỡ rối mã gốc / deobfuscation) chấp nhận được; lỗi đỏ ->
    chụp gửi agent. -> **Lưu và xuất bản** (hoặc **Lưu** rồi **Tổng quan về việc xuất bản > Gửi thay đổi**).
 5. Trên M32 (đăng nhập Gmail có trong danh sách): mở link B1.4 -> **Chấp nhận / Become a tester** -> **Tải xuống trên Google
-   Play** -> cài. Bản prod chặn khi bật ADB -> muốn mở app phải tắt Developer options, hoặc agent bật E1 tạm thời.
-6. Agent kiểm SOC: thiết bị mới có phán quyết app `PLAY_RECOGNIZED` (cổng R2) + so download size với `kich-thuoc.txt`.
+   Play** -> cài.
+6. So dung lượng tải với `kich-thuoc.txt`.
 
 Đã xong 04/11/2026: bản `16 (0.1.0-beta.16)` lên Thử nghiệm nội bộ, danh sách `TsuMIND Compass noi bo` (2 người), link
 tham gia `https://play.google.com/apps/internaltest/4700876326543944136`; M32 cài từ Play (installer

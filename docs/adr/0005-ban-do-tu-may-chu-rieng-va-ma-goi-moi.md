@@ -9,6 +9,7 @@ Ngày: 2026-12-26 · Trạng thái: Chấp nhận (chủ dự án duyệt 26/12/
    máy chủ thấy địa chỉ IP và vùng bản đồ, không nhận vị trí hay điểm mốc. Cloudflare có thể giữ dữ liệu vận hành và sự kiện bảo mật theo thời hạn của họ. Trang Quyền riêng tư nói rõ điều này.
 2. **Đường mạng**: khai ở `network-egress.json`, CI chạy `check-network-egress.sh`. Ngoài bản đồ, app chỉ kiểm bản kê phiên bản ở `tsumind.com`.
    `scan_exclude` chỉ gồm thứ không nằm trong app: máy chủ và trang của hệ giám sát cũ (gỡ khi dừng máy chủ đó) và công cụ dựng.
+   `www.openstreetmap.org` ở `allow_open_in_browser` chỉ dành cho nút xem bản đồ trên website (`/w/`), app không mở.
 3. **Ghi nguồn OpenStreetMap**: dòng chữ luôn thấy trên bản đồ, chạm mở hộp thông tin trong app. Không mở trình duyệt, vì danh sách địa chỉ được
    mở ngoài app chỉ gồm trang của hệ và cửa hàng.
 4. **Mã gói**: `com.tsudev.laban` thành `com.tsumind.laban` (cả hậu tố `.dev`, `.stg`), cùng khoá upload. Android coi đây là app mới, không đọc

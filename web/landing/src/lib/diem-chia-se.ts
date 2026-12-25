@@ -110,9 +110,10 @@ export function tokenTuDuongDan(p: string): string | null {
 }
 
 /** Link Intent (Chrome Android) mở thẳng app; chưa cài app -> về trang tải. */
-export function linkMoApp(token: string): string {
+export function linkMoApp(token: string, maGoiCu = false): string {
+  const [may, goi] = maGoiCu ? ['compass.tsudev.com', 'com.tsudev.laban'] : ['compass.tsumind.com', 'com.tsumind.laban']; // TMNC-EXCEPTION
   const veTai = encodeURIComponent('https://compass.tsumind.com/download/');
-  return `intent://compass.tsumind.com/w/${token}#Intent;scheme=https;package=com.tsumind.laban;S.browser_fallback_url=${veTai};end`;
+  return `intent://${may}/w/${token}#Intent;scheme=https;package=${goi};S.browser_fallback_url=${veTai};end`;
 }
 
 /** Link xem điểm trên OpenStreetMap. */

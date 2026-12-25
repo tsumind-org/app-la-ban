@@ -13,17 +13,28 @@ export type BanApk = {
   tep: TepApk[];
 };
 
-export const URL_LATEST = 'https://compass-cdn.tsumind.com/android/latest.json';
+const NOI_APK = 'https://compass-cdn.tsumind.com/android/';
+export const URL_LATEST = `${NOI_APK}latest.json`;
 
-function hopLe(x: unknown): x is BanApk {
+export function hopLe(x: unknown): x is BanApk {
   const b = x as BanApk;
   return (
     typeof b?.phienBan === 'string' &&
     /^[0-9a-f]{64}$/.test(b.chungChiSha256 ?? '') &&
     Array.isArray(b.tep) &&
     b.tep.length > 0 &&
-    b.tep.every((t) => t.url.startsWith('https://compass-cdn.tsumind.com/android/') && /^[0-9a-f]{64}$/.test(t.sha256) && t.co > 0)
+    b.tep.every((t) => /^[a-z0-9][a-z0-9._-]*\.apk$/i.test(t.ten) && /^[0-9a-f]{64}$/.test(t.sha256) && t.co > 0)
   );
+}
+
+/** Tự dựng địa chỉ từ tên tệp, không dùng `url` trong latest.json (tệp của beta.17 còn ghi tên miền cũ). */
+export function voiDiaChi(b: BanApk): BanApk {
+  return { ...b, tep: b.tep.map((t) => ({ ...t, url: NOI_APK + t.ten })) };
+}
+
+/** Bản mới nhất còn mang mã gói cũ (0.1.0-beta.17 trở về trước)? Quyết định nút "Mở trong app" gọi app nào. */
+export function laMaGoiCu(b: BanApk | null): boolean {
+  return b?.phienBan.startsWith('0.1.0-beta.') ?? false;
 }
 
 let daNap: Promise<BanApk | null> | null = null;
@@ -37,7 +48,7 @@ export function napBanApk(): Promise<BanApk | null> {
       const du: unknown = tep
         ? JSON.parse(readFileSync(tep, 'utf8'))
         : await (await fetch(URL_LATEST, { signal: AbortSignal.timeout(8000) })).json();
-      return hopLe(du) ? du : null;
+      return hopLe(du) ? voiDiaChi(du) : null;
     } catch {
       return null;
     }
