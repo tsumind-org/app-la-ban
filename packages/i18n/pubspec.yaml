@@ -1,5 +1,5 @@
 name: i18n
-description: "Chuỗi giao diện vi/en (ARB)."
+description: "Chuỗi giao diện tiếng Việt (ARB)."
 publish_to: none
 resolution: workspace
 environment:

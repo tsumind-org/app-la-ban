@@ -23,7 +23,7 @@ export default {
     // Link chia sẻ điểm (A6): mọi /w/<token> dùng chung trang tĩnh /w/ - token đọc ở trình duyệt, server không lưu gì.
     const duong = new URL(req.url).pathname;
     const laDiem = tokenTuDuongDan(duong) !== null;
-    // Khiếu nại (S7c1): chỉ 2 trang này được nạp script + khung Turnstile, và chỉ khi đã có site key.
+    // Khiếu nại (S7c1): chỉ trang này được nạp script + khung Turnstile, và chỉ khi đã có site key.
     const coTurnstile = TURNSTILE_SITE_KEY !== '' && laTrangKhieuNai(duong);
     const chinhCsp = (x: string) => (coTurnstile ? themTurnstile(x) : x);
     const res = await env.ASSETS.fetch(

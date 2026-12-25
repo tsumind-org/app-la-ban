@@ -1,27 +1,22 @@
-// Toàn bộ chữ của landing, vi + en cùng cấu trúc (kiểu NoiDung bắt buộc đủ khoá cho cả hai ngôn ngữ).
-
-export type NgonNgu = 'vi' | 'en';
+// Toàn bộ chữ của landing, chỉ tiếng Việt (ADR-0021 của bộ quy ước).
 
 export type TrangId = 'chu' | 'tai' | 'huong' | 'rieng' | 'khoan' | 'khieu' | 'loHong';
 
-/** Đường dẫn từng trang theo ngôn ngữ - nguồn duy nhất cho nav, hreflang, sitemap. */
-export const DUONG_DAN: Record<TrangId, Record<NgonNgu, string>> = {
-  chu: { vi: '/', en: '/en/' },
-  tai: { vi: '/download/', en: '/en/download/' },
-  huong: { vi: '/docs/', en: '/en/docs/' },
-  rieng: { vi: '/privacy/', en: '/en/privacy/' },
-  khoan: { vi: '/terms/', en: '/en/terms/' },
-  khieu: { vi: '/appeal/', en: '/en/appeal/' },
-  loHong: { vi: '/security/', en: '/en/security/' },
+/** Đường dẫn từng trang - nguồn duy nhất cho nav, sitemap. */
+export const DUONG_DAN: Record<TrangId, string> = {
+  chu: '/',
+  tai: '/download/',
+  huong: '/docs/',
+  rieng: '/privacy/',
+  khoan: '/terms/',
+  khieu: '/appeal/',
+  loHong: '/security/',
 };
 
 type Muc = { tieuDe: string; noiDung: string };
 type Icon = 'la-ban-hoa-gio' | 'bac-thuc' | 'hieu-chuan-so-8' | 'thuoc-thuy' | 'ghim-gps' | 'diem-moc' | 'ban-do' | 'camera-ar' | 'khien' | 'chia-se-qr' | 'mat-la-ban-3d' | 'cai-dat';
 
 export type NoiDung = {
-  lang: string;
-  tenNgonNgu: string;
-  doiNgonNgu: string;
   boQua: string;
   nav: { tinhNang: string; baoMat: string; huongDan: string; taiVe: string; menu: string };
   chan: { banQuyen: string; lienHe: string; giayPhepFont: string; trangThai: string; giaoDien: string; sang: string; toi: string; heThong: string };
@@ -132,9 +127,6 @@ export type NoiDung = {
 };
 
 const vi: NoiDung = {
-  lang: 'vi',
-  tenNgonNgu: 'Tiếng Việt',
-  doiNgonNgu: 'English',
   boQua: 'Bỏ qua tới nội dung',
   nav: { tinhNang: 'Tính năng', baoMat: 'Bảo mật', huongDan: 'Hướng dẫn', taiVe: 'Tải về', menu: 'Mở menu' },
   chan: { banQuyen: '© 2026 TsuMIND. Bảo lưu mọi quyền.', lienHe: 'Liên hệ', giayPhepFont: 'Phông Be Vietnam Pro (OFL)', trangThai: 'Trạng thái dịch vụ', giaoDien: 'Giao diện', sang: 'Sáng', toi: 'Tối', heThong: 'Hệ thống' },
@@ -160,7 +152,7 @@ const vi: NoiDung = {
       { so: '±0,5°', nhan: 'mục tiêu sai số sau hiệu chuẩn' },
       { so: '60 FPS', nhan: 'mặt la bàn mượt, tiết kiệm pin' },
       { so: '0', nhan: 'quảng cáo - không bao giờ' },
-      { so: '2', nhan: 'ngôn ngữ: Tiếng Việt, English' },
+      { so: '4', nhan: 'hệ toạ độ: DD, DMS, UTM, MGRS' },
     ],
     tinhNangTieuDe: 'Mọi thứ bạn cần để định hướng',
     tinhNangMoTa: 'Thiết kế cho đi rừng, đi biển, đo hướng nhà và làm việc ngoài trời - rõ ràng dưới nắng, dễ dùng bằng một tay.',
@@ -361,234 +353,4 @@ const vi: NoiDung = {
   },
 };
 
-const en: NoiDung = {
-  lang: 'en',
-  tenNgonNgu: 'English',
-  doiNgonNgu: 'Tiếng Việt',
-  boQua: 'Skip to content',
-  nav: { tinhNang: 'Features', baoMat: 'Security', huongDan: 'Guide', taiVe: 'Download', menu: 'Open menu' },
-  chan: { banQuyen: '© 2026 TsuMIND. All rights reserved.', lienHe: 'Contact', giayPhepFont: 'Be Vietnam Pro font (OFL)', trangThai: 'Service status', giaoDien: 'Theme', sang: 'Light', toi: 'Dark', heThong: 'System' },
-  trang: {
-    chu: { tieuDe: 'La bàn - Smart Compass, accurate and private', moTa: 'A smart compass for Android: true north from the World Magnetic Model, guided calibration, coordinates, altitude and a bubble level - no ads, data encrypted on device.' },
-    tai: { tieuDe: 'Download La bàn for Android - beta', moTa: 'Download the La bàn beta APK for Android with its SHA-256 checksum and step-by-step install guide.' },
-    huong: { tieuDe: 'User guide and calibration - La bàn', moTa: 'How to calibrate with a figure 8, magnetic vs true north, avoiding interference and granting location the right way.' },
-    rieng: { tieuDe: 'Privacy policy - La bàn', moTa: 'What La bàn collects, why, how long it is kept, and your rights under the Personal Data Protection Law of Vietnam (91/2025/QH15) and Decree 356/2025/ND-CP.' },
-    khoan: { tieuDe: 'Terms of use - La bàn', moTa: 'Terms for using the La bàn app and its beta builds.' },
-    khieu: { tieuDe: 'Appeal a device restriction - La bàn', moTa: 'Appeal when the La bàn app reports your device is restricted, using your REF code.' },
-    loHong: { tieuDe: 'Report a security vulnerability - La bàn', moTa: 'How to responsibly report a security vulnerability in the La bàn app, API and website.' },
-  },
-  chu: {
-    nhan: 'Android · beta',
-    tieuDe: 'An accurate compass,',
-    tieuDeNhan: 'private by design.',
-    moTa: 'True north from the World Magnetic Model, smooth 60 fps sensor fusion, fully offline. Your data is encrypted right on your device.',
-    nutApk: 'Download APK for Android',
-    nutPlay: 'Google Play - coming soon',
-    ghiChuBeta: 'The beta is being completed feature by feature. Thanks for trying it and sharing feedback.',
-    soLieuNhan: 'Compass dial and key figures',
-    soLieu: [
-      { so: '±0.5°', nhan: 'target error after calibration' },
-      { so: '60 FPS', nhan: 'smooth dial, battery friendly' },
-      { so: '0', nhan: 'ads - ever' },
-      { so: '2', nhan: 'languages: Vietnamese, English' },
-    ],
-    tinhNangTieuDe: 'Everything you need to find your way',
-    tinhNangMoTa: 'Built for hiking, sailing, house orientation and outdoor work - readable in sunlight, easy with one hand.',
-    tinhNang: [
-      { icon: 'la-ban-hoa-gio', tieuDe: 'Clear compass dial', noiDung: 'Compass rose, degrees, 16 directions, light / dark themes and large text.' },
-      { icon: 'bac-thuc', tieuDe: 'True and magnetic north', noiDung: 'Automatic declination for your location using an offline WMM model.' },
-      { icon: 'hieu-chuan-so-8', tieuDe: 'Guided calibration', noiDung: 'Shows sensor accuracy and guides a figure-8 calibration when needed.' },
-      { icon: 'ghim-gps', tieuDe: 'Coordinates and altitude', noiDung: 'DD, DMS, UTM, MGRS; GPS plus barometric altitude; speed and accuracy.' },
-      { icon: 'thuoc-thuy', tieuDe: 'Bubble level', noiDung: 'Check level surfaces on two axes with high sensitivity.' },
-      { icon: 'diem-moc', tieuDe: 'Waypoints and navigation', noiDung: 'Save places, see bearing and distance, import / export GPX and KML.' },
-      { icon: 'ban-do', tieuDe: 'Offline maps', noiDung: 'Download the Vietnam map once and use it even in airplane mode.' },
-      { icon: 'camera-ar', tieuDe: 'Camera AR', noiDung: 'Overlay headings and waypoints on the camera view.' },
-    ],
-    sapCo: 'Coming soon',
-    chinhXacTieuDe: 'Accurate from sensor to number',
-    chinhXacMoTa: 'Phone compasses drift because of magnetic interference and uncalibrated sensors. We handle each source of error.',
-    chinhXac: [
-      { tieuDe: 'Sensor fusion', noiDung: 'Magnetometer, accelerometer and gyroscope combined for a steady needle while you move.' },
-      { tieuDe: 'WMM model', noiDung: 'Declination from your location and date, no network needed - true north that matches the map.' },
-      { tieuDe: 'Interference warning', noiDung: 'Watches field strength (25-65 µT) and warns near magnets, metal or electronics.' },
-    ],
-    baoMatTieuDe: 'Private and secure by design',
-    baoMatMoTa: 'No account required. Your data stays on your device, protected in layers.',
-    baoMat: [
-      { icon: 'khien', tieuDe: 'Encrypted on device', noiDung: 'Waypoints live in an SQLCipher database with a key wrapped by Android Keystore, excluded from cloud backups.' },
-      { icon: 'cai-dat', tieuDe: 'No hardware identifiers', noiDung: 'Never reads IMEI, serial number or MAC address. No data selling, no ads.' },
-      { icon: 'mat-la-ban-3d', tieuDe: 'Genuine builds only', noiDung: 'The app checks its own signature on the device; a repackaged copy stops and points you to the official download page.' },
-      { icon: 'chia-se-qr', tieuDe: 'Safe updates', noiDung: 'Snapshot before every data migration, automatic restore on failure, safe mode after repeated crashes.' },
-    ],
-    loTrinhTieuDe: 'Roadmap',
-    loTrinh: [
-      { moc: 'October 2026', tieuDe: 'Foundation', noiDung: 'Brand, app shell, encrypted storage, backend and anomaly detection.', trangThai: 'xong' },
-      { moc: 'Late 2026', tieuDe: 'Android beta', noiDung: 'Direct APK download here; sensors, dial, coordinates, waypoints.', trangThai: 'dang' },
-      { moc: 'Early 2027', tieuDe: 'Google Play', noiDung: 'Official v1.0 on Google Play after an independent security test.', trangThai: 'sau' },
-    ],
-    trangThaiLoTrinh: { xong: 'Done', dang: 'In progress', sau: 'Planned' },
-    hoiDapTieuDe: 'Frequently asked questions',
-    hoiDap: [
-      { tieuDe: 'Is it free?', noiDung: 'Yes. Compass is free and will never show ads. There is no paid plan.' },
-      { tieuDe: 'Why is it not on Google Play yet?', noiDung: 'The app is in beta. You can download the APK here; the future Play version is signed with a different key, so export your data and uninstall the direct download before switching to it.' },
-      { tieuDe: 'Is installing an APK outside Google Play safe?', noiDung: 'Only download from compass.tsumind.com. Every build has a SHA-256 checksum and a fixed signing certificate you can verify.' },
-      { tieuDe: 'Does it need internet?', noiDung: 'No. Compass, true north and coordinates work offline. The network is only used to load maps and check for updates.' },
-      { tieuDe: 'Why is the compass sometimes off?', noiDung: 'Magnetic interference (magnetic cases, cars, steel beams) or an uncalibrated sensor. See the Guide for figure-8 calibration.' },
-    ],
-    cuoiTieuDe: 'Ready to try it?',
-    cuoiMoTa: 'Get the latest Android beta and send us your feedback.',
-  },
-  tai: {
-    tieuDe: 'Download La bàn for Android',
-    moTa: 'Beta build signed with the TsuMIND release key. Pick the build that fits your phone.',
-    phienBan: 'Version',
-    ngay: 'Released',
-    yeuCau: 'Requires',
-    dungLuong: 'Size',
-    banArm64: 'Recommended (arm64)',
-    banArm64MoTa: 'For most Android phones from 2017 onwards. Smaller download.',
-    banArmv7: 'Older 32-bit phones (armv7)',
-    banArmv7MoTa: 'Only if the recommended build will not install (32-bit phones). Same features.',
-    banUniversal: 'Full build (universal)',
-    banUniversalMoTa: 'Runs on every device, including older 32-bit phones. Larger download.',
-    nutTai: 'Download',
-    sha: 'SHA-256',
-    chungChi: 'Signing certificate (SHA-256)',
-    quetQr: 'Scan with your phone to open this page',
-    chuaCo: 'The first beta build is being prepared. Please check back in a few minutes.',
-    trongAppTieuDe: 'Open this page in Chrome',
-    trongAppMoTa: 'You are viewing this inside the Zalo / Facebook / Messenger browser, which cannot download APK files ("unsupported file format"). Tap the button below, or tap ⋮ at the top and choose "Open in browser".',
-    moChrome: 'Open in Chrome',
-    caiTieuDe: 'Install in 4 steps',
-    buocCai: [
-      { tieuDe: 'Download the APK', noiDung: 'Open this page in Chrome (not inside Zalo / Facebook), then tap "Download" on the recommended build. Your browser may ask for confirmation because it is an installer - choose Download.' },
-      { tieuDe: 'Allow this source', noiDung: 'Open the downloaded file. Android asks to allow your browser to install unknown apps: Settings -> enable "Allow from this source", then go back.' },
-      { tieuDe: 'Install', noiDung: 'Tap Install. If Google Play Protect asks, choose "Install anyway" (the app is not on Play yet, so Play Protect does not know it).' },
-      { tieuDe: 'Open and calibrate', noiDung: 'Open La bàn and follow the intro. Calibrate with a figure 8 the first time for the best accuracy.' },
-    ],
-    kiemTieuDe: 'Verify integrity (optional)',
-    kiemMoTa: 'Compare the SHA-256 of the downloaded file with the value above. On a computer:',
-    canhBao: 'Only download La bàn from compass.tsumind.com. Copies elsewhere may be modified - the app detects and restricts modified builds.',
-    nenTangKhac: [
-      { tieuDe: 'Google Play', noiDung: 'Coming soon - official release in early 2027.' },
-    ],
-  },
-  huong: {
-    tieuDe: 'User guide',
-    moTa: 'A few minutes to get the most accurate compass.',
-    muc: [
-      {
-        icon: 'hieu-chuan-so-8',
-        tieuDe: 'Figure-8 calibration',
-        noiDung: 'When the app reports low accuracy or the needle looks off:',
-        buoc: ['Move about 1 m away from metal, magnets, speakers and electronics.', 'Hold the phone and draw a figure 8 in the air 3-5 times, flipping the phone as you go.', 'Wait for the accuracy indicator to turn green.'],
-      },
-      { icon: 'bac-thuc', tieuDe: 'True vs magnetic north', noiDung: 'Magnetic north is where a magnetic needle points; true north points to the geographic North Pole and matches maps. In Vietnam the difference is under 1 degree, but elsewhere it can exceed 10 degrees. The app shows true north by default, computed with the WMM model from your location and date.' },
-      { icon: 'khien', tieuDe: 'Magnetic interference', noiDung: 'Earth\'s field is about 25-65 µT. Outside that range the app warns you: remove magnetic cases, step away from cars and steel beams, and try again.' },
-      {
-        icon: 'ghim-gps',
-        tieuDe: 'Location permission',
-        noiDung: 'Location is only needed for true north, coordinates and navigation. The app asks when you use those features, preferring approximate location while in use.',
-        buoc: ['Choose "Only while using the app".', 'You may pick "Approximate location" - true north stays accurate.', 'Declining still lets you use the magnetic compass.'],
-      },
-      { icon: 'la-ban-hoa-gio', tieuDe: 'Reading the compass', noiDung: 'Hold the phone flat with the top pointing where you want to measure. The number in the middle is the heading of the top edge: 0° North, 90° East, 180° South, 270° West.' },
-      { icon: 'cai-dat', tieuDe: 'Safe mode', noiDung: 'After repeated crashes the app opens in safe mode with core features so you can still use the compass and export data. Updating to a new version exits safe mode automatically.' },
-    ],
-  },
-  rieng: {
-    capNhat: 'Updated: 26 December 2026 · Beta-stage policy',
-    moTa: 'This policy explains how the La bàn app and compass.tsumind.com (operated by TsuMIND) process personal data under the Personal Data Protection Law of Vietnam (91/2025/QH15) and Decree 356/2025/ND-CP.',
-    muc: [
-      { tieuDe: '1. Data on your device', noiDung: 'Waypoints are stored in an encrypted database on your device with a key protected by Android Keystore. Settings and your last location stay in the app private storage. This data is not sent to our servers and is excluded from cloud backups.' },
-      { tieuDe: '2. Location', noiDung: 'Location is processed on device for true north, coordinates and navigation; it is not sent to our servers unless you choose to share a waypoint.' },
-      { tieuDe: '3. Technical security data', noiDung: 'Releases after 0.1.0-beta.17 do not send technical security data or crash reports. The app uses the network only to check for updates at tsumind.com and to load map tiles for the area you view from our server; the server sees your IP address and the requested map area, and never receives your location or waypoints. If an error occurs, you can export an error report file and send it yourself. Versions 0.1.0-beta.5 to 0.1.0-beta.17 did send: a random installation ID (not a hardware identifier), device model, Android and app version, device language, Google device attestation results and IP address; from 0.1.0-beta.7 also environment signals (for example root, debugger, tampering tools, install source). From 0.1.0-beta.10 the app sent data only after you tapped "Agree and start", and crash reports only if you turned them on separately; versions 0.1.0-beta.5 to 0.1.0-beta.9 did not ask first. The app is free, sells nothing and has no purchases.' },
-      { tieuDe: '4. Retention', noiDung: 'Data sent by older versions: detailed security events are kept for 180 days; detailed IP addresses are truncated after 90 days unless tied to a violation; crash reports are kept for 90 days. Audit logs are kept for 24 months.' },
-      { tieuDe: '5. No selling, no tracking ads', noiDung: 'We do not sell data or use it for tracking ads. Infrastructure provider: Cloudflare (servers, storage, Turnstile anti-bot check on the appeal form). Releases after 0.1.0-beta.17 contain no third-party security library. In the older versions listed in section 3, Google attested the device (from 0.1.0-beta.5) and the freeRASP library (from 0.1.0-beta.7) by Talsec (Czech Republic) sent Talsec technical environment data (device model, OS and app version, package name, security check results); it did not include your location, waypoints or content.' },
-      { tieuDe: '6. Your rights', noiDung: 'You may know, access, correct, delete, restrict processing, withdraw consent and complain. In the app, Settings > Privacy lets you export your data to a JSON file and erase all on-device data; uninstalling the app also deletes all on-device data. Security data sent by older versions is deleted on request to privacy@tsumind.com (include the device code shown on the Privacy screen of the older version; copy it before updating) - we reply within 72 business hours.' },
-      { tieuDe: '7. Website', noiDung: 'compass.tsumind.com is a static site: no tracking cookies and no third-party analytics. Cloudflare may log technical data (IP, time) to stop attacks. The site has a content-copy protection layer; when developer tools are detected it sends one security signal containing your IP address, the page path and time, kept as a security event under section 4. The appeal form receives your REF code, description, email (if provided) and the sender IP address to handle the appeal and prevent abuse; the email and IP are deleted 90 days after the appeal is decided.' },
-      { tieuDe: '8. Children', noiDung: 'The app is intended for users aged 13 and over.' },
-      { tieuDe: '9. Contact', noiDung: 'TsuMIND - privacy@tsumind.com. Report security issues: security@tsumind.com.' },
-    ],
-  },
-  khoan: {
-    capNhat: 'Updated: 28 October 2026',
-    moTa: 'By installing or using La bàn you agree to these terms.',
-    muc: [
-      { tieuDe: '1. Beta builds', noiDung: 'Beta builds are provided "as is" for evaluation and may contain bugs or change without notice.' },
-      { tieuDe: '2. Not a professional instrument', noiDung: 'Phone compasses can be wrong due to interference or sensors. Do not rely on it as your only navigation tool in life-threatening, marine or aviation situations.' },
-      { tieuDe: '3. Acceptable use', noiDung: 'Do not reverse engineer, modify, repackage or redistribute the app, or interfere with our servers and security mechanisms.' },
-      { tieuDe: '4. Restrictions and appeals', noiDung: 'Violating devices may have online features restricted for a limited time. You can appeal with your REF code.' },
-      { tieuDe: '5. Intellectual property', noiDung: 'The La bàn name, logo and source code belong to TsuMIND. Third-party open-source software follows its own licenses, listed in the app\'s Licenses screen.' },
-      { tieuDe: '6. Limitation of liability', noiDung: 'To the extent permitted by law, TsuMIND is not liable for indirect damages arising from use of the app.' },
-      { tieuDe: '7. Governing law', noiDung: 'These terms are governed by the laws of Vietnam. Contact: contact@tsumind.com.' },
-    ],
-  },
-  loHong: {
-    capNhat: 'Updated: 2 November 2026',
-    moTa: 'We welcome responsible vulnerability reports. Tell us privately first; we will act quickly and credit your contribution.',
-    muc: [
-      { tieuDe: '1. How to report', noiDung: "Email security@tsumind.com (English or Vietnamese) with a description of the issue, steps to reproduce, the affected app version or URL, and the impact you assess. Do not include other people's personal data." },
-      { tieuDe: '2. Scope', noiDung: 'The La bàn Android app (package com.tsudev.laban), the API at compass-api.tsudev.com, compass.tsumind.com and compass-cdn.tsudev.com. Out of scope: denial of service, spam, social engineering, physical testing and third-party services.' },
-      { tieuDe: '3. Response times', noiDung: 'We acknowledge reports within 3 business days and assess severity within 10 business days. Critical / High issues are prioritised for a fix within 30 days; we will tell you when the fix ships.' },
-      { tieuDe: '4. Testing rules', noiDung: "Use only your own accounts and devices; do not access, modify or delete other people's data; stop and report as soon as you reach data that is not yours; do not disclose publicly before a fix ships or 90 days after your report, whichever comes first." },
-      { tieuDe: '5. Our commitment', noiDung: 'We will not pursue claims or legal action against good-faith research that follows this policy. Your test device may be restricted automatically by our security system - send us the REF code to have it lifted. There is no paid bounty programme yet; we will credit you by name if you wish.' },
-      { tieuDe: '6. Personal data exposure', noiDung: 'If personal data is exposed, we handle and notify it in line with the Personal Data Protection Law of Vietnam (91/2025/QH15) and Decree 356/2025/ND-CP. Privacy questions can also go to contact@tsumind.com.' },
-    ],
-  },
-  khieu: {
-    moTa: 'If the app says your device is restricted and shows a REF code, you can appeal. Appeals are reviewed by a person, never auto-rejected.',
-    buoc: [
-      { tieuDe: 'Note your REF code', noiDung: 'It looks like REF-XXXXXX and appears on the app\'s notice screen.' },
-      { tieuDe: 'Send your appeal', noiDung: 'Include your REF code and a short description (for example: rooted for development, company VPN...) using the button below.' },
-      { tieuDe: 'Get a reply', noiDung: 'We reply within 3 business days. If the restriction was a mistake, it is lifted and your reputation score restored.' },
-    ],
-    nutEmail: 'Send appeal by email',
-    chuDeEmail: 'La ban appeal REF-',
-    thanEmail: 'REF code: REF-\nDescription:\n',
-    luuY: 'Never send passwords or sensitive information. We will never ask you to install another app.',
-    form: {
-      tieuDe: 'Send an appeal',
-      ref: 'REF code',
-      refGoiY: 'REF-XXXXX-XXXXX',
-      noiDung: 'Description (20 - 2000 characters)',
-      noiDungGoiY: 'For example: my bootloader is unlocked to test ROMs, I did not modify the app.',
-      lienHe: 'Reply email (optional)',
-      lienHeGoiY: 'you@example.com',
-      gui: 'Send appeal',
-      dangGui: 'Sending…',
-      xong: 'Appeal received. We review it within 3 business days; if accepted, reopen the app and the restriction is gone.',
-      canJs: 'The form needs JavaScript for the anti-bot check. You can still appeal by email.',
-      hoacEmail: 'Or send by email',
-      loi: {
-        'ref-loi': 'The REF code is not in the right format - check the 10 characters after "REF-".',
-        'ref-khong-thay': 'No restricted device matches this REF code. Check the code on the app\'s notice screen.',
-        'da-co-khieu-nai': 'This device already has an appeal waiting for review.',
-        turnstile: 'The anti-bot check did not pass. Retry the check box and send again.',
-        'qua-nhieu': 'Too many attempts. Please try again in an hour.',
-        'du-lieu': 'Please check your input - at least 20 characters of description and a valid email.',
-        chung: 'Could not send right now. Please try again later or appeal by email.',
-        'chua-xac-minh': 'Please complete the anti-bot check before sending.',
-      },
-    },
-  },
-  loi404: { tieuDe: 'Page not found', moTa: 'Our compass could not find a way to this page.', veTrangChu: 'Back to home' },
-  diem: {
-    tieuDe: 'Shared waypoint',
-    moTa: 'A waypoint shared from the La bàn compass app.',
-    dangDoc: 'Reading the waypoint...',
-    toaDo: 'Coordinates',
-    caoDo: 'Altitude {m} m',
-    ghiChu: 'Note',
-    hetHan: 'Link expires {gio}',
-    khongTinCay: 'Content is set by the sender and is not verified.',
-    moApp: 'Open in the La bàn app',
-    taiApp: 'Get the La bàn app',
-    banDo: 'View on OpenStreetMap',
-    loiHong: 'This link is invalid or was cut off when sent.',
-    loiHetHan: 'This link has expired. Ask the sender to share it again.',
-    loiMoiHon: 'This link was made by a newer app version. Please update La bàn.',
-    canJs: 'This page needs JavaScript to read the waypoint. Or open the link with the La bàn app.',
-  },
-};
-
-export const NOI_DUNG: Record<NgonNgu, NoiDung> = { vi, en };
+export const NOI_DUNG = vi;

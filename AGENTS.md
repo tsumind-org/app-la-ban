@@ -7,7 +7,7 @@ project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `t
 > này rồi chạy `./agents.sh sync-agents-md` (cổng phát hành kiểm tra hai tệp trùng nhau).
 
 ## Sản phẩm (tóm tắt - chi tiết ở kế hoạch)
-- App la bàn Flutter cho Android + iOS, song ngữ vi/en, giao diện đen tuyền + tím của hệ tsudev (Q68, mặc định Tối; logo kim cyan / coral riêng), bộ icon riêng.
+- App la bàn Flutter cho Android + iOS, chỉ tiếng Việt, giao diện đen tuyền + tím của hệ tsudev (Q68, mặc định Tối; logo kim cyan / coral riêng), bộ icon riêng.
 - App không gửi dữ liệu người dùng, không giám sát thiết bị (ADR-0004); máy chủ giám sát còn chạy cho bản 0.1.0-beta.17 trở về trước. Web (landing + admin) có lớp khiên chống sao chép / DevTools + CSP nghiêm.
 - Phát hành Google Play + App Store; KHÔNG quảng cáo (Q69 - luật lớp + build-aab.sh chặn); KHÔNG bán gì, không lối góp tiền (ADR-0003).
 
@@ -16,7 +16,7 @@ project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `t
   pub workspace (gốc repo). Native: Kotlin / Swift.
 - Máy chủ: Cloudflare - Worker `la-ban-api` (Hono + zod, TypeScript) · D1 `la-ban-prod` (SIN) · Durable Objects (nonce, rate, realtime SOC)
   · KV (cấu hình ký số) · R2 (tile bản đồ, bản sao lưu, log bất biến) · Analytics Engine (chuỗi thời gian sự kiện).
-- Web: Pages `la-ban-landing` (Astro tĩnh, vi/en) · Pages `la-ban-admin` (Vite + React + TS SPA) sau Cloudflare Access.
+- Web: Pages `la-ban-landing` (Astro tĩnh) · Pages `la-ban-admin` (Vite + React + TS SPA) sau Cloudflare Access.
 - Không có CI GitHub Actions (billing) - cổng DUY NHẤT là `./tools/kiem-tra/cong.sh` chạy ở máy. Build iOS: xem QUYET_DINH Q6.
 
 ## Cấu trúc thư mục (dựng ở N0 - phase sau chỉ thêm đúng chỗ)
@@ -65,7 +65,7 @@ docs/adr/  docs/runbook/  docs/BAY_DA_GAP.md
 - Migration D1 và Drift BẤT BIẾN: tệp mới, chỉ mở rộng (expand -> contract qua 2 bản).
 - CSP: không `unsafe-inline` / `unsafe-eval`; không nới CSP để chữa lỗi.
 - Logic mới đặt trong hàm THUẦN có test (Dart: `packages/*/lib/src/domain`, TS: `workers/api/src/thuan/`).
-- Mọi chuỗi giao diện qua ARB / i18n vi + en; không nối chuỗi.
+- Mọi chuỗi giao diện qua ARB `app_vi.arb`, chỉ tiếng Việt; không nối chuỗi.
 - Không thêm SDK bên thứ ba ngoài danh sách QUYET_DINH mà không hỏi người dùng (ảnh hưởng Data Safety / Privacy Manifest).
 
 ## Điều phối (một repo, có thể nhiều agent)

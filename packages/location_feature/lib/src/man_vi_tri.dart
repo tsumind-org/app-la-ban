@@ -186,7 +186,6 @@ class _MucToaDo extends ConsumerWidget {
       );
     }
     final dg = ref.watch(diaGioiProvider);
-    final tiengViet = Localizations.localeOf(context).languageCode == 'vi';
     return _Muc(
       tieuDe: l10n.locSectionCoords,
       icon: LbIcons.ghimGps,
@@ -215,12 +214,7 @@ class _MucToaDo extends ConsumerWidget {
           style: Theme.of(context).textTheme.labelLarge,
         ),
         _GhiChu(
-          dg == null
-              ? l10n.locOutsideVn
-              : [
-                  dg.tenXa(tiengViet: tiengViet),
-                  dg.tenTinh(tiengViet: tiengViet),
-                ].nonNulls.join(', '),
+          dg == null ? l10n.locOutsideVn : [dg.xa, dg.tinh].nonNulls.join(', '),
         ),
         _GhiChu(l10n.locOsmCredit),
         const Divider(height: LbSpacing.lg),

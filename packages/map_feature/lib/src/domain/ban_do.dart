@@ -28,16 +28,14 @@ const ({double viDo, double kinhDo, double zoom}) tamMacDinh = (
 
 typedef KhungBanDo = ({double tay, double nam, double dong, double bac});
 
-/// Style MapLibre do Worker sinh: `<gốc>/ban-do/kieu/<sang|toi>-<vi|en>.json`.
-/// Ngôn ngữ khác vi -> en.
-String urlKieuBanDo(String goc, {required bool toi, required String ngonNgu}) =>
-    '$goc/ban-do/kieu/${toi ? 'toi' : 'sang'}-${ngonNgu == 'vi' ? 'vi' : 'en'}.json';
+/// Style MapLibre do Worker sinh: `<gốc>/ban-do/kieu/<sang|toi>-vi.json`.
+String urlKieuBanDo(String goc, {required bool toi}) =>
+    '$goc/ban-do/kieu/${toi ? 'toi' : 'sang'}-vi.json';
 
-/// Tất cả style của một gốc - vùng offline lưu kèm style kia để đổi giao diện /
-/// ngôn ngữ khi không có mạng.
+/// Tất cả style của một gốc - vùng offline lưu kèm style kia để đổi giao diện
+/// khi không có mạng.
 List<String> moiUrlKieu(String goc) => [
-  for (final toi in [false, true])
-    for (final nn in ['vi', 'en']) urlKieuBanDo(goc, toi: toi, ngonNgu: nn),
+  for (final toi in [false, true]) urlKieuBanDo(goc, toi: toi),
 ];
 
 int _tileX(double kinhDo, int z) =>

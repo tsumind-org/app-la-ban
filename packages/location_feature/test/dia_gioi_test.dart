@@ -19,7 +19,7 @@ void main() {
     final hn = bd.tra(21.0285, 105.8542)!; // Hồ Gươm
     expect(hn.maTinh, 'VN-HN');
     expect(hn.xa, 'Phường Hoàn Kiếm');
-    expect(hn.tenTinh(tiengViet: true), 'Thành phố Hà Nội');
+    expect(hn.tinh, 'Thành phố Hà Nội');
     final sg = bd.tra(10.7769, 106.7009)!; // Nhà hát TP
     expect(sg.maTinh, 'VN-SG');
     expect(sg.xa, isNotNull);
@@ -31,7 +31,7 @@ void main() {
     final hs = bd.tra(16.5, 111.6)!;
     expect(hs.maTinh, 'VN-DN');
     expect(hs.xa, 'Đặc khu Hoàng Sa');
-    expect(hs.tenXa(tiengViet: false), 'Hoang Sa Special Zone');
+    expect(hs.xaEn, 'Hoang Sa Special Zone');
     final ts = bd.tra(8.64, 111.92)!;
     expect(ts.maTinh, 'VN-34');
     expect(ts.xa, 'Đặc khu Trường Sa');

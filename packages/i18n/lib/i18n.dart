@@ -1,4 +1,4 @@
-/// Chuỗi giao diện vi/en (ARB).
+/// Chuỗi giao diện tiếng Việt (ARB).
 library;
 
 import 'package:flutter/widgets.dart';

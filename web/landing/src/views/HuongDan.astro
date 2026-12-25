@@ -1,15 +1,11 @@
 ---
 import Icon from '../components/Icon.astro';
 import Trang from '../layouts/Trang.astro';
-import { NOI_DUNG, type NgonNgu } from '../i18n/noi-dung';
+import { NOI_DUNG } from '../i18n/noi-dung';
 
-interface Props {
-  lang: NgonNgu;
-}
-const { lang } = Astro.props;
-const h = NOI_DUNG[lang].huong;
+const h = NOI_DUNG.huong;
 ---
-<Trang lang={lang} trang="huong">
+<Trang trang="huong">
   <section class="dau-trang khung">
     <h1>{h.tieuDe}</h1>
     <p>{h.moTa}</p>

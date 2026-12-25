@@ -3,21 +3,17 @@
 // site key -> chỉ mailto điền sẵn mẫu như trước. Email luôn còn làm đường dự phòng (Turnstile bị chặn, không có JS).
 import Icon from '../components/Icon.astro';
 import Trang from '../layouts/Trang.astro';
-import { NOI_DUNG, type NgonNgu } from '../i18n/noi-dung';
+import { NOI_DUNG } from '../i18n/noi-dung';
 import { NGUON_TURNSTILE, TURNSTILE_SITE_KEY } from '../lib/khieu-nai';
 
-interface Props {
-  lang: NgonNgu;
-}
-const { lang } = Astro.props;
-const t = NOI_DUNG[lang];
+const t = NOI_DUNG;
 const k = t.khieu;
 const f = k.form;
 const coForm = TURNSTILE_SITE_KEY !== '';
 const dataLoi = Object.fromEntries(Object.entries(f.loi).map(([ma, chu]) => [`data-loi-${ma}`, chu]));
 const mailto = `mailto:security@tsumind.com?subject=${encodeURIComponent(k.chuDeEmail)}&body=${encodeURIComponent(k.thanEmail)}`;
 ---
-<Trang lang={lang} trang="khieu">
+<Trang trang="khieu">
   <section class="dau-trang khung">
     <h1>{t.trang.khieu.tieuDe.split(' - ')[0]}</h1>
     <p>{k.moTa}</p>

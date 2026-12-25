@@ -7,14 +7,18 @@ export const DUONG_CU: Readonly<Record<string, string>> = Object.freeze({
   '/dieu-khoan/': '/terms/',
   '/khieu-nai/': '/appeal/',
   '/bao-cao-lo-hong/': '/security/',
-  '/en/guide/': '/en/docs/',
+  '/guide/': '/docs/',
 });
 
 /** Địa chỉ mới cho một URL cũ (giữ nguyên chuỗi truy vấn, cùng host), hoặc null khi không phải đường dẫn cũ. */
 export function chuyenDuongCu(url: string): string | null {
   const u = new URL(url);
-  const duong = u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`;
-  if (!Object.hasOwn(DUONG_CU, duong)) return null;
-  u.pathname = DUONG_CU[duong] as string;
+  let duong = u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`;
+  // Bản tiếng Anh `/en/...` đã gỡ (ADR-0021): về trang tiếng Việt cùng tên, một lần chuyển.
+  const tiengAnh = duong.startsWith('/en/');
+  if (tiengAnh) duong = duong.slice('/en'.length);
+  if (Object.hasOwn(DUONG_CU, duong)) duong = DUONG_CU[duong] as string;
+  else if (!tiengAnh) return null;
+  u.pathname = duong;
   return u.toString();
 }

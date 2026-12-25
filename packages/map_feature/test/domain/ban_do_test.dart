@@ -2,17 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:map_feature/map_feature.dart';
 
 void main() {
-  test('URL style theo giao diện + ngôn ngữ, ngôn ngữ lạ -> en', () {
+  test('URL style theo giao diện', () {
     const g = 'https://compass-api.tsudev.com';
-    expect(
-      urlKieuBanDo(g, toi: false, ngonNgu: 'vi'),
-      '$g/ban-do/kieu/sang-vi.json',
-    );
-    expect(
-      urlKieuBanDo(g, toi: true, ngonNgu: 'fr'),
-      '$g/ban-do/kieu/toi-en.json',
-    );
-    expect(moiUrlKieu(g).toSet().length, 4);
+    expect(urlKieuBanDo(g, toi: false), '$g/ban-do/kieu/sang-vi.json');
+    expect(urlKieuBanDo(g, toi: true), '$g/ban-do/kieu/toi-vi.json');
+    expect(moiUrlKieu(g).toSet().length, 2);
   });
 
   test('số tile: một tile z14 Hà Nội, cắt theo khung VN, ngoài VN = 0', () {

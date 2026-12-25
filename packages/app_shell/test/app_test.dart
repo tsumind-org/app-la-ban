@@ -98,9 +98,6 @@ void main() {
     final lanB = _DoBuild.soLan['/b'];
     final lanA = _DoBuild.soLan['/a'];
 
-    c.read(caiDatProvider.notifier).datNgonNgu(LuaChonNgonNgu.en);
-    await tester.pumpAndSettle();
-    expect(find.text('Map'), findsOneWidget);
     c.read(caiDatProvider.notifier).datCheDo(CheDoGiaoDien.toi);
     await tester.pumpAndSettle();
     expect(
@@ -115,7 +112,7 @@ void main() {
     expect(_DoBuild.soLan['/a'], lanA);
 
     // Quay lại tab đầu: state tab A vẫn còn (indexedStack).
-    await tester.tap(find.text('Compass'));
+    await tester.tap(find.text('La bàn'));
     await tester.pumpAndSettle();
     expect(router.state.matchedLocation, '/a');
   });
@@ -128,7 +125,7 @@ void main() {
     for (final (nhan, dau) in [
       ('Bản đồ', find.byTooltip('Bản đồ ngoại tuyến')),
       ('Điểm', find.text('Chưa có điểm nào')),
-      ('Cài đặt', find.text('Ngôn ngữ')),
+      ('Cài đặt', find.text('Giao diện')),
     ]) {
       await tester.tap(find.byKey(ValueKey(_khoaTab(nhan))));
       await tester.pumpAndSettle();
@@ -210,7 +207,10 @@ void main() {
     });
     await chupGolden(tester, 'gioi_thieu', (o) {
       datHeThong(tester, o);
-      return appThu(daXem: false);
+      return appThu(
+        daXem: false,
+        them: [caiDatProvider.overrideWith(CaiDatChuaXem.new)],
+      );
     });
   });
 

@@ -51,12 +51,7 @@ class _ManBanDoState extends ConsumerState<ManBanDo> {
     }
     ref.listen(diemBanDoProvider, (_, ds) => unawaited(_capNhatDiem(ds)));
     final toi = Theme.of(context).brightness == Brightness.dark;
-    final ngonNgu = Localizations.localeOf(context).languageCode;
-    final url = urlKieuBanDo(
-      ref.watch(gocBanDoProvider),
-      toi: toi,
-      ngonNgu: ngonNgu,
-    );
+    final url = urlKieuBanDo(ref.watch(gocBanDoProvider), toi: toi);
     final banDo = ref.watch(banDoThatProvider)
         ? ml.MapLibreMap(
             styleString: url,

@@ -6,56 +6,40 @@ import 'package:settings_feature/settings_feature.dart';
 import 'package:storage/storage.dart';
 
 void main() {
-  test('CaiDat mặc định: ngôn ngữ hệ thống, giao diện Tối (Q68)', () {
+  test('CaiDat mặc định: giao diện Tối (Q68)', () {
     const c = CaiDat();
-    expect(c.ngonNgu, LuaChonNgonNgu.heThong);
     expect(c.cheDo, CheDoGiaoDien.toi);
     expect(c.daXemGioiThieu, isFalse);
   });
 
   test('copyWith / == / hashCode / toString', () {
     const a = CaiDat();
-    final b = a.copyWith(ngonNgu: LuaChonNgonNgu.en);
+    final b = a.copyWith(cheDo: CheDoGiaoDien.sang);
     expect(b, isNot(a));
-    expect(b.copyWith(ngonNgu: LuaChonNgonNgu.heThong), a);
+    expect(b.copyWith(cheDo: CheDoGiaoDien.toi), a);
     expect(a.copyWith().hashCode, a.hashCode);
-    expect(b.toString(), contains('ngonNgu: en'));
-  });
-
-  test('mã ngôn ngữ của từng lựa chọn', () {
-    expect(LuaChonNgonNgu.heThong.maNgonNgu, isNull);
-    expect(LuaChonNgonNgu.vi.maNgonNgu, 'vi');
-    expect(LuaChonNgonNgu.en.maNgonNgu, 'en');
+    expect(b.toString(), contains('cheDo: sang'));
   });
 
   test('Notifier đổi đúng trường', () {
     final c = ProviderContainer();
     addTearDown(c.dispose);
     c.read(caiDatProvider.notifier)
-      ..datNgonNgu(LuaChonNgonNgu.vi)
       ..datCheDo(CheDoGiaoDien.sang)
       ..xongGioiThieu();
     expect(
       c.read(caiDatProvider),
-      const CaiDat(
-        ngonNgu: LuaChonNgonNgu.vi,
-        cheDo: CheDoGiaoDien.sang,
-        daXemGioiThieu: true,
-      ),
+      const CaiDat(cheDo: CheDoGiaoDien.sang, daXemGioiThieu: true),
     );
   });
 
-  test('JSON khứ hồi; giá trị lạ -> mặc định từng trường', () {
-    const c = CaiDat(
-      ngonNgu: LuaChonNgonNgu.en,
-      cheDo: CheDoGiaoDien.sang,
-      daXemGioiThieu: true,
-    );
+  test('JSON khứ hồi; giá trị lạ -> mặc định, bỏ ngonNgu cũ', () {
+    const c = CaiDat(cheDo: CheDoGiaoDien.sang, daXemGioiThieu: true);
     expect(CaiDat.tuJson(c.toJson()), c);
     expect(CaiDat.tuJson(const {}), const CaiDat());
     expect(
       CaiDat.tuJson(const {
-        'ngonNgu': 'fr',
+        'ngonNgu': 'en',
         'cheDo': 'heThong',
         'daXemGioiThieu': 1,
       }),
@@ -74,17 +58,11 @@ void main() {
     );
     addTearDown(c.dispose);
     expect(c.read(caiDatProvider).cheDo, CheDoGiaoDien.sang);
-    c.read(caiDatProvider.notifier)
-      ..datNgonNgu(LuaChonNgonNgu.en)
-      ..xongGioiThieu();
+    c.read(caiDatProvider.notifier).xongGioiThieu();
     await kho.ghi(c.read(caiDatProvider));
     expect(
       CaiDat.tuJson(TepJson.mo(duong).duLieu),
-      const CaiDat(
-        ngonNgu: LuaChonNgonNgu.en,
-        cheDo: CheDoGiaoDien.sang,
-        daXemGioiThieu: true,
-      ),
+      const CaiDat(cheDo: CheDoGiaoDien.sang, daXemGioiThieu: true),
     );
   });
 

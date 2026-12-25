@@ -21,7 +21,6 @@ class LaBanApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ma = ref.watch(caiDatProvider.select((c) => c.ngonNgu.maNgonNgu));
     final cheDo = ref.watch(caiDatProvider.select((c) => c.cheDo));
     return MaterialApp.router(
       onGenerateTitle: (c) => switch (cauHinh) {
@@ -40,9 +39,8 @@ class LaBanApp extends ConsumerWidget {
         CheDoGiaoDien.sang => ThemeMode.light,
         CheDoGiaoDien.toi => ThemeMode.dark,
       },
-      locale: ma == null ? null : Locale(ma),
-      supportedLocales: LbNgonNgu.hoTro,
-      localeListResolutionCallback: (ds, _) => LbNgonNgu.chon(ds),
+      locale: LbNgonNgu.vi,
+      supportedLocales: const [LbNgonNgu.vi],
       localizationsDelegates: const [
         LbL10n.delegate,
         // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui

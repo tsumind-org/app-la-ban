@@ -1,18 +1,15 @@
 ---
 import Trang from '../layouts/Trang.astro';
 import { NOI_DUNG } from '../i18n/noi-dung';
-const vi = NOI_DUNG.vi.loi404;
-const en = NOI_DUNG.en.loi404;
+const t = NOI_DUNG.loi404;
 ---
-<Trang lang="vi" trang="404">
+<Trang trang="404">
   <section class="dau-trang khung loi">
     <p class="ma-loi" aria-hidden="true">404</p>
-    <h1>{vi.tieuDe}</h1>
-    <p>{vi.moTa}</p>
-    <p lang="en">{en.tieuDe}. {en.moTa}</p>
+    <h1>{t.tieuDe}</h1>
+    <p>{t.moTa}</p>
     <div class="hang">
-      <a class="nut nut-chinh" href="/">{vi.veTrangChu}</a>
-      <a class="nut nut-phu" href="/en/" lang="en">{en.veTrangChu}</a>
+      <a class="nut nut-chinh" href="/">{t.veTrangChu}</a>
     </div>
   </section>
 </Trang>

@@ -20,7 +20,7 @@ Quy ước: **[ĐANG LỆCH]** = trạng thái trong video khác điều app / t
 |---|---|---|
 | Nội dung ứng dụng | 11/11 khai báo "Đã xử lý", 0 "Cần chú ý" | Khớp mục 2: Quảng cáo = Không; Mã QC = Không; Thông tin đăng nhập = Không hạn chế; Đối tượng 13-15 / 16-17 / 18+; Chính phủ / Tài chính / Sức khoẻ = Không; Quyền riêng tư `compass.tsudev.com/quyen-rieng-tu`; Người bán = Có + điều khoản `tsudev.com/terms` (đúng `STORE_SUBMISSION.md` mục 1) |
 | An toàn dữ liệu | Loại dữ liệu + mục đích + chia sẻ Talsec khớp `data-safety.md` mục 3 | **SAI 1 câu**: "Đăng nhập bằng tài khoản tạo ngoài app" = Có (Định danh bên ngoài) -> sửa thành **Không** |
-| Trang thông tin vi / en | Tên 23 ký tự, mô tả ngắn / đầy đủ khớp `play-listing.md`; 6 ảnh điện thoại, icon, ảnh đầu trang | Đổi "không quảng cáo theo dõi" -> "không quảng cáo" (Q69: không có quảng cáo nào) |
+| Trang thông tin (vi; en đã bỏ ở Phase VI1) | Tên 23 ký tự, mô tả ngắn / đầy đủ khớp `play-listing.md`; 6 ảnh điện thoại, icon, ảnh đầu trang | Đổi "không quảng cáo theo dõi" -> "không quảng cáo" (Q69: không có quảng cáo nào) |
 | Cài đặt cửa hàng | Ứng dụng > Công cụ; thẻ Bản đồ và chỉ đường / Công cụ / Đo lường; `contact@tsumind.com`; `https://compass.tsudev.com` | Khớp |
 | Giá ứng dụng | Miễn phí | Khớp (KHÔNG đổi) |
 | Thử nghiệm nội bộ | Đang hoạt động, bản 17 (0.1.0-beta.17) | Cần bản mới `26.11.2101` (versionCode 26112101) cho thử kín |
@@ -71,7 +71,7 @@ Mỗi lần đổi một mục trong Play Console: bấm **Lưu** ở góc dư�
 | Tính năng tài chính | "Ứng dụng của tôi không cung cấp tính năng tài chính" | |  |
 | Sức khoẻ | Không có tính năng sức khoẻ | | |
 | Danh mục + liên hệ (Cài đặt cửa hàng) | Ứng dụng > Công cụ; email `contact@tsumind.com`; web `https://compass.tsudev.com` | `play-listing.md` | dùng website khác domain app (trang "Tài khoản nhà phát triển" đang để website khác - KHÔNG sao, nhưng ô Website của app phải là compass.tsudev.com) |
-| Trang thông tin chính | dán `play-listing.md` (vi-VN mặc định + bản dịch en-US), ảnh `design/store/play/<vi|en>/light-*.png` (6 ảnh), biểu tượng `design/store/play-icon-512.png`, ảnh nổi bật `design/store/play-feature-1024x500.png` | `play-listing.md` | dán ảnh của app Pro (`design/store/pro/`) vào app miễn phí |
+| Trang thông tin chính | dán `play-listing.md` (chỉ vi-VN), ảnh `design/store/play/vi/light-*.png` (6 ảnh), biểu tượng `design/store/play-icon-512.png`, ảnh nổi bật `design/store/play-feature-1024x500.png` | `play-listing.md` | dán ảnh của app Pro (`design/store/pro/`) vào app miễn phí |
 
 ### 2.3 Ghi chú cho người duyệt
 Dán đúng bản en ở `ghi-chu-reviewer.md`. Nhãn nút trong ghi chú khớp app: "Agree and start" / "Use offline only".
@@ -91,7 +91,7 @@ Chặn cài bản tải ngoài của các bản Play phân phối. KHÔNG ảnh 
 2. Kênh thử kín: Chọn quốc gia và khu vực = **Việt Nam** (thêm nước khác tuỳ ý); Người thử nghiệm = tick danh sách ở bước 1;
    **URL phản hồi** = `contact@tsumind.com`.
 3. **Tạo bản phát hành mới** -> "Thêm từ thư viện" chọn bản ĐÃ có ở nội bộ (beta.17, mã phiên bản 17) hoặc bản mới hơn
-   agent build -> Ghi chú phát hành vi + en (`play-listing.md` cuối tệp) -> Tiếp -> Lưu.
+   agent build -> Ghi chú phát hành tiếng Việt (`play-listing.md` cuối tệp) -> Tiếp -> Lưu.
 4. Trước khi bấm **Gửi để xem xét**: làm **E0** (danh sách kiểm) + **E1** (tắt chặn chế độ Nhà phát triển cho kỳ duyệt) ở
    `huong-dan-play-console.md` Phần E. Báo agent để agent kiểm Worker prod `CHAN_DEV_MODE = "0"` + Remote Config.
 5. Gửi link tham gia (trang kênh > "Tham gia trên web") cho người thử; mỗi người phải **chọn tham gia** + **cài** app.

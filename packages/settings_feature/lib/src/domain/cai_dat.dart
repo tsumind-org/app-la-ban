@@ -1,19 +1,5 @@
 import 'package:meta/meta.dart';
 
-/// Ngôn ngữ người dùng chọn trong Cài đặt.
-enum LuaChonNgonNgu {
-  heThong,
-  vi,
-  en;
-
-  /// Mã ngôn ngữ ép dùng; null = theo hệ thống.
-  String? get maNgonNgu => switch (this) {
-    LuaChonNgonNgu.heThong => null,
-    LuaChonNgonNgu.vi => 'vi',
-    LuaChonNgonNgu.en => 'en',
-  };
-}
-
 /// Chế độ sáng / tối người dùng chọn.
 enum CheDoGiaoDien { heThong, sang, toi }
 
@@ -22,20 +8,14 @@ enum CheDoGiaoDien { heThong, sang, toi }
 @immutable
 final class CaiDat {
   const new({
-    this.ngonNgu = LuaChonNgonNgu.heThong,
     this.cheDo =
         CheDoGiaoDien.toi, // Q68: mặc định Tối (hệ tsudev, phiếu 20261110-05)
     this.daXemGioiThieu = false,
   });
 
   /// Đọc từ JSON đã lưu; khoá thiếu / giá trị lạ (bản cũ, tệp hỏng) -> mặc
-  /// định của riêng trường đó.
+  /// định của riêng trường đó. `ngonNgu` của bản cũ bị bỏ qua: chỉ tiếng Việt.
   factory tuJson(Map<String, Object?> j) => CaiDat(
-    ngonNgu:
-        LuaChonNgonNgu.values
-            .where((v) => v.name == j['ngonNgu'])
-            .firstOrNull ??
-        LuaChonNgonNgu.heThong,
     cheDo:
         CheDoGiaoDien.values.where((v) => v.name == j['cheDo']).firstOrNull ??
         CheDoGiaoDien.toi,
@@ -43,23 +23,16 @@ final class CaiDat {
   );
 
   Map<String, Object?> toJson() => {
-    'ngonNgu': ngonNgu.name,
     'cheDo': cheDo.name,
     'daXemGioiThieu': daXemGioiThieu,
   };
 
-  final LuaChonNgonNgu ngonNgu;
   final CheDoGiaoDien cheDo;
 
   /// Đã qua màn giới thiệu lần đầu.
   final bool daXemGioiThieu;
 
-  CaiDat copyWith({
-    LuaChonNgonNgu? ngonNgu,
-    CheDoGiaoDien? cheDo,
-    bool? daXemGioiThieu,
-  }) => CaiDat(
-    ngonNgu: ngonNgu ?? this.ngonNgu,
+  CaiDat copyWith({CheDoGiaoDien? cheDo, bool? daXemGioiThieu}) => CaiDat(
     cheDo: cheDo ?? this.cheDo,
     daXemGioiThieu: daXemGioiThieu ?? this.daXemGioiThieu,
   );
@@ -67,15 +40,14 @@ final class CaiDat {
   @override
   bool operator ==(Object other) =>
       other is CaiDat &&
-      other.ngonNgu == ngonNgu &&
       other.cheDo == cheDo &&
       other.daXemGioiThieu == daXemGioiThieu;
 
   @override
-  int get hashCode => Object.hash(ngonNgu, cheDo, daXemGioiThieu);
+  int get hashCode => Object.hash(cheDo, daXemGioiThieu);
 
   @override
   String toString() =>
-      'CaiDat(ngonNgu: ${ngonNgu.name}, cheDo: ${cheDo.name}, '
+      'CaiDat(cheDo: ${cheDo.name}, '
       'daXemGioiThieu: $daXemGioiThieu)';
 }

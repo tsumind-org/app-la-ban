@@ -9,7 +9,6 @@ function chon<T extends Element>(goc: Element, o: string): T {
 }
 
 function hien(goc: HTMLElement): void {
-  const lang = goc.dataset.ngonNgu === 'en' ? 'en' : 'vi';
   const token = tokenTuDuongDan(location.pathname) ?? '';
   const kq = giaiMaToken(token, Math.floor(Date.now() / 1000));
   chon<HTMLElement>(goc, 'dang-doc').hidden = true;
@@ -20,7 +19,7 @@ function hien(goc: HTMLElement): void {
     return;
   }
   const d = kq.diem;
-  const so = new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', { maximumFractionDigits: 1 });
+  const so = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
   chon(goc, 'ten').textContent = d.ten;
   chon(goc, 'toa-do').textContent = `${d.viDo.toFixed(6)}, ${d.kinhDo.toFixed(6)}`;
   if (d.caoDo !== null) {
@@ -33,7 +32,7 @@ function hien(goc: HTMLElement): void {
     chon<HTMLElement>(goc, 'khoi-ghi-chu').hidden = false;
   }
   const h = chon<HTMLElement>(goc, 'het-han');
-  const gio = new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+  const gio = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short' });
   h.textContent = (h.dataset.mau ?? '').replace('{gio}', gio.format(new Date(d.hetHan * 1000)));
   if (/Android/i.test(navigator.userAgent)) chon<HTMLAnchorElement>(goc, 'mo-app').href = linkMoApp(token);
   else chon<HTMLElement>(goc, 'mo-app').hidden = true;
@@ -41,12 +40,5 @@ function hien(goc: HTMLElement): void {
   chon<HTMLElement>(goc, 'noi-dung').hidden = false;
 }
 
-const viet = (navigator.languages ?? [navigator.language]).some((l) => /^vi\b/i.test(l));
-for (const goc of document.querySelectorAll<HTMLElement>('[data-ngon-ngu]')) {
-  const dung = (goc.dataset.ngonNgu === 'vi') === viet;
-  goc.hidden = !dung;
-  if (dung) {
-    document.documentElement.lang = goc.dataset.ngonNgu ?? 'vi';
-    hien(goc);
-  }
-}
+const goc = document.querySelector<HTMLElement>('[data-diem]');
+if (goc) hien(goc);

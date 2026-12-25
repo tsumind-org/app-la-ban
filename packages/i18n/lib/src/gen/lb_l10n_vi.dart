@@ -38,19 +38,10 @@ class LbL10nVi extends LbL10n {
       'Lưu vị trí hiện tại để tìm đường quay lại sau.';
 
   @override
-  String get settingsLanguage => 'Ngôn ngữ';
-
-  @override
   String get settingsTheme => 'Giao diện';
 
   @override
   String get optionSystem => 'Hệ thống';
-
-  @override
-  String get languageVietnamese => 'Tiếng Việt';
-
-  @override
-  String get languageEnglish => 'English';
 
   @override
   String get themeLight => 'Sáng';

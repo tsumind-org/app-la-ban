@@ -27,30 +27,19 @@ const manHinh12 = <ManHinh>[
 /// Cỡ chữ hệ thống thử (nhỏ, chuẩn, rất lớn).
 const coChu3 = <double>[0.85, 1, 2];
 
-/// Ngôn ngữ thử: vi, en và pseudo-locale (dài thêm ~40%).
-const ngonNgu3 = <Locale>[LbNgonNgu.vi, LbNgonNgu.en, LbNgonNgu.gia];
-
 /// Một ô của ma trận.
-typedef OMaTran = ({
-  ManHinh manHinh,
-  Brightness sang,
-  Locale ngonNgu,
-  double coChu,
-});
+typedef OMaTran = ({ManHinh manHinh, Brightness sang, double coChu});
 
-/// Mọi tổ hợp kích thước x theme x ngôn ngữ x cỡ chữ.
+/// Mọi tổ hợp kích thước x theme x cỡ chữ.
 Iterable<OMaTran> toHop({
   List<ManHinh> dsManHinh = manHinh12,
   List<Brightness> dsSang = Brightness.values,
-  List<Locale> dsNgonNgu = ngonNgu3,
   List<double> dsCoChu = coChu3,
 }) sync* {
   for (final m in dsManHinh) {
     for (final s in dsSang) {
-      for (final n in dsNgonNgu) {
-        for (final c in dsCoChu) {
-          yield (manHinh: m, sang: s, ngonNgu: n, coChu: c);
-        }
+      for (final c in dsCoChu) {
+        yield (manHinh: m, sang: s, coChu: c);
       }
     }
   }
@@ -64,7 +53,7 @@ void datManHinh(WidgetTester tester, ManHinh m) {
   addTearDown(tester.view.reset);
 }
 
-/// MaterialApp tối giản quanh [con] với theme / ngôn ngữ / cỡ chữ của [o]
+/// MaterialApp tối giản quanh [con] với theme / cỡ chữ của [o]
 /// (dùng cho màn hình đơn lẻ trong package tính năng).
 Widget khungThu(Widget con, {required OMaTran o}) {
   return MaterialApp(
@@ -72,7 +61,7 @@ Widget khungThu(Widget con, {required OMaTran o}) {
     theme: LbTheme.light,
     darkTheme: LbTheme.dark,
     themeMode: o.sang == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
-    locale: o.ngonNgu,
+    locale: LbNgonNgu.vi,
     supportedLocales: LbL10n.supportedLocales,
     localizationsDelegates: const [
       LbL10n.delegate,
@@ -83,9 +72,8 @@ Widget khungThu(Widget con, {required OMaTran o}) {
       GlobalCupertinoLocalizations.delegate,
     ],
     builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(o.coChu)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(o.coChu)),
       child: child!,
     ),
     home: con,
@@ -107,7 +95,7 @@ Future<void> kiemMaTran(
     final loi = tester.takeException();
     if (loi != null) {
       fail(
-        'Lỗi bố cục ở ${o.manHinh.ten} ${o.sang.name} ${o.ngonNgu} '
+        'Lỗi bố cục ở ${o.manHinh.ten} ${o.sang.name} '
         'x${o.coChu}: $loi',
       );
     }
@@ -117,39 +105,23 @@ Future<void> kiemMaTran(
   }
 }
 
-/// Tên tệp golden chuẩn cho một ô: `<ten>/<man-hinh>-<theme>-<locale>-<co>.png`.
+/// Tên tệp golden chuẩn cho một ô: `<ten>/<man-hinh>-<theme>-<co>.png`.
 String tenGolden(String ten, OMaTran o) =>
-    'goldens/$ten/${o.manHinh.ten}-${o.sang.name}-${o.ngonNgu.toLanguageTag()}'
-    '-x${o.coChu}.png';
+    'goldens/$ten/${o.manHinh.ten}-${o.sang.name}-x${o.coChu}.png';
 
 /// Các ô được chụp ảnh golden (ma trận đủ chỉ kiểm bố cục, không lưu ảnh để
-/// repo không phình): 3 breakpoint ở theme sáng / vi / x1, bản tối / en ở
-/// compact, và trường hợp khó nhất (máy nhỏ nhất, pseudo-locale, chữ x2).
+/// repo không phình): 3 breakpoint ở theme sáng / x1, bản tối ở
+/// compact, và trường hợp khó nhất (máy nhỏ nhất, chữ x2).
 final oChup = <OMaTran>[
   for (final i in [3, 8, 11])
-    (
-      manHinh: manHinh12[i],
-      sang: Brightness.light,
-      ngonNgu: LbNgonNgu.vi,
-      coChu: 1.0,
-    ),
-  (
-    manHinh: manHinh12[3],
-    sang: Brightness.dark,
-    ngonNgu: LbNgonNgu.en,
-    coChu: 1.0,
-  ),
-  (
-    manHinh: manHinh12[0],
-    sang: Brightness.dark,
-    ngonNgu: LbNgonNgu.gia,
-    coChu: 2.0,
-  ),
+    (manHinh: manHinh12[i], sang: Brightness.light, coChu: 1.0),
+  (manHinh: manHinh12[3], sang: Brightness.dark, coChu: 1.0),
+  (manHinh: manHinh12[0], sang: Brightness.dark, coChu: 2.0),
 ];
 
 /// Chụp golden mọi ô trong [dsO] (mặc định [oChup]) vào
-/// `goldens/<ten>/...png`. Mỗi ô dựng lại cây từ đầu để theme / ngôn ngữ
-/// không ở giữa hoạt ảnh chuyển.
+/// `goldens/<ten>/...png`. Mỗi ô dựng lại cây từ đầu để theme không
+/// ở giữa hoạt ảnh chuyển.
 Future<void> chupGolden(
   WidgetTester tester,
   String ten,

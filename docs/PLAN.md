@@ -28,9 +28,10 @@
 
 **Nghiệm thu**: một tệp chuỗi `vi`; `/en/*` chuyển hướng 301; không còn mục chọn ngôn ngữ.
 
-- [ ] Gỡ `app_en.arb`, `app_en_XA.arb`, mục Ngôn ngữ trong Cài đặt; lựa chọn đã lưu `en` coi như `vi`.
-- [ ] Website: gỡ trang `/en`, `hreflang`, bộ chuyển ngôn ngữ; 301 về trang tiếng Việt.
-- [ ] Hồ sơ cửa hàng chỉ tiếng Việt.
+- [x] Gỡ `app_en.arb`, `app_en_XA.arb`, mục Ngôn ngữ trong Cài đặt; lựa chọn đã lưu `en` coi như `vi`.
+- [x] Website: gỡ trang `/en`, `hreflang`, bộ chuyển ngôn ngữ; 301 về trang tiếng Việt.
+- [x] Hồ sơ cửa hàng chỉ tiếng Việt.
+- [ ] Trang quản trị giám sát còn vi + en: bỏ cùng lúc dừng máy chủ giám sát (Phase NB1), không sửa riêng.
 
 ## Phase TM7 - Tên TsuMIND và tên miền mới (TM7, HD-0007, HD-0217)
 
@@ -53,7 +54,8 @@
 
 **Nghiệm thu**: ca test ở `.standards/docs/templates/MO_NGOAI_APP.md` mục 3 điểm 9 đạt.
 
-- [ ] Chính sách, yêu cầu xoá dữ liệu, khiếu nại đi qua hộp xác nhận của gói `tsumind_ui`; chỉ mở địa chỉ trong danh sách cho phép.
+- [x] Liên kết chính sách, trang tải và Google Play đi qua hộp xác nhận của gói `tsumind_ui`; chỉ mở địa chỉ trong danh sách cho phép. App không còn liên kết yêu cầu xoá dữ liệu và khiếu nại (ADR-0004).
+- [ ] Nút ghi nguồn OpenStreetMap trên bản đồ do MapLibre tự mở trình duyệt: thay bằng ghi nguồn của app khi chốt nguồn bản đồ (Phase NB1).
 
 ## Phase RQ1 - Lý do cho cảnh báo còn mở
 

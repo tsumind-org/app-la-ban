@@ -142,6 +142,39 @@ void main() {
     });
   });
 
+  testWidgets('liên kết chính sách: hỏi trước, Huỷ thì không mở', (
+    tester,
+  ) async {
+    final mo = <Uri>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: noiRiengTu(
+          null,
+          moTrang: (u) async {
+            mo.add(u);
+            return true;
+          },
+        ),
+        child: khungThu(
+          const Scaffold(body: SingleChildScrollView(child: ThongBaoDuLieu())),
+          o: oChup.first,
+        ),
+      ),
+    );
+    final nut = find.byKey(const ValueKey('chinh-sach'));
+    await tester.tap(nut);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('compass.tsumind.com'), findsWidgets);
+    await tester.tap(find.text('Huỷ'));
+    await tester.pumpAndSettle();
+    expect(mo, isEmpty);
+    await tester.tap(nut);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mở chính sách quyền riêng tư'));
+    await tester.pumpAndSettle();
+    expect(mo, [Uri.parse('https://compass.tsumind.com/privacy/')]);
+  });
+
   testWidgets('màn giới thiệu: một nút Bắt đầu, không hỏi gửi dữ liệu', (
     tester,
   ) async {

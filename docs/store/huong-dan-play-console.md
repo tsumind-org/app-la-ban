@@ -28,7 +28,7 @@ Vào: menu trái **Trang tổng quan** -> khối "Hoàn tất bước thiết l�
 (góc dưới phải), rồi mũi tên "<- Trang tổng quan" để quay lại. Dòng xong sẽ bị gạch ngang.
 
 ### A1. Chính sách quyền riêng tư - ĐÃ XONG
-Kiểm lại URL đã nhập là `https://compass.tsudev.com/quyen-rieng-tu` (đo 04/11: trả 200; bản en `/en/privacy` cũng 200).
+Kiểm lại URL đã nhập là `https://compass.tsudev.com/quyen-rieng-tu` (đo 04/11: trả 200).
 
 ### A2. Thông tin đăng nhập (trước là "Quyền truy cập vào ứng dụng") - ĐÃ XONG, giữ nguyên
 - "Có phần nào trong ứng dụng của bạn bị hạn chế không?" -> **Không** (đúng: không tài khoản, không đăng nhập).
@@ -116,8 +116,7 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
    - Ảnh chụp màn hình điện thoại: `design/store/play/vi/light-1.png` ... `light-6.png` (đúng thứ tự tên tệp).
    - Máy tính bảng 7 / 10 inch, Chromebook, video YouTube: để trống (không bắt buộc).
    - Ảnh từ WSL: mở `\\wsl.localhost\Ubuntu\home\devtsuitstmy\projects\app-la-ban\design\store` trong hộp chọn tệp Windows.
-4. **Thêm bản dịch**: nút ngôn ngữ -> **Quản lý bản dịch > Thêm bản dịch của riêng bạn** -> **English (United States) - en-US**
-   -> dán khối `listing:en`; ảnh dùng `design/store/play/en/light-1..6.png`; biểu tượng + ảnh nổi bật dùng chung.
+4. **Bản dịch**: không thêm. Nếu còn bản **en-US** thì **Quản lý bản dịch** -> xoá (chỉ tiếng Việt).
 5. **Lưu** (hoặc **Lưu dưới dạng bản nháp** nếu chưa đủ ảnh). Bước 2 "Bài đánh giá" bỏ qua.
 
 Kiểm lần cuối mô tả: không chữ "tốt nhất / số 1 / miễn phí" trong tên, không emoji trong tên, không nhắc tên ứng dụng khác.
@@ -176,9 +175,6 @@ Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự t�
    <vi-VN>
    Bản thử nội bộ đầu tiên trên Google Play: la bàn bắc thực, điểm mốc, bản đồ ngoại tuyến, Camera AR, trợ năng.
    </vi-VN>
-   <en-US>
-   First internal test on Google Play: true-north compass, waypoints, offline maps, Camera AR, accessibility.
-   </en-US>
    ```
 4. **Tiếp theo** -> trang xem lại: cảnh báo vàng (vd thiếu tệp gỡ rối mã gốc / deobfuscation) chấp nhận được; lỗi đỏ ->
    chụp gửi agent. -> **Lưu và xuất bản** (hoặc **Lưu** rồi **Tổng quan về việc xuất bản > Gửi thay đổi**).
@@ -211,7 +207,7 @@ khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nư�
 
 ### C3. Tạo và gửi bản phát hành
 1. **Tạo bản phát hành mới** -> **Thêm từ thư viện** chọn AAB đã tải ở B3 (hoặc **Thăng cấp bản phát hành** từ Thử nội bộ).
-2. Ghi chú phát hành vi / en (như B3, đổi chữ "nội bộ" -> "thử kín").
+2. Ghi chú phát hành tiếng Việt (như B3, đổi chữ "nội bộ" -> "thử kín").
 3. **TRƯỚC khi gửi: làm mục E1** (kill-switch chế độ Nhà phát triển + miễn trừ ASN Google).
 4. **Tiếp theo** -> **Lưu** -> **Tổng quan về việc xuất bản** -> **Gửi N thay đổi để xem xét**. Duyệt lần đầu thường 1-7 ngày.
 5. Có bản bị từ chối -> email + **Trung tâm chính sách**: chụp gửi agent, KHÔNG gửi lại khi chưa sửa.
@@ -237,7 +233,7 @@ Google trả lời trong ~7 ngày. Bị từ chối -> kéo dài thử kín thê
 
 ### D2. Bản phát hành công khai (R4 - sau Release Gate)
 1. **Kiểm thử và phát hành > Phát hành công khai > Quốc gia / khu vực**: Việt Nam (+ nước khác nếu muốn) -> **Lưu**.
-2. **Tạo bản phát hành mới** -> AAB R4 (versionCode mới, agent build) -> ghi chú vi / en.
+2. **Tạo bản phát hành mới** -> AAB R4 (versionCode mới, agent build) -> ghi chú tiếng Việt.
 3. **Phát hành theo giai đoạn**: 20 % -> theo dõi Android vitals 2-3 ngày -> 50 % -> 100 %.
 4. Làm **E1** -> **Tổng quan về việc xuất bản** -> bật **Quản lý việc xuất bản** (để tự bấm xuất bản sau khi duyệt) ->
    **Gửi để xem xét**.

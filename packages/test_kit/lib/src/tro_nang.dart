@@ -1,20 +1,14 @@
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:i18n/i18n.dart';
 import 'package:test_kit/src/ma_tran.dart';
 
-/// Các ô kiểm trợ năng: máy phổ biến, sáng + tối, vi + en, chữ x1 và x2
+/// Các ô kiểm trợ năng: máy phổ biến, sáng + tối, chữ x1 và x2
 /// (chữ to là lúc nút dễ bị ép nhỏ / chữ đè nhau nhất).
 final oTroNang = <OMaTran>[
   for (final s in Brightness.values)
-    (manHinh: manHinh12[1], sang: s, ngonNgu: LbNgonNgu.vi, coChu: 1.0),
-  (
-    manHinh: manHinh12[1],
-    sang: Brightness.light,
-    ngonNgu: LbNgonNgu.en,
-    coChu: 2.0,
-  ),
+    (manHinh: manHinh12[1], sang: s, coChu: 1.0),
+  (manHinh: manHinh12[1], sang: Brightness.light, coChu: 2.0),
 ];
 
 /// Audit trợ năng (A8b) cho một màn: vùng chạm >= 48 dp (Android) / 44 pt
@@ -34,7 +28,7 @@ Future<void> kiemTroNang(
     await tester.pumpWidget(dung(o));
     await tester.pump(const Duration(seconds: 2));
     await truocKhiKiem?.call();
-    final nhan = '${o.sang.name} ${o.ngonNgu} x${o.coChu}';
+    final nhan = '${o.sang.name} x${o.coChu}';
     await expectLater(
       tester,
       meetsGuideline(androidTapTargetGuideline),

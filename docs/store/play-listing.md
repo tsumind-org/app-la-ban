@@ -1,6 +1,6 @@
-# Google Play - trang ứng dụng (listing) vi / en
+# Google Play - trang ứng dụng (listing)
 
-Dán vào Play Console > Grow > Store presence > Main store listing (từng bước: `huong-dan-play-console.md` mục A11). Mặc định: **vi-VN**, bản dịch thêm: **en-US**.
+Dán vào Play Console > Grow > Store presence > Main store listing (từng bước: `huong-dan-play-console.md` mục A11). Chỉ **vi-VN** (ADR-0021 của bộ quy ước); xoá bản dịch en-US nếu còn trên Play.
 Giới hạn Play: tên <= 30, mô tả ngắn <= 80, mô tả đầy đủ <= 4000 ký tự (đếm ở `tools/build/kiem-listing.mjs`).
 Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", "miễn phí" trong tên), không emoji trong tên (chính sách Metadata).
 
@@ -12,12 +12,12 @@ Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", 
 | Thẻ | Compass, Navigation, Outdoor |
 | Email liên hệ | contact@tsumind.com |
 | Website | https://compass.tsudev.com |
-| Chính sách quyền riêng tư | https://compass.tsudev.com/quyen-rieng-tu (en: https://compass.tsudev.com/en/privacy) |
+| Chính sách quyền riêng tư | https://compass.tsumind.com/privacy/ |
 | Quảng cáo | **Không** - vĩnh viễn (Q69: sản phẩm TsuDEV không quảng cáo) |
 | Mua trong ứng dụng | Không (ADR-0003) |
 | Biểu tượng 512 x 512 | `design/store/play-icon-512.png` |
 | Ảnh nổi bật 1024 x 500 | `design/store/play-feature-1024x500.png` (`node tools/build/thuong-hieu.mjs` sinh) |
-| Ảnh điện thoại | `design/store/play/<vi|en>/light-*.png` (6 ảnh 1080 x 1920, `./tools/build/anh-store.sh`); bộ `dark-*` dùng cho bài đăng / A-B |
+| Ảnh điện thoại | `design/store/play/vi/light-*.png` (6 ảnh 1080 x 1920, `./tools/build/anh-store.sh`); bộ `dark-*` dùng cho bài đăng / A-B |
 
 <!-- listing:vi -->
 ## vi-VN
@@ -49,7 +49,6 @@ BẢN ĐỒ VÀ CAMERA
 
 DỄ DÙNG CHO MỌI NGƯỜI
 • Chế độ sáng / tối, chữ lớn, hỗ trợ TalkBack, tôn trọng tuỳ chọn giảm chuyển động.
-• Tiếng Việt và English.
 
 RIÊNG TƯ VÀ AN TOÀN
 • Không cần tài khoản. Điểm mốc lưu trong cơ sở dữ liệu mã hoá trên máy, không đi theo bản sao lưu đám mây.
@@ -62,49 +61,5 @@ Lưu ý: la bàn điện thoại có thể sai do nhiễu từ hoặc cảm bi�
 Góp ý: contact@tsumind.com · Báo lỗ hổng bảo mật: security@tsumind.com
 <!-- /listing:vi -->
 
-<!-- listing:en -->
-## en-US
-
-### Title
-La bàn - TsuDev Compass
-
-### Short description
-Accurate true-north compass, waypoints and offline maps - no ads
-
-### Full description
-TsuDev's compass points the right way, stays smooth and works fully offline - for hiking, sailing, checking a house's orientation and working outdoors.
-
-ACCURATE FROM SENSOR TO NUMBER
-• True north from the World Magnetic Model (WMM) for your location and date, computed on the device - no network needed.
-• Fuses magnetometer, accelerometer and gyroscope: a steady needle that does not jitter while you move.
-• Shows sensor confidence and guides a figure-8 calibration when needed.
-• Warns about magnetic interference near magnets, metal or electronics.
-
-WAYPOINTS AND NAVIGATION
-• Save places with coordinates, altitude, notes and photos.
-• Direction and distance to your destination.
-• DD, DMS, UTM and MGRS coordinates; GPX and KML import / export.
-• Share a waypoint as a link or QR code that expires.
-
-MAPS AND CAMERA
-• Download Vietnam map regions once and use them even in airplane mode.
-• Camera AR overlays direction and waypoints on the camera view. The camera image is only displayed - never captured, stored or sent.
-
-EASY FOR EVERYONE
-• Light / dark themes, large text, TalkBack support, respects reduce-motion.
-• Vietnamese and English.
-
-PRIVATE AND SECURE
-• No account needed. Waypoints live in an encrypted database on your device and are excluded from cloud backup.
-• Never reads IMEI, serial number or MAC address. No data selling, no ads.
-• Your waypoints and location are never sent to a server; the network is used only to check for updates and load maps.
-• Settings > Privacy: export your data to JSON, erase all data on the device.
-
-Note: phone compasses can be wrong because of magnetic interference or sensor faults. Do not rely on it as your only means of navigation in life-threatening situations, at sea or in aviation.
-
-Feedback: contact@tsumind.com · Security reports: security@tsumind.com
-<!-- /listing:en -->
-
 ## Ghi chú phát hành (Release notes) bản internal đầu tiên
 - vi: Bản thử nội bộ đầu tiên trên Google Play: la bàn bắc thực, điểm mốc, bản đồ ngoại tuyến, Camera AR, trợ năng.
-- en: First internal test on Google Play: true-north compass, waypoints, offline maps, Camera AR, accessibility.

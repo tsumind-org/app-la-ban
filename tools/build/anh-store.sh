@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ảnh chụp màn hình Google Play (R2): 6 màn x {light, dark} x {vi, en}, 1080x1920 -> design/store/play/<vi|en>/.
+# Ảnh chụp màn hình Google Play (R2): 6 màn x {light, dark}, 1080x1920 -> design/store/play/vi/.
 # Dựng từ app thật trong widget test (font Be Vietnam Pro cố định, dữ liệu mẫu) - chạy lại khi đổi UI.
 set -euo pipefail
 cd "$(dirname "$0")/../../packages/app_shell"

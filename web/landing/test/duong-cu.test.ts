@@ -14,12 +14,20 @@ describe('đường dẫn cũ (HD-0245)', () => {
     }
   });
   it('đích là trang có thật, không chuyển tiếp lần hai', () => {
-    const trang = Object.values(DUONG_DAN).flatMap((d) => [d.vi, d.en]);
+    const trang = Object.values(DUONG_DAN);
     for (const moi of Object.values(DUONG_CU)) {
       expect(trang).toContain(moi);
       expect(existsSync(new URL(`../src/pages${moi.slice(0, -1)}.astro`, import.meta.url))).toBe(true);
       expect(chuyenDuongCu(`${G}${moi}`)).toBeNull();
     }
+  });
+  it('trang tiếng Anh đã gỡ về trang tiếng Việt trong một lần chuyển', () => {
+    for (const d of Object.values(DUONG_DAN)) {
+      expect(chuyenDuongCu(`${G}/en${d}?ref=LB-7K2Q`)).toBe(`${G}${d}?ref=LB-7K2Q`);
+      expect(chuyenDuongCu(`${G}/en${d.slice(0, -1)}`)).toBe(`${G}${d}`);
+    }
+    expect(chuyenDuongCu(`${G}/en/guide/`)).toBe(`${G}/docs/`);
+    expect(new URL(chuyenDuongCu(`${G}/en//ke-xau.example/`) as string).host).toBe(new URL(G).host);
   });
   it('trang khác và khoá kế thừa không bị chuyển', () => {
     for (const d of ['/', '/w/AQ', '/tai-ve/x/', '/__proto__', '/constructor/']) expect(chuyenDuongCu(`${G}${d}`)).toBeNull();

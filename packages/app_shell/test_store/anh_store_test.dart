@@ -13,7 +13,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:i18n/i18n.dart';
 import 'package:location_feature/location_feature.dart';
 import 'package:settings_feature/settings_feature.dart';
 import 'package:test_kit/test_kit.dart';
@@ -29,8 +28,7 @@ const _cauHinh = CauHinhSanPham(flavor: Flavor.prod, phienBan: '0.1.0+1');
 
 const _gocPhut = 1793437200000; // 31/10/2026 09:00 UTC, ms
 
-List<DiemMoc> _diem(Locale l) {
-  final vi = l.languageCode == 'vi';
+List<DiemMoc> _diem() {
   DiemMoc d(
     String id,
     String ten,
@@ -52,40 +50,24 @@ List<DiemMoc> _diem(Locale l) {
   return [
     d(
       '1',
-      vi ? 'Đỉnh Fansipan' : 'Fansipan summit',
+      'Đỉnh Fansipan',
       22.3033,
       103.7750,
       3143,
-      vi ? 'Cột mốc inox trên đỉnh' : 'Steel marker at the top',
+      'Cột mốc inox trên đỉnh',
       10,
     ),
-    d(
-      '2',
-      vi ? 'Trạm Tôn' : 'Tram Ton pass',
-      22.3473,
-      103.7744,
-      1900,
-      vi ? 'Điểm xuất phát' : 'Trailhead',
-      300,
-    ),
+    d('2', 'Trạm Tôn', 22.3473, 103.7744, 1900, 'Điểm xuất phát', 300),
     d(
       '3',
-      vi ? 'Bãi trại 2800' : 'Camp 2800',
+      'Bãi trại 2800',
       22.3098,
       103.7801,
       2800,
-      vi ? 'Nguồn nước bên phải' : 'Water on the right',
+      'Nguồn nước bên phải',
       600,
     ),
-    d(
-      '4',
-      vi ? 'Hồ Gươm' : 'Hoan Kiem Lake',
-      21.0285,
-      105.8522,
-      12,
-      vi ? 'Cổng đền Ngọc Sơn' : 'Ngoc Son temple gate',
-      9000,
-    ),
+    d('4', 'Hồ Gươm', 21.0285, 105.8522, 12, 'Cổng đền Ngọc Sơn', 9000),
   ];
 }
 
@@ -102,10 +84,10 @@ final Override _viTri = nguonViTriProvider.overrideWithValue(
   ]),
 );
 
-Widget _app(Locale l) => ProviderScope(
+Widget _app() => ProviderScope(
   overrides: [
     caiDatProvider.overrideWith(CaiDatDaXem.new),
-    khoDiemProvider.overrideWithValue(KhoDiemBoNho(_diem(l))),
+    khoDiemProvider.overrideWithValue(KhoDiemBoNho(_diem())),
     ...ghiDeThu,
     _viTri,
     // Như noiDiem của app: tab Điểm đọc vị trí qua location_feature.
@@ -131,88 +113,83 @@ void main() {
     await _napIconMaterial();
   });
 
-  for (final l in [LbNgonNgu.vi, LbNgonNgu.en]) {
-    for (final s in Brightness.values) {
-      testWidgets('ảnh store ${l.languageCode} ${s.name}', (tester) async {
-        tester.view
-          ..physicalSize = _px
-          ..devicePixelRatio = _dpr;
-        addTearDown(tester.view.reset);
-        datHeThong(tester, (
-          manHinh: (ten: 'store', kichCo: _px / _dpr),
-          sang: s,
-          ngonNgu: l,
-          coChu: 1,
-        ));
-        // Ảnh như trên điện thoại cảm ứng: không vẽ viền focus bàn phím.
-        FocusManager.instance.highlightStrategy =
-            FocusHighlightStrategy.alwaysTouch;
-        addTearDown(
-          () => FocusManager.instance.highlightStrategy =
-              FocusHighlightStrategy.automatic,
-        );
-        await tester.pumpWidget(_app(l));
-        await tester.pump(const Duration(seconds: 2));
+  for (final s in Brightness.values) {
+    testWidgets('ảnh store ${s.name}', (tester) async {
+      tester.view
+        ..physicalSize = _px
+        ..devicePixelRatio = _dpr;
+      addTearDown(tester.view.reset);
+      datHeThong(tester, (
+        manHinh: (ten: 'store', kichCo: _px / _dpr),
+        sang: s,
+        coChu: 1,
+      ));
+      // Ảnh như trên điện thoại cảm ứng: không vẽ viền focus bàn phím.
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTouch;
+      addTearDown(
+        () => FocusManager.instance.highlightStrategy =
+            FocusHighlightStrategy.automatic,
+      );
+      await tester.pumpWidget(_app());
+      await tester.pump(const Duration(seconds: 2));
 
-        final dir = '../../../design/store/play/${l.languageCode}';
-        var so = 0;
-        // pump(d) chỉ dựng MỘT khung -> bơm nhiều khung để luồng dữ liệu /
-        // chuyển trang kịp vẽ (mặt la bàn có hoạt ảnh nên không pumpAndSettle).
-        Future<void> doi() async {
-          for (var i = 0; i < 20; i++) {
-            await tester.pump(const Duration(milliseconds: 100));
-          }
+      const dir = '../../../design/store/play/vi';
+      var so = 0;
+      // pump(d) chỉ dựng MỘT khung -> bơm nhiều khung để luồng dữ liệu /
+      // chuyển trang kịp vẽ (mặt la bàn có hoạt ảnh nên không pumpAndSettle).
+      Future<void> doi() async {
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
         }
+      }
 
-        Future<void> chup(String ten) async {
-          await doi();
-          so++;
-          await expectLater(
-            find.byType(MaterialApp),
-            matchesGoldenFile('$dir/${s.name}-$so-$ten.png'),
-          );
-        }
-
-        final daMo = <NavigatorState>[];
-        Future<void> moi(Widget man) async {
-          final nav = Navigator.of(tester.element(find.byType(Scaffold).last));
-          daMo.add(nav);
-          nav.push(MaterialPageRoute<void>(builder: (_) => man));
-          await doi();
-        }
-
-        Future<void> ve() async {
-          daMo.removeLast().pop();
-          await doi();
-        }
-
-        await chup('la-ban');
-        await moi(const ManHieuChuan());
-        await chup('hieu-chuan');
-        await ve();
-
-        await tester.tap(find.byKey(const ValueKey('tab/diem')));
-        await chup('diem');
-        final dau = _diem(l).first;
-        await moi(ManChiTietDiem(id: dau.id));
-        await chup('chi-tiet');
-        await moi(
-          ManDanDuong(ten: dau.ten, viDo: dau.viDo, kinhDo: dau.kinhDo),
-        );
-        await chup('dan-duong');
-        await ve();
-        await ve();
-
-        await tester.tap(find.byKey(const ValueKey('tab/cai-dat')));
+      Future<void> chup(String ten) async {
         await doi();
-        await moi(const ManQuyenRiengTu());
-        await chup('rieng-tu');
-        await ve();
+        so++;
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('$dir/${s.name}-$so-$ten.png'),
+        );
+      }
 
-        // Qua mốc timer của app trước khi gỡ cây.
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(seconds: 6));
-      });
-    }
+      final daMo = <NavigatorState>[];
+      Future<void> moi(Widget man) async {
+        final nav = Navigator.of(tester.element(find.byType(Scaffold).last));
+        daMo.add(nav);
+        nav.push(MaterialPageRoute<void>(builder: (_) => man));
+        await doi();
+      }
+
+      Future<void> ve() async {
+        daMo.removeLast().pop();
+        await doi();
+      }
+
+      await chup('la-ban');
+      await moi(const ManHieuChuan());
+      await chup('hieu-chuan');
+      await ve();
+
+      await tester.tap(find.byKey(const ValueKey('tab/diem')));
+      await chup('diem');
+      final dau = _diem().first;
+      await moi(ManChiTietDiem(id: dau.id));
+      await chup('chi-tiet');
+      await moi(ManDanDuong(ten: dau.ten, viDo: dau.viDo, kinhDo: dau.kinhDo));
+      await chup('dan-duong');
+      await ve();
+      await ve();
+
+      await tester.tap(find.byKey(const ValueKey('tab/cai-dat')));
+      await doi();
+      await moi(const ManQuyenRiengTu());
+      await chup('rieng-tu');
+      await ve();
+
+      // Qua mốc timer của app trước khi gỡ cây.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    });
   }
 }

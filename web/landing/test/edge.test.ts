@@ -50,7 +50,7 @@ describe('_routes.json', () => {
     const r = tuyenWorker([
       { ten: '_astro', thuMuc: true },
       { ten: 'download', thuMuc: true },
-      { ten: 'en', thuMuc: true },
+      { ten: 'docs', thuMuc: true },
       { ten: 'fonts', thuMuc: true },
       { ten: 'js', thuMuc: true },
       { ten: '.well-known', thuMuc: true },

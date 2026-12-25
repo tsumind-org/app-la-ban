@@ -6,8 +6,8 @@ import 'package:test_kit/test_kit.dart';
 void main() {
   setUpAll(napFontThat);
 
-  test('ma trận đủ 12 x 2 x 3 x 3 ô, kích thước không trùng', () {
-    expect(toHop(), hasLength(12 * 2 * 3 * 3));
+  test('ma trận đủ 12 x 2 x 3 ô, kích thước không trùng', () {
+    expect(toHop(), hasLength(12 * 2 * 3));
     expect(manHinh12.map((m) => m.kichCo).toSet(), hasLength(12));
     expect(manHinh12.map((m) => m.ten).toSet(), hasLength(12));
   });
@@ -30,7 +30,7 @@ void main() {
           ),
           o: o,
         ),
-        dsO: toHop(dsManHinh: [manHinh12.first], dsNgonNgu: [ngonNgu3.first]),
+        dsO: toHop(dsManHinh: [manHinh12.first]),
       );
     } on TestFailure catch (e) {
       loi = e;
@@ -70,9 +70,6 @@ void main() {
   });
 
   test('tên golden theo ô', () {
-    expect(
-      tenGolden('x', oChup.last),
-      'goldens/x/se-320x568-dark-en-XA-x2.0.png',
-    );
+    expect(tenGolden('x', oChup.last), 'goldens/x/se-320x568-dark-x2.0.png');
   });
 }

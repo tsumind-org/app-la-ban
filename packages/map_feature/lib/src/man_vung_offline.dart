@@ -33,8 +33,7 @@ Stream<TienDoTai> taiVung(
 }) {
   final goc = ref.read(gocBanDoProvider);
   final toi = Theme.of(context).brightness == Brightness.dark;
-  final nn = Localizations.localeOf(context).languageCode;
-  final url = urlKieuBanDo(goc, toi: toi, ngonNgu: nn);
+  final url = urlKieuBanDo(goc, toi: toi);
   return ref
       .read(khoVungOfflineProvider)
       .tai(

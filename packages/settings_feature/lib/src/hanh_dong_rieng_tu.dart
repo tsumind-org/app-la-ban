@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Thao tác nền tảng của màn Quyền riêng tư. App nối (tính năng không gọi
@@ -26,8 +27,8 @@ final class HanhDongRiengTu {
   /// Ghi tệp sự cố gần đây (người dùng chọn nơi lưu, tự gửi). true = đã lưu.
   final Future<bool> Function()? xuatBaoLoi;
 
-  /// Mở trang web của La bàn.
-  final Future<bool> Function(Uri)? moLienKet;
+  /// Mở trang web của La bàn, qua hộp xác nhận ra ngoài app.
+  final Future<void> Function(BuildContext, Uri)? moLienKet;
 
   /// Trang cài đặt ứng dụng của hệ điều hành (thu hồi quyền).
   final Future<void> Function()? moCaiDatHeThong;

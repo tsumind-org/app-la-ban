@@ -45,8 +45,8 @@ export function napBanApk(): Promise<BanApk | null> {
   return daNap;
 }
 
-export function dinhDangCo(byte: number, lang: string): string {
-  return `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(byte / 1024 / 1024)} MB`;
+export function dinhDangCo(byte: number): string {
+  return `${new Intl.NumberFormat('vi', { maximumFractionDigits: 1 }).format(byte / 1024 / 1024)} MB`;
 }
 
 /** minSdk -> phiên bản Android tối thiểu dễ đọc. */

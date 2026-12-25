@@ -6,18 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:i18n/i18n.dart';
 import 'package:test_kit/test_kit.dart';
 import 'package:waypoint_feature/waypoint_feature.dart';
 
 import 'thu_chung.dart';
 
-final OMaTran o = (
-  manHinh: manHinh12[3],
-  sang: Brightness.light,
-  ngonNgu: LbNgonNgu.vi,
-  coChu: 1.0,
-);
+final OMaTran o = (manHinh: manHinh12[3], sang: Brightness.light, coChu: 1.0);
 
 void main() {
   setUpAll(napFontThat);
