@@ -1,7 +1,7 @@
 // CSP nonce theo TỪNG lượt tải trang (S8 - SEC-WEB-CSP CSP-01). Hàm thuần, dùng ở `_worker.ts` (Pages advanced mode).
 //
 // Vì sao cần: Bot Fight Mode / JavaScript Detections của Cloudflare chèn một <script> NỘI TUYẾN vào mọi trang HTML của
-// compass.tsudev.com (không tắt được ở gói Free) -> CSP `script-src 'self'` chặn nó. Cloudflare đọc nonce trong TIÊU ĐỀ
+// compass.tsumind.com (không tắt được ở gói Free) -> CSP `script-src 'self'` chặn nó. Cloudflare đọc nonce trong TIÊU ĐỀ
 // CSP của phản hồi và gắn vào script họ chèn, nên chỉ cần thêm `'nonce-<ngẫu nhiên>'` vào `script-src`. Không bao giờ
 // `unsafe-inline` / `unsafe-eval`. Chính sách gốc nằm ở `public/_headers` (một nguồn); ở đây chỉ chèn nonce.
 

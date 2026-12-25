@@ -2,7 +2,7 @@
 
 /**
  * Site key Turnstile (CÔNG KHAI - chỉ bí mật nằm ở Worker). Rỗng = chưa có widget -> trang chỉ hiện cách gửi email.
- * Widget "la-ban-khieu-nai": hostname compass.tsudev.com + la-ban-landing.pages.dev (bản xem trước) + localhost.
+ * Widget "la-ban-khieu-nai": hostname compass.tsumind.com + la-ban-landing.pages.dev (bản xem trước) + localhost.
  */
 export const TURNSTILE_SITE_KEY = '';
 

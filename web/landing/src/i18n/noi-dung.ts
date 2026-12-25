@@ -33,7 +33,6 @@ export type NoiDung = {
     moTa: string;
     nutApk: string;
     nutPlay: string;
-    nutIos: string;
     ghiChuBeta: string;
     soLieu: { so: string; nhan: string }[];
     soLieuNhan: string;
@@ -76,8 +75,6 @@ export type NoiDung = {
     trongAppTieuDe: string;
     trongAppMoTa: string;
     moChrome: string;
-    github: string;
-    githubGhiChu: string;
     caiTieuDe: string;
     buocCai: Muc[];
     kiemTieuDe: string;
@@ -140,12 +137,12 @@ const vi: NoiDung = {
   doiNgonNgu: 'English',
   boQua: 'Bỏ qua tới nội dung',
   nav: { tinhNang: 'Tính năng', baoMat: 'Bảo mật', huongDan: 'Hướng dẫn', taiVe: 'Tải về', menu: 'Mở menu' },
-  chan: { banQuyen: '© 2026 TsuDev. Bảo lưu mọi quyền.', lienHe: 'Liên hệ', giayPhepFont: 'Phông Be Vietnam Pro (OFL)', trangThai: 'Trạng thái dịch vụ', giaoDien: 'Giao diện', sang: 'Sáng', toi: 'Tối', heThong: 'Hệ thống' },
+  chan: { banQuyen: '© 2026 TsuMIND. Bảo lưu mọi quyền.', lienHe: 'Liên hệ', giayPhepFont: 'Phông Be Vietnam Pro (OFL)', trangThai: 'Trạng thái dịch vụ', giaoDien: 'Giao diện', sang: 'Sáng', toi: 'Tối', heThong: 'Hệ thống' },
   trang: {
     chu: { tieuDe: 'La bàn - La bàn thông minh, chính xác, riêng tư', moTa: 'La bàn thông minh cho Android: bắc thực theo mô hình từ trường WMM, hiệu chuẩn hướng dẫn, toạ độ, độ cao, thước thuỷ - không quảng cáo, dữ liệu mã hoá trên máy.' },
     tai: { tieuDe: 'Tải La bàn cho Android - bản thử nghiệm', moTa: 'Tải tệp APK La bàn bản thử nghiệm cho Android, kèm mã SHA-256 để kiểm toàn vẹn và hướng dẫn cài đặt từng bước.' },
     huong: { tieuDe: 'Hướng dẫn sử dụng và hiệu chuẩn - La bàn', moTa: 'Cách hiệu chuẩn la bàn hình số 8, phân biệt bắc từ và bắc thực, tránh nhiễu từ và cấp quyền vị trí đúng cách.' },
-    rieng: { tieuDe: 'Chính sách quyền riêng tư - La bàn', moTa: 'La bàn thu thập gì, vì sao, lưu bao lâu và quyền của bạn theo Nghị định 13/2023/NĐ-CP.' },
+    rieng: { tieuDe: 'Chính sách quyền riêng tư - La bàn', moTa: 'La bàn thu thập gì, vì sao, lưu bao lâu và quyền của bạn theo Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15) và Nghị định 356/2025/NĐ-CP.' },
     khoan: { tieuDe: 'Điều khoản sử dụng - La bàn', moTa: 'Điều khoản sử dụng ứng dụng La bàn và bản thử nghiệm.' },
     khieu: { tieuDe: 'Khiếu nại hạn chế tài khoản / thiết bị - La bàn', moTa: 'Gửi khiếu nại khi ứng dụng La bàn báo thiết bị bị hạn chế, kèm mã tham chiếu REF.' },
     loHong: { tieuDe: 'Báo cáo lỗ hổng bảo mật - La bàn', moTa: 'Cách báo cáo lỗ hổng bảo mật của ứng dụng, API và trang web La bàn một cách có trách nhiệm.' },
@@ -157,7 +154,6 @@ const vi: NoiDung = {
     moTa: 'Bắc thực tính bằng mô hình từ trường thế giới WMM, hợp nhất cảm biến mượt 60 khung hình mỗi giây, hoạt động ngoại tuyến. Dữ liệu của bạn được mã hoá ngay trên máy.',
     nutApk: 'Tải APK cho Android',
     nutPlay: 'Google Play - sắp có',
-    nutIos: 'iPhone - đầu năm 2027',
     ghiChuBeta: 'Bản thử nghiệm đang hoàn thiện từng tính năng. Cảm ơn bạn đã dùng thử và góp ý.',
     soLieuNhan: 'Mặt la bàn và số liệu chính',
     soLieu: [
@@ -199,15 +195,13 @@ const vi: NoiDung = {
       { moc: 'Tháng 10/2026', tieuDe: 'Nền tảng', noiDung: 'Thương hiệu, khung ứng dụng, lưu trữ mã hoá, máy chủ và hệ thống phát hiện bất thường.', trangThai: 'xong' },
       { moc: 'Cuối 2026', tieuDe: 'Bản thử Android', noiDung: 'Tải APK trực tiếp tại đây; cảm biến, mặt la bàn, toạ độ, điểm mốc.', trangThai: 'dang' },
       { moc: 'Đầu 2027', tieuDe: 'Google Play', noiDung: 'Phát hành chính thức v1.0 trên Google Play sau kiểm thử bảo mật độc lập.', trangThai: 'sau' },
-      { moc: 'Đầu 2027', tieuDe: 'iPhone', noiDung: 'Phiên bản iOS trên App Store.', trangThai: 'sau' },
     ],
     trangThaiLoTrinh: { xong: 'Hoàn thành', dang: 'Đang làm', sau: 'Kế hoạch' },
     hoiDapTieuDe: 'Câu hỏi thường gặp',
     hoiDap: [
       { tieuDe: 'Ứng dụng có miễn phí không?', noiDung: 'Có. La bàn miễn phí và không bao giờ có quảng cáo. Không có gói trả tiền.' },
       { tieuDe: 'Vì sao chưa có trên Google Play?', noiDung: 'Ứng dụng đang ở giai đoạn thử nghiệm. Bạn có thể tải APK trực tiếp từ trang này; khi lên Google Play, bản trên Play dùng cùng chữ ký nên cập nhật đè lên được.' },
-      { tieuDe: 'Khi nào có bản iPhone?', noiDung: 'Dự kiến đầu năm 2027. Chúng tôi ưu tiên hoàn thiện Android trước.' },
-      { tieuDe: 'Cài APK ngoài Google Play có an toàn không?', noiDung: 'Chỉ tải từ compass.tsudev.com hoặc trang phát hành GitHub chính thức. Mỗi bản có mã SHA-256 và chữ ký số cố định để bạn tự kiểm.' },
+      { tieuDe: 'Cài APK ngoài Google Play có an toàn không?', noiDung: 'Chỉ tải từ compass.tsumind.com. Mỗi bản có mã SHA-256 và chữ ký số cố định để bạn tự kiểm.' },
       { tieuDe: 'Ứng dụng có cần mạng không?', noiDung: 'Không. La bàn, bắc thực và toạ độ hoạt động ngoại tuyến. Mạng chỉ dùng cho tính năng chia sẻ và kiểm tra cập nhật.' },
       { tieuDe: 'Vì sao la bàn đôi khi lệch?', noiDung: 'Do nhiễu từ (ốp lưng có nam châm, xe, dầm thép) hoặc cảm biến chưa hiệu chuẩn. Xem trang Hướng dẫn để hiệu chuẩn hình số 8.' },
     ],
@@ -216,7 +210,7 @@ const vi: NoiDung = {
   },
   tai: {
     tieuDe: 'Tải La bàn cho Android',
-    moTa: 'Bản thử nghiệm ký bằng khoá phát hành của TsuDev. Chọn bản phù hợp máy của bạn.',
+    moTa: 'Bản thử nghiệm ký bằng khoá phát hành của TsuMIND. Chọn bản phù hợp máy của bạn.',
     phienBan: 'Phiên bản',
     ngay: 'Ngày phát hành',
     yeuCau: 'Yêu cầu',
@@ -235,8 +229,6 @@ const vi: NoiDung = {
     trongAppTieuDe: 'Hãy mở trang này bằng Chrome',
     trongAppMoTa: 'Bạn đang xem trong trình duyệt của Zalo / Facebook / Messenger - trình duyệt này không tải được tệp APK (báo "định dạng không được hỗ trợ"). Bấm nút bên dưới, hoặc bấm ⋮ ở góc trên rồi chọn "Mở bằng trình duyệt".',
     moChrome: 'Mở bằng Chrome',
-    github: 'Trang phát hành GitHub',
-    githubGhiChu: 'Kho mã đang để riêng tư - chỉ thành viên dự án mở được trang GitHub.',
     caiTieuDe: 'Cài đặt trong 4 bước',
     buocCai: [
       { tieuDe: 'Tải tệp APK', noiDung: 'Mở trang này bằng Chrome (không mở trong Zalo / Facebook), bấm "Tải xuống" ở bản khuyên dùng. Trình duyệt có thể hỏi xác nhận vì đây là tệp cài đặt - chọn Tải xuống.' },
@@ -246,10 +238,9 @@ const vi: NoiDung = {
     ],
     kiemTieuDe: 'Kiểm toàn vẹn (tuỳ chọn)',
     kiemMoTa: 'So mã SHA-256 của tệp đã tải với mã ở trên. Trên máy tính:',
-    canhBao: 'Chỉ tải La bàn từ compass.tsudev.com. Bản ở nơi khác có thể đã bị sửa đổi - ứng dụng sẽ phát hiện và hạn chế bản bị sửa.',
+    canhBao: 'Chỉ tải La bàn từ compass.tsumind.com. Bản ở nơi khác có thể đã bị sửa đổi - ứng dụng sẽ phát hiện và hạn chế bản bị sửa.',
     nenTangKhac: [
       { tieuDe: 'Google Play', noiDung: 'Sắp có - phát hành chính thức đầu năm 2027.' },
-      { tieuDe: 'iPhone / iPad', noiDung: 'Dự kiến đầu năm 2027 trên App Store.' },
     ],
   },
   huong: {
@@ -275,18 +266,18 @@ const vi: NoiDung = {
     ],
   },
   rieng: {
-    capNhat: 'Cập nhật: 24/12/2026 · Bản dành cho giai đoạn thử nghiệm',
-    moTa: 'Chính sách này giải thích cách ứng dụng La bàn và website compass.tsudev.com (do TsuDev vận hành) xử lý dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.',
+    capNhat: 'Cập nhật: 25/12/2026 · Bản dành cho giai đoạn thử nghiệm',
+    moTa: 'Chính sách này giải thích cách ứng dụng La bàn và website compass.tsumind.com (do TsuMIND vận hành) xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15) và Nghị định 356/2025/NĐ-CP.',
     muc: [
       { tieuDe: '1. Dữ liệu trên máy của bạn', noiDung: 'Điểm mốc, cài đặt và lịch sử được lưu trong cơ sở dữ liệu mã hoá trên máy, khoá bảo vệ bởi Android Keystore. Dữ liệu này không gửi về máy chủ và không nằm trong bản sao lưu đám mây.' },
       { tieuDe: '2. Vị trí', noiDung: 'Vị trí chỉ xử lý trên máy để tính bắc thực, toạ độ và dẫn đường; không gửi lên máy chủ trừ khi bạn chủ động chia sẻ một điểm mốc.' },
       { tieuDe: '3. Dữ liệu bảo mật kỹ thuật', noiDung: 'Để chống gian lận và bản bị sửa đổi, các phiên bản có kết nối máy chủ sẽ gửi: mã cài đặt ngẫu nhiên (không phải định danh phần cứng), loại máy, phiên bản Android và ứng dụng, kết quả xác thực thiết bị của Google, tín hiệu môi trường (ví dụ máy đã root, trình gỡ lỗi, công cụ can thiệp, nguồn cài đặt) và địa chỉ IP. Tín hiệu chỉ dùng để đánh giá rủi ro; quyết định hạn chế do máy chủ đưa ra và luôn kèm mã REF để khiếu nại. Từ bản 0.1.0-beta.7 ứng dụng gửi các dữ liệu này. Ứng dụng chỉ gửi khi bạn bấm "Đồng ý và bắt đầu" ở màn giới thiệu; chọn "Chỉ dùng ngoại tuyến" thì không gửi gì, la bàn, bản đồ đã tải và điểm mốc vẫn dùng đủ. Báo cáo sự cố là lựa chọn RIÊNG, mặc định tắt (Cài đặt > Quyền riêng tư > Gửi báo cáo sự cố): khi bật, lúc ứng dụng gặp lỗi sẽ gửi loại lỗi, dấu vết mã đã mã hoá, phiên bản ứng dụng và Android về máy chủ của chúng tôi - không gửi vị trí, điểm mốc hay nội dung bạn nhập, không dùng dịch vụ báo lỗi của bên thứ ba. Ứng dụng miễn phí, không bán gì và không có giao dịch mua.' },
       { tieuDe: '4. Thời hạn lưu', noiDung: 'Sự kiện bảo mật chi tiết lưu 180 ngày; địa chỉ IP chi tiết được rút gọn sau 90 ngày nếu không liên quan vi phạm; nhật ký kiểm toán lưu 24 tháng. Báo cáo sự cố lưu 90 ngày.' },
       { tieuDe: '5. Không bán, không quảng cáo theo dõi', noiDung: 'Chúng tôi không bán dữ liệu và không dùng dữ liệu để quảng cáo theo dõi. Nhà cung cấp hạ tầng: Cloudflare (máy chủ, lưu trữ, xác minh chống bot Turnstile ở biểu mẫu khiếu nại), Google (xác thực thiết bị). Thư viện bảo mật freeRASP của Talsec (Cộng hoà Séc) chạy trong ứng dụng và gửi về Talsec thông tin kỹ thuật về môi trường (loại máy, phiên bản hệ điều hành và ứng dụng, tên gói, kết quả kiểm tra bảo mật) để thống kê mối đe doạ; không gồm vị trí, điểm mốc hay nội dung của bạn. Ứng dụng không cấp cho thư viện này quyền đọc mã Google Services Framework (GSF ID).' },
-      { tieuDe: '6. Quyền của bạn', noiDung: 'Bạn có quyền được biết, truy cập, chỉnh sửa, xoá, hạn chế xử lý, rút lại đồng ý và khiếu nại. Trong ứng dụng, mục Cài đặt > Quyền riêng tư cho phép rút hoặc cấp lại đồng ý, xuất dữ liệu của bạn ra tệp JSON và xoá toàn bộ dữ liệu trên máy; xoá ứng dụng cũng xoá toàn bộ dữ liệu trên máy. Dữ liệu bảo mật phía máy chủ được xoá theo yêu cầu gửi tới privacy@tsudev.com (kèm mã thiết bị hiển thị ở màn đó) - chúng tôi phản hồi trong 72 giờ làm việc.' },
-      { tieuDe: '7. Website', noiDung: 'compass.tsudev.com là trang tĩnh: không cookie theo dõi, không công cụ phân tích bên thứ ba. Cloudflare có thể ghi nhật ký kỹ thuật (IP, thời điểm) để chống tấn công. Trang có lớp chống sao chép nội dung; khi phát hiện công cụ nhà phát triển, trang gửi một tín hiệu bảo mật gồm địa chỉ IP, đường dẫn trang và thời điểm, lưu như sự kiện bảo mật ở mục 4. Biểu mẫu khiếu nại nhận mã REF, mô tả, email (nếu bạn điền) và địa chỉ IP người gửi để xử lý và chống lạm dụng; email và IP được xoá 90 ngày sau khi khiếu nại có kết quả.' },
+      { tieuDe: '6. Quyền của bạn', noiDung: 'Bạn có quyền được biết, truy cập, chỉnh sửa, xoá, hạn chế xử lý, rút lại đồng ý và khiếu nại. Trong ứng dụng, mục Cài đặt > Quyền riêng tư cho phép rút hoặc cấp lại đồng ý, xuất dữ liệu của bạn ra tệp JSON và xoá toàn bộ dữ liệu trên máy; xoá ứng dụng cũng xoá toàn bộ dữ liệu trên máy. Dữ liệu bảo mật phía máy chủ được xoá theo yêu cầu gửi tới privacy@tsumind.com (kèm mã thiết bị hiển thị ở màn đó) - chúng tôi phản hồi trong 72 giờ làm việc.' },
+      { tieuDe: '7. Website', noiDung: 'compass.tsumind.com là trang tĩnh: không cookie theo dõi, không công cụ phân tích bên thứ ba. Cloudflare có thể ghi nhật ký kỹ thuật (IP, thời điểm) để chống tấn công. Trang có lớp chống sao chép nội dung; khi phát hiện công cụ nhà phát triển, trang gửi một tín hiệu bảo mật gồm địa chỉ IP, đường dẫn trang và thời điểm, lưu như sự kiện bảo mật ở mục 4. Biểu mẫu khiếu nại nhận mã REF, mô tả, email (nếu bạn điền) và địa chỉ IP người gửi để xử lý và chống lạm dụng; email và IP được xoá 90 ngày sau khi khiếu nại có kết quả.' },
       { tieuDe: '8. Trẻ em', noiDung: 'Ứng dụng dành cho người từ 13 tuổi trở lên.' },
-      { tieuDe: '9. Liên hệ', noiDung: 'TsuDev - privacy@tsudev.com. Báo lỗ hổng bảo mật: security@tsudev.com.' },
+      { tieuDe: '9. Liên hệ', noiDung: 'TsuMIND - privacy@tsumind.com. Báo lỗ hổng bảo mật: security@tsumind.com.' },
     ],
   },
   khoan: {
@@ -297,21 +288,21 @@ const vi: NoiDung = {
       { tieuDe: '2. Không thay thế thiết bị chuyên dụng', noiDung: 'La bàn điện thoại có thể sai do nhiễu từ hoặc cảm biến. Không dùng làm công cụ định hướng duy nhất trong tình huống nguy hiểm đến tính mạng, hàng hải hay hàng không.' },
       { tieuDe: '3. Sử dụng hợp lệ', noiDung: 'Không dịch ngược, sửa đổi, đóng gói lại, phân phối lại ứng dụng, hoặc can thiệp vào máy chủ và cơ chế bảo mật.' },
       { tieuDe: '4. Hạn chế và khiếu nại', noiDung: 'Thiết bị vi phạm có thể bị hạn chế tính năng trực tuyến trong thời hạn nhất định. Bạn có thể khiếu nại kèm mã tham chiếu REF.' },
-      { tieuDe: '5. Sở hữu trí tuệ', noiDung: 'Tên, logo và mã nguồn La bàn thuộc TsuDev. Phần mềm nguồn mở bên thứ ba tuân theo giấy phép riêng, liệt kê trong màn Giấy phép của ứng dụng.' },
-      { tieuDe: '6. Giới hạn trách nhiệm', noiDung: 'Trong phạm vi pháp luật cho phép, TsuDev không chịu trách nhiệm cho thiệt hại gián tiếp phát sinh từ việc sử dụng ứng dụng.' },
-      { tieuDe: '7. Luật áp dụng', noiDung: 'Điều khoản điều chỉnh bởi pháp luật Việt Nam. Liên hệ: contact@tsudev.com.' },
+      { tieuDe: '5. Sở hữu trí tuệ', noiDung: 'Tên, logo và mã nguồn La bàn thuộc TsuMIND. Phần mềm nguồn mở bên thứ ba tuân theo giấy phép riêng, liệt kê trong màn Giấy phép của ứng dụng.' },
+      { tieuDe: '6. Giới hạn trách nhiệm', noiDung: 'Trong phạm vi pháp luật cho phép, TsuMIND không chịu trách nhiệm cho thiệt hại gián tiếp phát sinh từ việc sử dụng ứng dụng.' },
+      { tieuDe: '7. Luật áp dụng', noiDung: 'Điều khoản điều chỉnh bởi pháp luật Việt Nam. Liên hệ: contact@tsumind.com.' },
     ],
   },
   loHong: {
     capNhat: 'Cập nhật: 02/11/2026',
     moTa: 'Chúng tôi hoan nghênh báo cáo lỗ hổng có trách nhiệm. Bạn báo riêng cho chúng tôi trước, chúng tôi xử lý nhanh và ghi nhận đóng góp của bạn.',
     muc: [
-      { tieuDe: '1. Cách báo', noiDung: 'Gửi email tới security@tsudev.com (tiếng Việt hoặc tiếng Anh): mô tả lỗ hổng, các bước tái hiện, phiên bản ứng dụng hoặc URL bị ảnh hưởng và tác động bạn đánh giá. Không gửi dữ liệu cá nhân của người khác.' },
-      { tieuDe: '2. Phạm vi', noiDung: 'Ứng dụng La bàn cho Android (gói com.tsudev.laban), API compass-api.tsudev.com, trang compass.tsudev.com và compass-cdn.tsudev.com. Ngoài phạm vi: tấn công từ chối dịch vụ, gửi thư rác, lừa đảo phi kỹ thuật, kiểm thử vật lý và dịch vụ của bên thứ ba.' },
+      { tieuDe: '1. Cách báo', noiDung: 'Gửi email tới security@tsumind.com (tiếng Việt hoặc tiếng Anh): mô tả lỗ hổng, các bước tái hiện, phiên bản ứng dụng hoặc URL bị ảnh hưởng và tác động bạn đánh giá. Không gửi dữ liệu cá nhân của người khác.' },
+      { tieuDe: '2. Phạm vi', noiDung: 'Ứng dụng La bàn cho Android (gói com.tsudev.laban), API compass-api.tsudev.com, trang compass.tsumind.com và compass-cdn.tsudev.com. Ngoài phạm vi: tấn công từ chối dịch vụ, gửi thư rác, lừa đảo phi kỹ thuật, kiểm thử vật lý và dịch vụ của bên thứ ba.' },
       { tieuDe: '3. Thời hạn phản hồi', noiDung: 'Xác nhận đã nhận trong 3 ngày làm việc, đánh giá mức độ trong 10 ngày làm việc. Lỗi mức Nghiêm trọng / Cao được ưu tiên sửa trong 30 ngày; chúng tôi báo bạn khi bản sửa được phát hành.' },
       { tieuDe: '4. Quy tắc kiểm thử', noiDung: 'Chỉ dùng tài khoản và thiết bị của chính bạn; không truy cập, sửa hay xoá dữ liệu của người khác; dừng lại và báo ngay khi chạm tới dữ liệu không phải của bạn; không công bố trước khi bản sửa được phát hành hoặc sau 90 ngày kể từ khi báo, tuỳ điều nào đến trước.' },
       { tieuDe: '5. Cam kết của chúng tôi', noiDung: 'Nghiên cứu thiện chí tuân theo chính sách này sẽ không bị chúng tôi khiếu nại hay khởi kiện. Thiết bị thử của bạn có thể bị hệ thống bảo mật tự động hạn chế - hãy báo mã tham chiếu REF để được gỡ. Hiện chưa có chương trình thưởng bằng tiền; chúng tôi ghi nhận tên bạn nếu bạn muốn.' },
-      { tieuDe: '6. Rò rỉ dữ liệu cá nhân', noiDung: 'Nếu phát hiện dữ liệu cá nhân bị lộ, chúng tôi xử lý và thông báo theo Nghị định 13/2023/NĐ-CP. Bạn cũng có thể liên hệ contact@tsudev.com cho câu hỏi về quyền riêng tư.' },
+      { tieuDe: '6. Rò rỉ dữ liệu cá nhân', noiDung: 'Nếu phát hiện dữ liệu cá nhân bị lộ, chúng tôi xử lý và thông báo theo Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15) và Nghị định 356/2025/NĐ-CP. Bạn cũng có thể liên hệ contact@tsumind.com cho câu hỏi về quyền riêng tư.' },
     ],
   },
   khieu: {
@@ -376,12 +367,12 @@ const en: NoiDung = {
   doiNgonNgu: 'Tiếng Việt',
   boQua: 'Skip to content',
   nav: { tinhNang: 'Features', baoMat: 'Security', huongDan: 'Guide', taiVe: 'Download', menu: 'Open menu' },
-  chan: { banQuyen: '© 2026 TsuDev. All rights reserved.', lienHe: 'Contact', giayPhepFont: 'Be Vietnam Pro font (OFL)', trangThai: 'Service status', giaoDien: 'Theme', sang: 'Light', toi: 'Dark', heThong: 'System' },
+  chan: { banQuyen: '© 2026 TsuMIND. All rights reserved.', lienHe: 'Contact', giayPhepFont: 'Be Vietnam Pro font (OFL)', trangThai: 'Service status', giaoDien: 'Theme', sang: 'Light', toi: 'Dark', heThong: 'System' },
   trang: {
     chu: { tieuDe: 'La bàn - Smart Compass, accurate and private', moTa: 'A smart compass for Android: true north from the World Magnetic Model, guided calibration, coordinates, altitude and a bubble level - no ads, data encrypted on device.' },
     tai: { tieuDe: 'Download La bàn for Android - beta', moTa: 'Download the La bàn beta APK for Android with its SHA-256 checksum and step-by-step install guide.' },
     huong: { tieuDe: 'User guide and calibration - La bàn', moTa: 'How to calibrate with a figure 8, magnetic vs true north, avoiding interference and granting location the right way.' },
-    rieng: { tieuDe: 'Privacy policy - La bàn', moTa: 'What La bàn collects, why, how long it is kept, and your rights under Vietnam Decree 13/2023.' },
+    rieng: { tieuDe: 'Privacy policy - La bàn', moTa: 'What La bàn collects, why, how long it is kept, and your rights under the Personal Data Protection Law of Vietnam (91/2025/QH15) and Decree 356/2025/ND-CP.' },
     khoan: { tieuDe: 'Terms of use - La bàn', moTa: 'Terms for using the La bàn app and its beta builds.' },
     khieu: { tieuDe: 'Appeal a device restriction - La bàn', moTa: 'Appeal when the La bàn app reports your device is restricted, using your REF code.' },
     loHong: { tieuDe: 'Report a security vulnerability - La bàn', moTa: 'How to responsibly report a security vulnerability in the La bàn app, API and website.' },
@@ -393,7 +384,6 @@ const en: NoiDung = {
     moTa: 'True north from the World Magnetic Model, smooth 60 fps sensor fusion, fully offline. Your data is encrypted right on your device.',
     nutApk: 'Download APK for Android',
     nutPlay: 'Google Play - coming soon',
-    nutIos: 'iPhone - early 2027',
     ghiChuBeta: 'The beta is being completed feature by feature. Thanks for trying it and sharing feedback.',
     soLieuNhan: 'Compass dial and key figures',
     soLieu: [
@@ -435,15 +425,13 @@ const en: NoiDung = {
       { moc: 'October 2026', tieuDe: 'Foundation', noiDung: 'Brand, app shell, encrypted storage, backend and anomaly detection.', trangThai: 'xong' },
       { moc: 'Late 2026', tieuDe: 'Android beta', noiDung: 'Direct APK download here; sensors, dial, coordinates, waypoints.', trangThai: 'dang' },
       { moc: 'Early 2027', tieuDe: 'Google Play', noiDung: 'Official v1.0 on Google Play after an independent security test.', trangThai: 'sau' },
-      { moc: 'Early 2027', tieuDe: 'iPhone', noiDung: 'iOS version on the App Store.', trangThai: 'sau' },
     ],
     trangThaiLoTrinh: { xong: 'Done', dang: 'In progress', sau: 'Planned' },
     hoiDapTieuDe: 'Frequently asked questions',
     hoiDap: [
       { tieuDe: 'Is it free?', noiDung: 'Yes. Compass is free and will never show ads. There is no paid plan.' },
       { tieuDe: 'Why is it not on Google Play yet?', noiDung: 'The app is in beta. You can download the APK here; the Play version will use the same signature, so it updates in place.' },
-      { tieuDe: 'When is the iPhone version coming?', noiDung: 'Planned for early 2027. Android comes first.' },
-      { tieuDe: 'Is installing an APK outside Google Play safe?', noiDung: 'Only download from compass.tsudev.com or the official GitHub release page. Every build has a SHA-256 checksum and a fixed signing certificate you can verify.' },
+      { tieuDe: 'Is installing an APK outside Google Play safe?', noiDung: 'Only download from compass.tsumind.com. Every build has a SHA-256 checksum and a fixed signing certificate you can verify.' },
       { tieuDe: 'Does it need internet?', noiDung: 'No. Compass, true north and coordinates work offline. Network is only used for sharing and update checks.' },
       { tieuDe: 'Why is the compass sometimes off?', noiDung: 'Magnetic interference (magnetic cases, cars, steel beams) or an uncalibrated sensor. See the Guide for figure-8 calibration.' },
     ],
@@ -452,7 +440,7 @@ const en: NoiDung = {
   },
   tai: {
     tieuDe: 'Download La bàn for Android',
-    moTa: 'Beta build signed with the TsuDev release key. Pick the build that fits your phone.',
+    moTa: 'Beta build signed with the TsuMIND release key. Pick the build that fits your phone.',
     phienBan: 'Version',
     ngay: 'Released',
     yeuCau: 'Requires',
@@ -471,8 +459,6 @@ const en: NoiDung = {
     trongAppTieuDe: 'Open this page in Chrome',
     trongAppMoTa: 'You are viewing this inside the Zalo / Facebook / Messenger browser, which cannot download APK files ("unsupported file format"). Tap the button below, or tap ⋮ at the top and choose "Open in browser".',
     moChrome: 'Open in Chrome',
-    github: 'GitHub release page',
-    githubGhiChu: 'The repository is private - only project members can open the GitHub page.',
     caiTieuDe: 'Install in 4 steps',
     buocCai: [
       { tieuDe: 'Download the APK', noiDung: 'Open this page in Chrome (not inside Zalo / Facebook), then tap "Download" on the recommended build. Your browser may ask for confirmation because it is an installer - choose Download.' },
@@ -482,10 +468,9 @@ const en: NoiDung = {
     ],
     kiemTieuDe: 'Verify integrity (optional)',
     kiemMoTa: 'Compare the SHA-256 of the downloaded file with the value above. On a computer:',
-    canhBao: 'Only download La bàn from compass.tsudev.com. Copies elsewhere may be modified - the app detects and restricts modified builds.',
+    canhBao: 'Only download La bàn from compass.tsumind.com. Copies elsewhere may be modified - the app detects and restricts modified builds.',
     nenTangKhac: [
       { tieuDe: 'Google Play', noiDung: 'Coming soon - official release in early 2027.' },
-      { tieuDe: 'iPhone / iPad', noiDung: 'Planned for early 2027 on the App Store.' },
     ],
   },
   huong: {
@@ -511,18 +496,18 @@ const en: NoiDung = {
     ],
   },
   rieng: {
-    capNhat: 'Updated: 24 December 2026 · Beta-stage policy',
-    moTa: 'This policy explains how the La bàn app and compass.tsudev.com (operated by TsuDev) process personal data under Vietnam Decree 13/2023/ND-CP.',
+    capNhat: 'Updated: 25 December 2026 · Beta-stage policy',
+    moTa: 'This policy explains how the La bàn app and compass.tsumind.com (operated by TsuMIND) process personal data under the Personal Data Protection Law of Vietnam (91/2025/QH15) and Decree 356/2025/ND-CP.',
     muc: [
       { tieuDe: '1. Data on your device', noiDung: 'Waypoints, settings and history are stored in an encrypted database on your device with a key protected by Android Keystore. This data is not sent to our servers and is excluded from cloud backups.' },
       { tieuDe: '2. Location', noiDung: 'Location is processed on device for true north, coordinates and navigation; it is not sent to our servers unless you choose to share a waypoint.' },
       { tieuDe: '3. Technical security data', noiDung: 'To prevent fraud and modified builds, versions that connect to our server will send: a random installation ID (not a hardware identifier), device model, Android and app version, Google device attestation results, environment signals (for example root, debugger, tampering tools, install source) and IP address. Signals are only used to assess risk; restrictions are decided by our server and always come with a REF code you can appeal. The app sends this data starting with version 0.1.0-beta.7, and only after you tap "Agree and start" on the welcome screen; choosing "Offline only" sends nothing while the compass, downloaded maps and waypoints keep working. Crash reports are a SEPARATE choice, off by default (Settings > Privacy > Send crash reports): when on, an app error sends the error type, the encoded code trace and the app and Android versions to our own server - never your location, waypoints or anything you type, and no third-party crash service is used. The app is free, sells nothing and has no purchases.' },
       { tieuDe: '4. Retention', noiDung: 'Detailed security events are kept for 180 days; detailed IP addresses are truncated after 90 days unless tied to a violation; audit logs are kept for 24 months. Crash reports are kept for 90 days.' },
       { tieuDe: '5. No selling, no tracking ads', noiDung: 'We do not sell data or use it for tracking ads. Infrastructure providers: Cloudflare (servers, storage, Turnstile anti-bot check on the appeal form), Google (device attestation). The freeRASP security library by Talsec (Czech Republic) runs inside the app and sends Talsec technical environment data (device model, OS and app version, package name, security check results) for threat statistics; it does not include your location, waypoints or content. The app does not grant this library permission to read the Google Services Framework ID (GSF ID).' },
-      { tieuDe: '6. Your rights', noiDung: 'You may know, access, correct, delete, restrict processing, withdraw consent and complain. In the app, Settings > Privacy lets you withdraw or grant consent, export your data to a JSON file and erase all on-device data; uninstalling the app also deletes all on-device data. Server-side security data is deleted on request to privacy@tsudev.com (include the device code shown on that screen) - we reply within 72 business hours.' },
-      { tieuDe: '7. Website', noiDung: 'compass.tsudev.com is a static site: no tracking cookies and no third-party analytics. Cloudflare may log technical data (IP, time) to stop attacks. The site has a content-copy protection layer; when developer tools are detected it sends one security signal containing your IP address, the page path and time, kept as a security event under section 4. The appeal form receives your REF code, description, email (if provided) and the sender IP address to handle the appeal and prevent abuse; the email and IP are deleted 90 days after the appeal is decided.' },
+      { tieuDe: '6. Your rights', noiDung: 'You may know, access, correct, delete, restrict processing, withdraw consent and complain. In the app, Settings > Privacy lets you withdraw or grant consent, export your data to a JSON file and erase all on-device data; uninstalling the app also deletes all on-device data. Server-side security data is deleted on request to privacy@tsumind.com (include the device code shown on that screen) - we reply within 72 business hours.' },
+      { tieuDe: '7. Website', noiDung: 'compass.tsumind.com is a static site: no tracking cookies and no third-party analytics. Cloudflare may log technical data (IP, time) to stop attacks. The site has a content-copy protection layer; when developer tools are detected it sends one security signal containing your IP address, the page path and time, kept as a security event under section 4. The appeal form receives your REF code, description, email (if provided) and the sender IP address to handle the appeal and prevent abuse; the email and IP are deleted 90 days after the appeal is decided.' },
       { tieuDe: '8. Children', noiDung: 'The app is intended for users aged 13 and over.' },
-      { tieuDe: '9. Contact', noiDung: 'TsuDev - privacy@tsudev.com. Report security issues: security@tsudev.com.' },
+      { tieuDe: '9. Contact', noiDung: 'TsuMIND - privacy@tsumind.com. Report security issues: security@tsumind.com.' },
     ],
   },
   khoan: {
@@ -533,21 +518,21 @@ const en: NoiDung = {
       { tieuDe: '2. Not a professional instrument', noiDung: 'Phone compasses can be wrong due to interference or sensors. Do not rely on it as your only navigation tool in life-threatening, marine or aviation situations.' },
       { tieuDe: '3. Acceptable use', noiDung: 'Do not reverse engineer, modify, repackage or redistribute the app, or interfere with our servers and security mechanisms.' },
       { tieuDe: '4. Restrictions and appeals', noiDung: 'Violating devices may have online features restricted for a limited time. You can appeal with your REF code.' },
-      { tieuDe: '5. Intellectual property', noiDung: 'The La bàn name, logo and source code belong to TsuDev. Third-party open-source software follows its own licenses, listed in the app\'s Licenses screen.' },
-      { tieuDe: '6. Limitation of liability', noiDung: 'To the extent permitted by law, TsuDev is not liable for indirect damages arising from use of the app.' },
-      { tieuDe: '7. Governing law', noiDung: 'These terms are governed by the laws of Vietnam. Contact: contact@tsudev.com.' },
+      { tieuDe: '5. Intellectual property', noiDung: 'The La bàn name, logo and source code belong to TsuMIND. Third-party open-source software follows its own licenses, listed in the app\'s Licenses screen.' },
+      { tieuDe: '6. Limitation of liability', noiDung: 'To the extent permitted by law, TsuMIND is not liable for indirect damages arising from use of the app.' },
+      { tieuDe: '7. Governing law', noiDung: 'These terms are governed by the laws of Vietnam. Contact: contact@tsumind.com.' },
     ],
   },
   loHong: {
     capNhat: 'Updated: 2 November 2026',
     moTa: 'We welcome responsible vulnerability reports. Tell us privately first; we will act quickly and credit your contribution.',
     muc: [
-      { tieuDe: '1. How to report', noiDung: "Email security@tsudev.com (English or Vietnamese) with a description of the issue, steps to reproduce, the affected app version or URL, and the impact you assess. Do not include other people's personal data." },
-      { tieuDe: '2. Scope', noiDung: 'The La bàn Android app (package com.tsudev.laban), the API at compass-api.tsudev.com, compass.tsudev.com and compass-cdn.tsudev.com. Out of scope: denial of service, spam, social engineering, physical testing and third-party services.' },
+      { tieuDe: '1. How to report', noiDung: "Email security@tsumind.com (English or Vietnamese) with a description of the issue, steps to reproduce, the affected app version or URL, and the impact you assess. Do not include other people's personal data." },
+      { tieuDe: '2. Scope', noiDung: 'The La bàn Android app (package com.tsudev.laban), the API at compass-api.tsudev.com, compass.tsumind.com and compass-cdn.tsudev.com. Out of scope: denial of service, spam, social engineering, physical testing and third-party services.' },
       { tieuDe: '3. Response times', noiDung: 'We acknowledge reports within 3 business days and assess severity within 10 business days. Critical / High issues are prioritised for a fix within 30 days; we will tell you when the fix ships.' },
       { tieuDe: '4. Testing rules', noiDung: "Use only your own accounts and devices; do not access, modify or delete other people's data; stop and report as soon as you reach data that is not yours; do not disclose publicly before a fix ships or 90 days after your report, whichever comes first." },
       { tieuDe: '5. Our commitment', noiDung: 'We will not pursue claims or legal action against good-faith research that follows this policy. Your test device may be restricted automatically by our security system - send us the REF code to have it lifted. There is no paid bounty programme yet; we will credit you by name if you wish.' },
-      { tieuDe: '6. Personal data exposure', noiDung: 'If personal data is exposed, we handle and notify it in line with Vietnam Decree 13/2023/ND-CP. Privacy questions can also go to contact@tsudev.com.' },
+      { tieuDe: '6. Personal data exposure', noiDung: 'If personal data is exposed, we handle and notify it in line with the Personal Data Protection Law of Vietnam (91/2025/QH15) and Decree 356/2025/ND-CP. Privacy questions can also go to contact@tsumind.com.' },
     ],
   },
   khieu: {

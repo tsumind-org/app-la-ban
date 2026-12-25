@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const t = NOI_DUNG[lang];
 const d = t.tai;
 const ban = await napBanApk();
-const urlTrang = new URL(DUONG_DAN.tai[lang], Astro.site ?? 'https://compass.tsudev.com').href;
+const urlTrang = new URL(DUONG_DAN.tai[lang], Astro.site ?? 'https://compass.tsumind.com').href;
 // QR sinh lúc build (SVG thuần) -> mở trang tải trên điện thoại.
 const qr = (await QRCode.toString(urlTrang, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0B1220', light: '#FFFFFF' } })).replace(
   '<svg ',
@@ -106,16 +106,6 @@ const tep = ban
             <p class="mo">{n.noiDung}</p>
           </div>
         ))
-      }
-      {
-        ban && (
-          <div class="the nen-tang">
-            <h3>GitHub</h3>
-            <p class="mo">
-              <a href={ban.github}>{d.github}</a>. {d.githubGhiChu}
-            </p>
-          </div>
-        )
       }
     </aside>
   </section>

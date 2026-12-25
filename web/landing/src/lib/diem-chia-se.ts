@@ -1,4 +1,4 @@
-// Hàm THUẦN: đọc token link chia sẻ điểm `compass.tsudev.com/w/<token>` - cùng định dạng với app
+// Hàm THUẦN: đọc token link chia sẻ điểm `compass.tsumind.com/w/<token>` - cùng định dạng với app
 // (packages/waypoint_feature/lib/src/domain/token_chia_se.dart; vector test dùng chung). Token tự chứa, KHÔNG ký:
 // nội dung là dữ liệu không tin cậy, trang chỉ gán bằng textContent.
 
@@ -111,7 +111,7 @@ export function tokenTuDuongDan(p: string): string | null {
 
 /** Link Intent (Chrome Android) mở thẳng app; chưa cài app -> về trang tải. */
 export function linkMoApp(token: string): string {
-  const veTai = encodeURIComponent('https://compass.tsudev.com/tai-ve/');
+  const veTai = encodeURIComponent('https://compass.tsumind.com/tai-ve/');
   return `intent://compass.tsudev.com/w/${token}#Intent;scheme=https;package=com.tsudev.laban;S.browser_fallback_url=${veTai};end`;
 }
 

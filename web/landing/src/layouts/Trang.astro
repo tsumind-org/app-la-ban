@@ -22,7 +22,7 @@ const meta =
     : trang === 'diem'
       ? { tieuDe: `${t.diem.tieuDe} - La bàn`, moTa: t.diem.moTa }
       : t.trang[trang];
-const site = Astro.site ?? new URL('https://compass.tsudev.com');
+const site = Astro.site ?? new URL('https://compass.tsumind.com');
 const url = (p: string) => new URL(p, site).href;
 const duong = (id: TrangId, l: NgonNgu = lang) => DUONG_DAN[id][l];
 const chu = duong('chu');
@@ -47,11 +47,11 @@ const jsonLd =
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: 'La bàn',
-        alternateName: 'TsuDev Smart Compass',
+        alternateName: 'TsuMIND Smart Compass',
         operatingSystem: 'Android',
         applicationCategory: 'UtilitiesApplication',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
-        publisher: { '@type': 'Organization', name: 'TsuDev', url: site.href },
+        publisher: { '@type': 'Organization', name: 'TsuMIND', url: site.href },
         inLanguage: ['vi', 'en'],
       })
     : null;
@@ -131,13 +131,13 @@ const jsonLd =
         <nav class="chan-cot" aria-label="Pháp lý">
           <a href={duong('rieng')}>{t.trang.rieng.tieuDe.split(' - ')[0]}</a>
           <a href={duong('khoan')}>{t.trang.khoan.tieuDe.split(' - ')[0]}</a>
-          <a href="https://compass-status.tsudev.com/">{t.chan.trangThai}</a>
+          <a href="https://compass-status.tsumind.com/">{t.chan.trangThai}</a>
           <a href={duong('loHong')}>{t.trang.loHong.tieuDe.split(' - ')[0]}</a>
         </nav>
       </div>
       <div class="chan-duoi">
         <span>{t.chan.banQuyen}</span>
-        <span><a href="mailto:contact@tsudev.com">{t.chan.lienHe}: contact@tsudev.com</a></span>
+        <span><a href="mailto:contact@tsumind.com">{t.chan.lienHe}: contact@tsumind.com</a></span>
         <span><a href="/fonts/OFL.txt">{t.chan.giayPhepFont}</a></span>
         <div class="giao-dien" id="giao-dien" role="radiogroup" aria-label={t.chan.giaoDien} hidden>
           {cheDo.map((c) => (

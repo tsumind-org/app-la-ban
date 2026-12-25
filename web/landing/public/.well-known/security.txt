@@ -1,6 +1,6 @@
-Contact: mailto:security@tsudev.com
+Contact: mailto:security@tsumind.com
 Expires: 2027-10-27T17:00:00.000Z
 Preferred-Languages: vi, en
-Canonical: https://compass.tsudev.com/.well-known/security.txt
-Policy: https://compass.tsudev.com/en/security/
-Policy: https://compass.tsudev.com/bao-cao-lo-hong/
+Canonical: https://compass.tsumind.com/.well-known/security.txt
+Policy: https://compass.tsumind.com/en/security/
+Policy: https://compass.tsumind.com/bao-cao-lo-hong/

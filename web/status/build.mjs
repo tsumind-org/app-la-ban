@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Trang trạng thái compass-status.tsudev.com: tĩnh, không bundler. Chép src/ + tokens.css + favicon vào dist/.
+// Trang trạng thái compass-status.tsumind.com: tĩnh, không bundler. Chép src/ + tokens.css + favicon vào dist/.
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
