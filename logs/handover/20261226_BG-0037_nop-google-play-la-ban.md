@@ -27,7 +27,7 @@ Mẫu đã làm trọn ngày 25/12: repo `app-lich`, `docs/store/google-play.md`
       `play-listing.md`, `data-safety.md`, `ghi-chu-reviewer.md`. Mỗi giá trị kèm tệp, dòng mã. Đọc trang chính sách của Google trong chính phiên đó và ghi ngày.
 - [x] **Trang quyền riêng tư** `https://tsumind.com/privacy/compass`: đã trả 200 (26/12/2026, `XD-0105`).
 - [x] **Ảnh cửa hàng** `design/store/play/vi/light-*.png`: xem từng ảnh, phải khớp app hiện tại (không còn mục Ngôn ngữ, Pro, giám sát). Cân nhắc thêm ảnh tab Bản đồ. Ghi nguồn gốc từng ảnh.
-- [ ] **Gói AAB**: tăng số bản trong `app/pubspec.yaml` (đang `26.11.2101`). Khoá tải lên không có ở máy `vp`; hỏi chủ dự án máy nào giữ, dựng ở máy đó. Agent không chép, không đọc khoá.
+- [x] **Gói AAB** (dựng ở `dell` 26/12/2026, bản `26.12.2601`): tăng số bản trong `app/pubspec.yaml` (đang `26.11.2101`). Khoá tải lên không có ở máy `vp`; hỏi chủ dự án máy nào giữ, dựng ở máy đó. Agent không chép, không đọc khoá.
 
 ### 2.2. Phiên trình duyệt
 
@@ -97,4 +97,6 @@ và điền hồ sơ Google Play theo mục 2.2. Trả lời ngắn gọn, bằn
 - 26/12/2026, máy `dell`: tạo `docs/store/IDENTITY.md`, `docs/store/google-play.md`; chụp lại 12 ảnh cửa hàng từ mã hiện tại (bộ cũ còn mục giám sát và báo sự cố đã gỡ);
   số bản lên `26.12.2601`. Tờ An toàn dữ liệu khai "Vị trí gần đúng", không phải xử lý tạm thời.
 - Không thêm ảnh tab Bản đồ: ảnh chụp bằng test không vẽ được bản đồ thật, máy không có giả lập. Bổ sung khi có ảnh từ máy thật.
+- Play Console: xong 11/12 việc thiết lập, còn Tư cách người bán (chủ dự án quyết định). Gói `26122601` nằm ở bản nháp kênh thử nội bộ, chưa phát hành.
+- Website `compass.tsumind.com` đã triển khai, `assetlinks.json` đang chạy đủ ba khoá Play.
 - Còn chặn việc gửi duyệt: trang quyền riêng tư ở `tsumind.com` còn câu "không nhận vị trí", trái tờ khai (`XD-0112` ở repo `tsumind`).
