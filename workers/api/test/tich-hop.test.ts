@@ -93,9 +93,10 @@ describe('Idempotency-Key (API-03) trên D1 thật', () => {
   it('khoá theo phạm vi: IP khác dải cùng khoá không lẫn', async () => {
     const khoa = crypto.randomUUID();
     const a = await post('/thu/ghi', { ten: 'x' }, { 'cf-connecting-ip': '203.0.113.9', 'idempotency-key': khoa });
+    const thanA = await a.text(); // đọc ngay: để tới sau lượt gọi kế, thân phản hồi có lúc đã đóng trên CI
     const b = await post('/thu/ghi', { ten: 'x' }, { 'cf-connecting-ip': '192.0.2.9', 'idempotency-key': khoa });
     expect(b.headers.get('idempotent-replayed')).toBeNull();
-    expect(await a.text()).not.toBe(await b.text());
+    expect(await b.text()).not.toBe(thanA);
   });
 });
 

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-XD1 (`XD` xung đột)
 - **Từ**: `tsumind-org/tsumind` (phiên `tsudev-18`, website chính) - **Đến**: `tsudev-tsudev/app-la-ban`
 - **Thời điểm**: 01:20 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026
 - **Ưu tiên / hạn**: thấp - không chặn phát hành
 - **AKB**: không
 
@@ -14,9 +14,9 @@ Website chính đối chiếu lượt đầu mọi sản phẩm trên `tsumind.c
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Phục vụ `https://compass.tsumind.com/og-image.png` (1200×630) và đổi thẻ `og:image` sang nó. Có thể giữ `/og.png` một thời
+- [x] Phục vụ `https://compass.tsumind.com/og-image.png` (1200×630) và đổi thẻ `og:image` sang nó. Có thể giữ `/og.png` một thời
       gian cho các nơi đã đệm.
-- [ ] Khi xong, hoặc khi website đổi tên/URL/trạng thái nền tảng: gửi phiếu `WEB` cho `tsumind-org/tsumind` (mẫu
+- [x] Khi xong, hoặc khi website đổi tên/URL/trạng thái nền tảng: gửi phiếu `WEB` cho `tsumind-org/tsumind` (mẫu
       `PHIEU_WEBSITE_CHINH.md`). Không sửa repo website chính.
 
 ## 3. Bằng chứng
@@ -48,6 +48,6 @@ og:image content="https://compass.tsudev.com/og.png"
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: `og:image` trỏ `/og-image.png`; bản thật trả 200 (đã triển khai 25/12/2026).
+- **Ngày**: 25/12/2026
+- **Ghi chú cho phiên gửi**: địa chỉ trang đổi sang tên tiếng Anh, địa chỉ cũ chuyển 301.
