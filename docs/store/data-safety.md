@@ -8,7 +8,7 @@
 | Quyền | Dùng cho | Hỏi lúc |
 |---|---|---|
 | `INTERNET` | kiểm bản mới, tải ô bản đồ | - |
-| `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` | bắc thực (WMM), toạ độ, dẫn đường - chỉ xử lý TRÊN MÁY | khi dùng tính năng (chỉ khi đang mở app) |
+| `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` | bắc thực (WMM), toạ độ, dẫn đường - toạ độ chính xác chỉ xử lý TRÊN MÁY; bản đồ xem mục 3 | khi dùng tính năng (chỉ khi đang mở app) |
 | `CAMERA` | Camera AR: khung hình đi thẳng vào texture hiển thị, không đọc pixel / chụp / lưu / gửi | khi mở màn AR |
 | `ACCESS_NETWORK_STATE` | MapLibre: biết có mạng hay không (không đọc nội dung) | - (quyền thường) |
 | `ACCESS_WIFI_STATE` | MapLibre: trạng thái kết nối khi tải tile | - (quyền thường) |

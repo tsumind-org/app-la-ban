@@ -281,7 +281,7 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get locIntro =>
-      'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.';
+      'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chính xác chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.';
 
   @override
   String get locAllow => 'Cho phép vị trí';

@@ -537,7 +537,7 @@ abstract class LbL10n {
   /// Lời mời bật vị trí (trước khi hỏi quyền)
   ///
   /// In vi, this message translates to:
-  /// **'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.'**
+  /// **'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chính xác chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.'**
   String get locIntro;
 
   /// Nút xin quyền vị trí
