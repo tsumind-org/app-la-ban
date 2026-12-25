@@ -1,9 +1,10 @@
 import 'dart:io';
 
 import 'package:app_shell/src/bao_loi.dart';
+import 'package:app_shell/src/khoi_dong.dart';
 import 'package:core/core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:security_sdk/security_sdk.dart';
 import 'package:storage/storage.dart';
 
 void main() {
@@ -19,46 +20,77 @@ void main() {
   BaoCaoLoi bc(int i) => BaoCaoLoi(
     loai: 'dart',
     kieu: 'E$i',
-    thongDiep: 'm',
     nganXep: '#0',
     phienBan: '0.1.0',
     luc: i,
   );
 
-  test('hàng đợi sống qua lần mở lại tệp', () async {
-    await hang.them(bc(1));
-    await hang.them(bc(2));
-    final lai = HangBaoLoi(TepJson.mo('${tam.path}/bao_cao_loi.json'));
-    expect(lai.doc().map((b) => b.kieu), ['E1', 'E2']);
+  test('sự cố sống qua lần mở lại tệp, giữ tối đa $hangDoiToiDa', () async {
+    for (var i = 0; i < hangDoiToiDa + 2; i++) {
+      await hang.them(bc(i));
+    }
+    final lai = HangBaoLoi(TepJson.mo('${tam.path}/bao_cao_loi.json')).doc();
+    expect(lai, hasLength(hangDoiToiDa));
+    expect(lai.first.kieu, 'E2');
   });
 
-  test(
-    'gửi lô <= 10: 202 bỏ khỏi hàng, lỗi mạng / 503 giữ lại, 422 bỏ',
-    () async {
-      for (var i = 0; i < 12; i++) {
-        await hang.them(bc(i));
-      }
-      Map<String, Object?>? daGui;
-      Future<Result<PhanHoiKy>> tra(int st, Map<String, Object?> than) async {
-        daGui = than;
-        return Ok((status: st, duLieu: null, gioMayChu: null));
-      }
-
-      await guiBaoLoi(hang, (t) => tra(503, t));
-      expect(hang.doc(), hasLength(12));
-      expect((daGui!['suCo']! as List).length, loGuiToiDa);
-      await guiBaoLoi(hang, (_) async => const Err(Failure('mang')));
-      expect(hang.doc(), hasLength(12));
-      await guiBaoLoi(hang, (t) => tra(202, t));
-      expect(hang.doc().map((b) => b.kieu), ['E10', 'E11']);
-      await guiBaoLoi(hang, (t) => tra(422, t));
-      expect(hang.doc(), isEmpty);
-    },
-  );
-
-  test('xoaHet khi rút đồng ý', () async {
+  test('lỗi lặp lại không ghi đĩa lần nữa', () async {
     await hang.them(bc(1));
-    await hang.xoaHet();
-    expect(hang.doc(), isEmpty);
+    final tep = File('${tam.path}/bao_cao_loi.json')..deleteSync();
+    await hang.them(bc(1));
+    expect(tep.existsSync(), isFalse);
+  });
+
+  test('batLoi ghi lỗi Flutter vào tệp, vẫn gọi bộ xử lý gốc', () async {
+    final goc = FlutterError.onError;
+    final gocNen = PlatformDispatcher.instance.onError;
+    addTearDown(() {
+      FlutterError.onError = goc;
+      PlatformDispatcher.instance.onError = gocNen;
+    });
+    var goi = 0;
+    FlutterError.onError = (_) => goi++;
+    batLoi(hang, '0.1.0', dongHo: () => 7);
+    FlutterError.onError!(
+      FlutterErrorDetails(exception: StateError('tại 21.028712')),
+    );
+    await pumpEventQueue();
+    expect(goi, 1);
+    final b = hang.doc().single;
+    expect((b.loai, b.phienBan, b.luc), ('flutter', '0.1.0', 7));
+    expect(
+      b.toJson().toString(),
+      isNot(contains('21.02')),
+      reason: 'không giữ thông điệp',
+    );
+  });
+
+  group('xoaTepBanCu', () {
+    File tep(String ten) => File('${tam.path}/$ten');
+
+    test('xoá tệp của phần đã bỏ + khoá thiết bị, giữ tệp khác', () async {
+      const cu = [
+        'quyen_loi.json',
+        'dinh_danh.json',
+        'rasp.json',
+        'cau_hinh_tu_xa.json',
+      ];
+      for (final t in [...cu, 'cai_dat.json']) {
+        tep(t).writeAsStringSync('{}');
+      }
+      var khoa = 0;
+      await xoaTepBanCu(tam.path, xoaKhoa: () async => khoa++);
+      expect(khoa, 1);
+      for (final t in cu) {
+        expect(tep(t).existsSync(), isFalse, reason: t);
+      }
+      expect(tep('cai_dat.json').existsSync(), isTrue);
+    });
+
+    test('bản cài mới: không gọi Keystore', () async {
+      var khoa = 0;
+      await xoaTepBanCu(tam.path, xoaKhoa: () async => khoa++);
+      expect(khoa, 0);
+    });
   });
 }

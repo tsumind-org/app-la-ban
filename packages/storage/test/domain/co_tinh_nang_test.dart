@@ -13,15 +13,6 @@ void main() {
     expect(co.values, everyElement(isFalse));
   });
 
-  test('kill-switch từ xa thắng ghi đè cục bộ', () {
-    final co = tinhCo(
-      cucBo: {CoTinhNang.banDo: true, CoTinhNang.ar: true},
-      tatTuXa: {CoTinhNang.banDo},
-    );
-    expect(co[CoTinhNang.banDo], isFalse);
-    expect(co[CoTinhNang.ar], isTrue);
-  });
-
   test('ghi đè cục bộ tắt được', () {
     expect(tinhCo(cucBo: {CoTinhNang.ar: false})[CoTinhNang.ar], isFalse);
   });
@@ -33,15 +24,5 @@ void main() {
     expect(coTuJson({'ar': 'false', 'quangCao': true, 'banDo': false}), {
       CoTinhNang.banDo: false,
     });
-  });
-
-  test('tên cờ từ xa (kebab) -> cờ; tên lạ bỏ qua', () {
-    expect(coTuTenTuXa(['ban-do', 'chia-se', 'dong-bo', 'camera', 'banDo']), {
-      CoTinhNang.banDo,
-      CoTinhNang.chiaSe,
-      CoTinhNang.dongBo,
-    });
-    expect(coTuTenTuXa(['ar', 'quang-cao']), {CoTinhNang.ar});
-    expect(coTuTenTuXa(const []), isEmpty);
   });
 }

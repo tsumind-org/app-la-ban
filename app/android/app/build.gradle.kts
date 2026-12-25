@@ -53,7 +53,7 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
-            // --target-platform chỉ lọc libflutter/libapp; thư viện native của plugin (freeRASP libts.so ~13 MB nén mỗi ABI)
+            // --target-platform chỉ lọc libflutter/libapp; thư viện native của plugin (MapLibre, SQLCipher)
             // vẫn đủ 3 ABI. Flutter ghi đè ndk.abiFilters nên loại ABI thừa ở bước đóng gói.
             (project.findProperty("target-platform") as String?)?.let { tp ->
                 val abi = mapOf("android-arm" to "armeabi-v7a", "android-arm64" to "arm64-v8a", "android-x64" to "x86_64")

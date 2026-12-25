@@ -1,21 +1,17 @@
 name: security_sdk
-description: "Định danh cài đặt, attestation, tín hiệu môi trường, phản ứng theo mức rủi ro."
+description: "Chặn chế độ Nhà phát triển, mở trang của La bàn. Không gọi mạng."
 publish_to: none
 resolution: workspace
 environment:
   sdk: ^3.13.0
   flutter: ">=3.38.0"
 dependencies:
-  core:
-  crypto: ^3.0.6
   flutter:
     sdk: flutter
-  freerasp: ^8.2.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  storage:
-# Plugin nội bộ (QUYET_DINH Q32): khoá Keystore + Play Integrity. Chỉ Android (Q33) - App Attest ở I1.
+# Plugin nội bộ (QUYET_DINH Q32). Chỉ Android (Q33).
 flutter:
   plugin:
     platforms:

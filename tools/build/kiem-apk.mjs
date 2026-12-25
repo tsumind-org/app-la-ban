@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// Kiểm APK release (SEC-APP APP-02, APP-06): node tools/build/kiem-apk.mjs <tệp.apk>...
+// Kiểm APK release (SEC-APP APP-06, ADR-0004): node tools/build/kiem-apk.mjs <tệp.apk>...
 // Cần ANDROID_HOME (aapt2 trong build-tools mới nhất) + unzip. Lỗi -> mã thoát 1.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { kiemApk } from './kiem-apk-luat.mjs';
 
@@ -20,17 +19,9 @@ let tong = 0;
 for (const f of apk) {
   const xmltree = execFileSync(aapt2, ['dump', 'xmltree', '--file', 'AndroidManifest.xml', f], { encoding: 'utf8' });
   const tep = execFileSync('unzip', ['-Z1', f], { encoding: 'utf8' }).trim().split('\n');
-  const tam = mkdtempSync(join(tmpdir(), 'kiem-apk-'));
-  try {
-    const so = tep.filter((p) => p.endsWith('/libla_ban_kt.so'));
-    if (so.length) execFileSync('unzip', ['-q', '-o', f, ...so, '-d', tam]);
-    const thuVienKiemTra = so.map((p) => ({ ten: p, noiDung: readFileSync(join(tam, p)).toString('latin1') }));
-    const loi = kiemApk({ xmltree, tep, thuVienKiemTra });
-    for (const l of loi) console.error(`✗ ${f}: ${l}`);
-    if (!loi.length) console.log(`✓ ${f}: không debuggable, chỉ MainActivity exported, có ${so.length} bản libla_ban_kt.so sạch chuỗi`);
-    tong += loi.length;
-  } finally {
-    rmSync(tam, { recursive: true, force: true });
-  }
+  const loi = kiemApk({ xmltree, tep });
+  for (const l of loi) console.error(`✗ ${f}: ${l}`);
+  if (!loi.length) console.log(`✓ ${f}: không debuggable, chỉ MainActivity exported, không thư viện giám sát thiết bị`);
+  tong += loi.length;
 }
 process.exit(tong ? 1 : 0);

@@ -6,7 +6,7 @@
 //   node tools/cau-hinh/ky-cau-hinh.mjs ky --landing chat --admin chat [--ngay 90] [--kid web-1]   in gói đã ký
 //   node tools/cau-hinh/ky-cau-hinh.mjs dua-len --env staging|prod [mức như lệnh ky]   ký + ghi KV CAU_HINH khoá web-khien
 //
-// Remote Config của APP (S3, SEC-NET) - khoá riêng kid app-1, khoá công khai chép vào packages/network/lib/src/khoa_cau_hinh.dart:
+// Remote Config của APP (S3, SEC-NET) - chỉ bản app 0.1.0-beta.17 trở về trước còn đọc (ADR-0004), khoá riêng kid app-1:
 //   node tools/cau-hinh/ky-cau-hinh.mjs khoa --kid app-1
 //   node tools/cau-hinh/ky-cau-hinh.mjs ky-app [--toi-thieu 1] [--khuyen-nghi 1] [--tat ban-do,ar] [--pin p1,p2|mac-dinh]
 //        [--goc-them a.pem,b.pem] [--ngay 90] [--kid app-1]                              in gói đã ký

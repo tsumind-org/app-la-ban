@@ -2,11 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:app_shell/src/app.dart';
-import 'package:app_shell/src/cong_truc_tuyen.dart';
-import 'package:app_shell/src/dinh_danh.dart';
+import 'package:app_shell/src/bao_loi.dart';
 import 'package:app_shell/src/gioi_thieu.dart';
 import 'package:app_shell/src/rieng_tu.dart';
+import 'package:core/core.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,29 +38,7 @@ final class _NenTang implements NenTangDiem {
 }
 
 void main() {
-  group('CongTrucTuyen', () {
-    test('khiMo: đang mở chạy ngay, một lần', () {
-      var n = 0;
-      final c = CongTrucTuyen(mo: true)..khiMo(() => n++);
-      expect(n, 1);
-      c
-        ..value = false
-        ..value = true;
-      expect(n, 1);
-    });
-
-    test('khiMo: đóng -> chờ tới lần mở đầu, rồi thôi nghe', () {
-      var n = 0;
-      final c = CongTrucTuyen(mo: false)..khiMo(() => n++);
-      expect(n, 0);
-      c.value = true;
-      expect(n, 1);
-      c
-        ..value = false
-        ..value = true;
-      expect(n, 1);
-    });
-  });
+  setUpAll(napFontThat);
 
   test('diemXuat: thời điểm ISO 8601 UTC, đủ trường', () {
     final d = diemXuat((
@@ -111,16 +88,30 @@ void main() {
       );
       await kho.caiDat.ghi(caiDatDaXemJson());
       final nt = _NenTang();
+      final hang = HangBaoLoi(TepJson.mo('${tm.path}/bao_cao_loi.json'));
+      await hang.them(
+        const BaoCaoLoi(
+          loai: 'dart',
+          kieu: 'StateError',
+          nganXep: '#0',
+          phienBan: '0.1.0',
+          luc: 1,
+        ),
+      );
       var xoa = 0;
       final c = ProviderContainer(
         overrides: [
-          ...noiRiengTu(kho, nenTang: nt, xoaToanBo: () async => xoa++),
+          ...noiRiengTu(
+            kho,
+            baoLoi: hang,
+            nenTang: nt,
+            xoaToanBo: () async => xoa++,
+          ),
         ],
       );
       addTearDown(c.dispose);
       final hd = c.read(hanhDongRiengTuProvider);
       expect(await hd.demDiem!(), 1);
-      expect(hd.maThietBi, isNull, reason: 'chưa có dịch vụ định danh');
       expect(await hd.xuatDuLieu!(), isTrue);
       final (ten, mime, byte) = nt.tep.single;
       expect(ten, matches(RegExp(r'^la-ban-du-lieu-\d{8}\.json$')));
@@ -130,7 +121,12 @@ void main() {
       expect(j['phienBanApp'], isNotEmpty);
       expect((j['caiDat']! as Map)['daXemGioiThieu'], isTrue);
       expect((j['diem']! as List).single, containsPair('ten', 'Điểm A'));
-      expect(j.containsKey('maThietBi'), isFalse);
+      expect(await hd.xuatBaoLoi!(), isTrue);
+      final bl =
+          jsonDecode(utf8.decode(nt.tep.last.$3)) as Map<String, Object?>;
+      expect(nt.tep.last.$1, startsWith('la-ban-bao-loi-'));
+      expect((bl['suCo']! as List).single, containsPair('kieu', 'StateError'));
+      expect(bl.containsKey('viTri'), isFalse);
       await hd.xoaToanBo!();
       expect(xoa, 1);
 
@@ -139,74 +135,26 @@ void main() {
       final hd2 = c2.read(hanhDongRiengTuProvider);
       expect(hd2.demDiem, isNull);
       expect(hd2.xuatDuLieu, isNull);
+      expect(hd2.xuatBaoLoi, isNull);
       expect(hd2.xoaToanBo, isNull);
       expect(hd2.moLienKet, isNotNull);
       expect(hd2.moCaiDatHeThong, isNotNull);
-      expect(c2.read(dichVuDinhDanhProvider), isNull);
     });
   });
 
-  group('màn giới thiệu + cổng', () {
-    setUpAll(napFontThat);
-
-    testWidgets('chỉ dùng ngoại tuyến: vào app, cổng vẫn đóng; bật ở Quyền '
-        'riêng tư -> cổng mở ngay', (tester) async {
-      datManHinh(tester, manHinh12[3]);
-      datHeThong(tester, oChup.first);
-      final cong = CongTrucTuyen(mo: false);
-      await tester.pumpWidget(
-        appThu(
-          daXem: false,
-          them: [congTrucTuyenProvider.overrideWithValue(cong)],
-        ),
-      );
-      await tester.pump(const Duration(seconds: 2));
-      expect(find.byType(ManGioiThieu), findsOneWidget);
-      expect(find.text('Dữ liệu của bạn'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('ngoai-tuyen')));
-      await tester.pumpAndSettle();
-      expect(find.byType(ManGioiThieu), findsNothing);
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(cong.value, isFalse);
-
-      final c = ProviderScope.containerOf(
-        tester.element(find.byType(LaBanApp)),
-      );
-      expect(c.read(caiDatProvider).dongY!.trucTuyen, isFalse);
-      c.read(caiDatProvider.notifier).datDongY(trucTuyen: true);
-      await tester.pump();
-      expect(cong.value, isTrue);
-      c.read(caiDatProvider.notifier).datDongY(trucTuyen: false);
-      await tester.pump();
-      expect(cong.value, isFalse);
-    });
-
-    testWidgets('người dùng cũ chưa trả lời thông báo: hiện lại giới thiệu, '
-        'đồng ý -> mở cổng', (tester) async {
-      datManHinh(tester, manHinh12[3]);
-      datHeThong(tester, oChup.first);
-      final cong = CongTrucTuyen(mo: false);
-      await tester.pumpWidget(
-        appThu(
-          daXem: false,
-          them: [
-            caiDatProvider.overrideWith(_CaiDatCu.new),
-            congTrucTuyenProvider.overrideWithValue(cong),
-          ],
-        ),
-      );
-      await tester.pump(const Duration(seconds: 2));
-      expect(find.byType(ManGioiThieu), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('bat-dau')));
-      await tester.pumpAndSettle();
-      expect(find.byType(ManGioiThieu), findsNothing);
-      expect(cong.value, isTrue);
-    });
+  testWidgets('màn giới thiệu: một nút Bắt đầu, không hỏi gửi dữ liệu', (
+    tester,
+  ) async {
+    datManHinh(tester, manHinh12[3]);
+    datHeThong(tester, oChup.first);
+    await tester.pumpWidget(appThu(daXem: false));
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byType(ManGioiThieu), findsOneWidget);
+    expect(find.text('Dữ liệu của bạn'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ngoai-tuyen')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('bat-dau')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ManGioiThieu), findsNothing);
+    expect(find.byType(NavigationBar), findsOneWidget);
   });
-}
-
-/// Cài đặt của bản trước A8a: đã qua giới thiệu, chưa có `dongY`.
-class _CaiDatCu extends CaiDatNotifier {
-  @override
-  CaiDat build() => const CaiDat(daXemGioiThieu: true);
 }

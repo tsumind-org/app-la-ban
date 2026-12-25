@@ -49,7 +49,7 @@ final class DocViTri {
   final DateTime luc;
 
   /// Nền tảng đánh dấu vị trí giả (`Location.isMock`: nhà cung cấp thử / app
-  /// giả vị trí). Chỉ để báo tín hiệu `MOCK_LOCATION` - server quyết định.
+  /// giả vị trí). Chỉ ở tại máy, không gửi đi (ADR-0004).
   final bool gia;
 
   /// Độ cao trên elipxoit WGS84 (m) - `Location.getAltitude`.

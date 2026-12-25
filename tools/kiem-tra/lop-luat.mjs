@@ -8,7 +8,6 @@ export const TANG = {
   design_system: 1,
   i18n: 1,
   sensors: 1,
-  network: 1,
   storage: 1,
   security_sdk: 1,
   compass_feature: 2,

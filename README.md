@@ -1,10 +1,10 @@
 # La bàn (Smart Compass)
 
-App la bàn cho Android (Flutter) kèm nền tảng chống can thiệp và Admin SOC trên Cloudflare.
+App la bàn cho Android (Flutter). Dữ liệu chỉ ở thiết bị (`docs/adr/0004-bo-giam-sat-thiet-bi-du-lieu-chi-o-may.md`).
 Một sản phẩm của [TsuMIND](https://tsumind.com).
 
-**Hạng sản phẩm: B - app có kết nối** (bộ quy ước, `AUTH_AND_ACCOUNT.md` mục 1): người dùng không cần tài khoản, nhưng
-xác minh thiết bị và báo cáo sự cố cần máy chủ `compass-api.tsudev.com`. Admin SOC sau Cloudflare Access.
+App không có tài khoản, chỉ dùng mạng để kiểm bản mới và tải ô bản đồ. Máy chủ `compass-api.tsudev.com` và Admin SOC còn chạy cho
+bản 0.1.0-beta.17 trở về trước.
 
 Mã nguồn độc quyền - xem `LICENSE`.
 

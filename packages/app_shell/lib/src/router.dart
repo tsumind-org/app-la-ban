@@ -15,8 +15,7 @@ const duongDanGioiThieu = '/chao';
 /// Flutter chuyển phần đường dẫn cho router.
 const duongDanNhanDiem = '/w/:token';
 
-/// Đích chuyển hướng: chưa xem giới thiệu / chưa trả lời bản thông báo dữ
-/// liệu hiện hành -> [duongDanGioiThieu] (trừ link
+/// Đích chuyển hướng: chưa xem giới thiệu -> [duongDanGioiThieu] (trừ link
 /// chia sẻ điểm: xem được ngay, không mất link); đã xem mà còn ở màn đó ->
 /// tab đầu; còn lại giữ nguyên (null).
 @visibleForTesting
@@ -36,11 +35,9 @@ String? dichChuyenHuong({
 /// không tạo lại router nên không mất vị trí và state các tab.
 final routerProvider = Provider<GoRouter>((ref) {
   final tabs = ref.read(dsTabProvider);
-  final daXem = ValueNotifier<bool>(
-    !ref.read(caiDatProvider.select((c) => c.canGioiThieu)),
-  );
+  final daXem = ValueNotifier<bool>(ref.read(caiDatProvider).daXemGioiThieu);
   ref.listen(
-    caiDatProvider.select((c) => !c.canGioiThieu),
+    caiDatProvider.select((c) => c.daXemGioiThieu),
     (_, v) => daXem.value = v,
   );
   final router = GoRouter(

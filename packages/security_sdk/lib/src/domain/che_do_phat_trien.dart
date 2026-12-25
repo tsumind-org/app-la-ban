@@ -1,9 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// Trạng thái Developer options / gỡ lỗi của máy (S11, QUYET_DINH Q57).
-///
-/// App chỉ ĐỌC và BÁO (tham số `pt` của `/v1/status`, đã ký); Worker là nơi
-/// chặn API. Màn chặn ở app là trải nghiệm (hiện ngay, kể cả offline).
+/// Chỉ đọc và chặn tại máy, không gửi đi đâu (ADR-0004).
 @immutable
 final class TrangThaiPhatTrien {
   const new({this.devMode = false, this.adb = false, this.adbWifi = false});
@@ -24,9 +22,6 @@ final class TrangThaiPhatTrien {
   /// Bất kỳ công tắc nào đang bật.
   bool get bat => devMode || adb || adbWifi;
 
-  /// Giá trị `pt` gửi server.
-  String get thamSo => bat ? '1' : '0';
-
   @override
   bool operator ==(Object other) =>
       other is TrangThaiPhatTrien &&
@@ -38,19 +33,9 @@ final class TrangThaiPhatTrien {
   int get hashCode => Object.hash(devMode, adb, adbWifi);
 }
 
-/// Khoá kill-switch trong `tat` của Remote Config ký số (four-eyes ở SOC):
-/// có khoá này -> app không hiện màn chặn (sự cố / đợt duyệt store).
-const khoaTatChanPhatTrien = 'chanDevMode';
-
-/// App có hiện màn chặn không. [banProd]: chỉ bản prod chặn (dev / staging chỉ
-/// ghi nhận để thử trên máy thật qua ADB - Q57). [mayChuBao]: `/v1/status`
-/// gần nhất báo đang chặn. Không có miễn trừ theo thiết bị.
+/// App có hiện màn chặn không. [banProd]: chỉ bản prod chặn (dev / staging để
+/// thử trên máy thật qua ADB - Q57).
 bool canChanPhatTrien({
   required TrangThaiPhatTrien cucBo,
   required bool banProd,
-  required bool mayChuBao,
-  required Set<String> tatTuXa,
-}) {
-  if (!banProd || tatTuXa.contains(khoaTatChanPhatTrien)) return false;
-  return cucBo.bat || mayChuBao;
-}
+}) => banProd && cucBo.bat;

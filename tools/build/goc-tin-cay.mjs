@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// Sinh bộ CA gốc được GHIM cho kênh app (S3, SEC-NET): app chỉ tin các CA này khi gọi compass-api (neo tin cậy thay cho
-// kho CA hệ thống) và Remote Config chọn pin nào đang bật (xoay pin không cần bản mới). dart:io chỉ lộ chứng chỉ lá nên
-// ghim ở mức CA gốc - Cloudflare Universal SSL đổi khoá lá mỗi lần gia hạn.
+// Bộ CA gốc được GHIM cho compass-api: pin-set Android (app/android/app/src/main/res/xml/mang.xml) và danh sách pin
+// của máy chủ (tools/cau-hinh/goc-tin-cay.json). Từ ADR-0004 app chỉ còn tải ô bản đồ qua MapLibre nên không sinh tệp Dart.
 //
-//   node tools/build/goc-tin-cay.mjs           sinh packages/network/lib/src/du_lieu/goc_tin_cay.g.dart + tools/cau-hinh/goc-tin-cay.json
+//   node tools/build/goc-tin-cay.mjs           sinh tools/cau-hinh/goc-tin-cay.json
 //   node tools/build/goc-tin-cay.mjs --check   chỉ so (cổng)
 //
 // Nguồn PEM: tools/build/goc-tin-cay/*.pem chép từ gói ca-certificates 20260816 (Ubuntu); vân tay dưới đây lấy từ chính
@@ -40,29 +39,12 @@ export function napGoc() {
   });
 }
 
-export function sinhDart(ds) {
-  const muc = ds
-    .map((g) => `  (\n    ten: '${g.ten}',\n    pin: '${g.pin}',\n    het: '${g.het}',\n    pem: '''\n${g.pem}\n''',\n  ),`)
-    .join('\n');
-  return `// TỆP SINH - đừng sửa tay: node tools/build/goc-tin-cay.mjs
-// CA gốc được ghim cho compass-api (SEC-NET). Chỉ chứng chỉ CÔNG KHAI.
-
-/// CA gốc đóng gói sẵn: tên, pin SPKI SHA-256 (base64), hạn, PEM.
-const List<({String ten, String pin, String het, String pem})> gocTinCay = [
-${muc}
-];
-`;
-}
-
 function main() {
   const ds = napGoc();
-  const dart = sinhDart(ds);
   const json = `${JSON.stringify(ds.map(({ ten, pin, het }) => ({ ten, pin, het })), null, 2)}\n`;
-  const tepDart = join(GOC, 'packages/network/lib/src/du_lieu/goc_tin_cay.g.dart');
   const tepJson = join(GOC, 'tools/cau-hinh/goc-tin-cay.json');
   if (process.argv.includes('--check')) {
     const khac = [
-      [tepDart, dart],
       [tepJson, json],
     ].filter(([t, nd]) => {
       try {
@@ -81,7 +63,6 @@ function main() {
     }
     return;
   }
-  writeFileSync(tepDart, dart);
   writeFileSync(tepJson, json);
   for (const g of ds) console.log(`${g.ten.padEnd(14)} ${g.pin}  hết ${g.het}`);
 }

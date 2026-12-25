@@ -6,3 +6,6 @@ String _phienBan = '0.0.0+1';
 
 /// Đặt phiên bản (chỉ `dungApp` gọi).
 set phienBanApp(String v) => _phienBan = v;
+
+/// Tên phiên bản không kèm số build: `0.1.0-beta.4+4` -> `0.1.0-beta.4`.
+String tenPhienBan(String pb) => pb.split('+').first;

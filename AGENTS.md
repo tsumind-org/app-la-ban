@@ -8,13 +8,12 @@ project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `t
 
 ## Sản phẩm (tóm tắt - chi tiết ở kế hoạch)
 - App la bàn Flutter cho Android + iOS, song ngữ vi/en, giao diện đen tuyền + tím của hệ tsudev (Q68, mặc định Tối; logo kim cyan / coral riêng), bộ icon riêng.
-- Nền tảng bảo mật: Security SDK trong app (RASP + attestation + ký request) -> API Worker -> Threat Engine -> Admin SOC giám sát
-  thiết bị / IP, can thiệp thiết bị vi phạm. Web (landing + admin) có lớp khiên chống sao chép / DevTools + CSP nghiêm.
+- App không gửi dữ liệu người dùng, không giám sát thiết bị (ADR-0004); máy chủ giám sát còn chạy cho bản 0.1.0-beta.17 trở về trước. Web (landing + admin) có lớp khiên chống sao chép / DevTools + CSP nghiêm.
 - Phát hành Google Play + App Store; KHÔNG quảng cáo (Q69 - luật lớp + build-aab.sh chặn); KHÔNG bán gì, không lối góp tiền (ADR-0003).
 
 ## Stack (chốt ở QUYET_DINH.md - đổi phải ghi lại ở đó)
 - App: Flutter stable (ghim commit ở `.flutter-version`, SDK tại `~/tools/flutter`), Dart 3, Impeller, Riverpod, go_router, Drift + SQLCipher, dio, ARB i18n,
-  pub workspace (gốc repo). Native: Kotlin (+ NDK C++ cho kiểm tra bảo mật) / Swift.
+  pub workspace (gốc repo). Native: Kotlin / Swift.
 - Máy chủ: Cloudflare - Worker `la-ban-api` (Hono + zod, TypeScript) · D1 `la-ban-prod` (SIN) · Durable Objects (nonce, rate, realtime SOC)
   · KV (cấu hình ký số) · R2 (tile bản đồ, bản sao lưu, log bất biến) · Analytics Engine (chuỗi thời gian sự kiện).
 - Web: Pages `la-ban-landing` (Astro tĩnh, vi/en) · Pages `la-ban-admin` (Vite + React + TS SPA) sau Cloudflare Access.
@@ -24,9 +23,8 @@ project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `t
 ```
 app/                    La bàn miễn phí (không quảng cáo - Q69): chỉ main + Android (flavors dev/staging/prod) - vỏ app ở packages/app_shell (Q65)
 packages/               core · design_system · sensors · compass_feature · location_feature · waypoint_feature · map_feature
-                        ar_feature · settings_feature · security_sdk · network · storage · i18n
+                        ar_feature · settings_feature · security_sdk · storage · i18n
                         app_shell (vỏ app: entry, DI, router, theme - nhận CauHinhSanPham)
-native/                 android/ (Kotlin + cpp/) · ios/ (Swift) - mã nền tảng của plugin nội bộ
 workers/api/            Worker la-ban-api: src/ (routes, threat/, attest/, admin/) · migrations/ (D1, BẤT BIẾN) · wrangler.toml
 web/landing/            Astro - compass.tsudev.com
 web/admin/              Vite React - SOC dashboard

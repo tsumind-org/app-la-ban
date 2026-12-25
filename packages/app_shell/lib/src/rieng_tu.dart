@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:app_shell/src/dinh_danh.dart';
+import 'package:app_shell/src/bao_loi.dart';
 import 'package:app_shell/src/phien_ban.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -26,17 +26,17 @@ Map<String, Object?> diemXuat(DiemTho d) => {
 String _iso(int ms) =>
     DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true).toIso8601String();
 
-/// Nối màn Quyền riêng tư (settings_feature) với kho lưu trữ, định danh
-/// thiết bị, kênh nền tảng của tab Điểm (lưu tệp) và location_feature (mở cài
-/// đặt app). Điểm đọc thô qua `docDiemAnToan` - chạy cả ở chế độ an toàn.
+/// Nối màn Quyền riêng tư (settings_feature) với kho lưu trữ, sự cố đã ghi,
+/// kênh nền tảng của tab Điểm (lưu tệp) và location_feature (mở cài đặt app).
+/// Điểm đọc thô qua `docDiemAnToan` - chạy cả ở chế độ an toàn.
 List<Override> noiRiengTu(
   KhoLuuTru? kho, {
+  HangBaoLoi? baoLoi,
   NenTangDiem nenTang = const NenTangDiemKenh(),
   Future<void> Function() xoaToanBo = xoaToanBoDuLieuApp,
   Future<bool> Function(Uri) moLienKet = moTrangLaBan,
 }) => [
   hanhDongRiengTuProvider.overrideWith((ref) {
-    final dv = ref.watch(dichVuDinhDanhProvider);
     return HanhDongRiengTu(
       demDiem: kho == null
           ? null
@@ -52,7 +52,6 @@ List<Override> noiRiengTu(
                 tuyChonLaBan: kho.laBan.duLieu,
                 viTri: kho.viTri.duLieu,
                 diem: [for (final d in await kho.docDiemAnToan()) diemXuat(d)],
-                maThietBi: dv?.phien?.thietBiId,
               );
               final byte = utf8.encode(
                 const JsonEncoder.withIndent('  ').convert(goi),
@@ -64,7 +63,21 @@ List<Override> noiRiengTu(
               );
             },
       xoaToanBo: kho == null ? null : xoaToanBo,
-      maThietBi: dv == null ? null : () => dv.phien?.thietBiId,
+      xuatBaoLoi: baoLoi == null
+          ? null
+          : () async {
+              final luc = DateTime.now();
+              final goi = goiBaoLoiXuat(
+                phienBanApp: phienBanApp,
+                luc: luc,
+                suCo: [for (final b in baoLoi.doc()) b.toJson()],
+              );
+              return await nenTang.luuTep(
+                tenTepBaoLoi(luc),
+                'application/json',
+                utf8.encode(const JsonEncoder.withIndent('  ').convert(goi)),
+              );
+            },
       moLienKet: moLienKet,
       moCaiDatHeThong: () => ref.read(nguonViTriProvider).moCaiDatApp(),
     );

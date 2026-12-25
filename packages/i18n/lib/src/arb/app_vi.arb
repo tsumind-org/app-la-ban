@@ -1,725 +1,1737 @@
 {
   "@@locale": "vi",
   "appTitle": "La bàn",
-  "@appTitle": {"description": "Tên ứng dụng hiển thị trong app"},
+  "@appTitle": {
+    "description": "Tên ứng dụng hiển thị trong app"
+  },
   "logoLabel": "Logo La bàn",
-  "@logoLabel": {"description": "Nhãn trợ năng của logo"},
+  "@logoLabel": {
+    "description": "Nhãn trợ năng của logo"
+  },
   "tabCompass": "La bàn",
-  "@tabCompass": {"description": "Tab điều hướng: mặt la bàn"},
+  "@tabCompass": {
+    "description": "Tab điều hướng: mặt la bàn"
+  },
   "tabMap": "Bản đồ",
-  "@tabMap": {"description": "Tab điều hướng: bản đồ"},
+  "@tabMap": {
+    "description": "Tab điều hướng: bản đồ"
+  },
   "tabWaypoints": "Điểm",
-  "@tabWaypoints": {"description": "Tab điều hướng: điểm mốc đã lưu"},
+  "@tabWaypoints": {
+    "description": "Tab điều hướng: điểm mốc đã lưu"
+  },
   "tabSettings": "Cài đặt",
-  "@tabSettings": {"description": "Tab điều hướng: cài đặt"},
+  "@tabSettings": {
+    "description": "Tab điều hướng: cài đặt"
+  },
   "mapPlaceholder": "Bản đồ ngoại tuyến sẽ hiện ở đây.",
-  "@mapPlaceholder": {"description": "Nội dung tạm của tab Bản đồ"},
+  "@mapPlaceholder": {
+    "description": "Nội dung tạm của tab Bản đồ"
+  },
   "waypointsEmptyTitle": "Chưa có điểm nào",
-  "@waypointsEmptyTitle": {"description": "Tiêu đề khi danh sách điểm mốc trống"},
+  "@waypointsEmptyTitle": {
+    "description": "Tiêu đề khi danh sách điểm mốc trống"
+  },
   "waypointsEmptyBody": "Lưu vị trí hiện tại để tìm đường quay lại sau.",
-  "@waypointsEmptyBody": {"description": "Mô tả khi danh sách điểm mốc trống"},
+  "@waypointsEmptyBody": {
+    "description": "Mô tả khi danh sách điểm mốc trống"
+  },
   "settingsLanguage": "Ngôn ngữ",
-  "@settingsLanguage": {"description": "Mục cài đặt ngôn ngữ"},
+  "@settingsLanguage": {
+    "description": "Mục cài đặt ngôn ngữ"
+  },
   "settingsTheme": "Giao diện",
-  "@settingsTheme": {"description": "Mục cài đặt sáng / tối"},
+  "@settingsTheme": {
+    "description": "Mục cài đặt sáng / tối"
+  },
   "optionSystem": "Hệ thống",
-  "@optionSystem": {"description": "Lựa chọn theo cài đặt của hệ điều hành"},
+  "@optionSystem": {
+    "description": "Lựa chọn theo cài đặt của hệ điều hành"
+  },
   "languageVietnamese": "Tiếng Việt",
-  "@languageVietnamese": {"description": "Tên tiếng Việt - luôn viết bằng chính ngôn ngữ đó"},
+  "@languageVietnamese": {
+    "description": "Tên tiếng Việt - luôn viết bằng chính ngôn ngữ đó"
+  },
   "languageEnglish": "English",
-  "@languageEnglish": {"description": "Tên tiếng Anh - luôn viết bằng chính ngôn ngữ đó"},
+  "@languageEnglish": {
+    "description": "Tên tiếng Anh - luôn viết bằng chính ngôn ngữ đó"
+  },
   "themeLight": "Sáng",
-  "@themeLight": {"description": "Giao diện sáng"},
+  "@themeLight": {
+    "description": "Giao diện sáng"
+  },
   "themeDark": "Tối",
-  "@themeDark": {"description": "Giao diện tối"},
+  "@themeDark": {
+    "description": "Giao diện tối"
+  },
   "settingsLicenses": "Giấy phép mã nguồn mở",
-  "@settingsLicenses": {"description": "Mở danh sách giấy phép phần mềm / font"},
+  "@settingsLicenses": {
+    "description": "Mở danh sách giấy phép phần mềm / font"
+  },
   "settingsVersion": "Phiên bản {version}",
-  "@settingsVersion": {"description": "Dòng phiên bản ứng dụng", "placeholders": {"version": {"type": "String", "example": "0.1.0"}}},
+  "@settingsVersion": {
+    "description": "Dòng phiên bản ứng dụng",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.1.0"
+      }
+    }
+  },
   "onboardingTitle": "Chào mừng đến với La bàn",
-  "@onboardingTitle": {"description": "Tiêu đề màn giới thiệu lần đầu"},
+  "@onboardingTitle": {
+    "description": "Tiêu đề màn giới thiệu lần đầu"
+  },
   "onboardingBody": "La bàn chính xác, dùng được khi không có mạng và giữ dữ liệu của bạn trên máy.",
-  "@onboardingBody": {"description": "Mô tả màn giới thiệu lần đầu"},
+  "@onboardingBody": {
+    "description": "Mô tả màn giới thiệu lần đầu"
+  },
   "onboardingStart": "Bắt đầu",
-  "@onboardingStart": {"description": "Nút đóng màn giới thiệu"},
+  "@onboardingStart": {
+    "description": "Nút đóng màn giới thiệu"
+  },
   "safeModeTitle": "Chế độ an toàn",
-  "@safeModeTitle": {"description": "Tiêu đề băng báo chế độ an toàn"},
+  "@safeModeTitle": {
+    "description": "Tiêu đề băng báo chế độ an toàn"
+  },
   "safeModeCrash": "Ứng dụng gặp lỗi nhiều lần nên đã tạm tắt các tính năng mới. La bàn vẫn hoạt động bình thường.",
-  "@safeModeCrash": {"description": "Lý do: crash liên tiếp"},
+  "@safeModeCrash": {
+    "description": "Lý do: crash liên tiếp"
+  },
   "safeModeStorage": "Chưa mở được dữ liệu đã lưu. Dữ liệu cũ vẫn được giữ nguyên, la bàn vẫn hoạt động.",
-  "@safeModeStorage": {"description": "Lý do: lỗi CSDL / migration"},
+  "@safeModeStorage": {
+    "description": "Lý do: lỗi CSDL / migration"
+  },
   "safeModeNewer": "Dữ liệu được tạo bởi phiên bản mới hơn. Hãy cập nhật ứng dụng để dùng lại.",
-  "@safeModeNewer": {"description": "Lý do: CSDL của bản app mới hơn"},
+  "@safeModeNewer": {
+    "description": "Lý do: CSDL của bản app mới hơn"
+  },
   "safeModeRetry": "Thử chế độ thường",
-  "@safeModeRetry": {"description": "Nút thoát chế độ an toàn"},
+  "@safeModeRetry": {
+    "description": "Nút thoát chế độ an toàn"
+  },
   "safeModeRetryDone": "Mở lại ứng dụng để áp dụng.",
-  "@safeModeRetryDone": {"description": "Thông báo sau khi bấm thoát chế độ an toàn"},
+  "@safeModeRetryDone": {
+    "description": "Thông báo sau khi bấm thoát chế độ an toàn"
+  },
   "featurePaused": "Tính năng này đang tạm tắt.",
-  "@featurePaused": {"description": "Màn hình thay thế khi cờ tính năng tắt"},
+  "@featurePaused": {
+    "description": "Màn hình thay thế khi cờ tính năng tắt"
+  },
   "compassStarting": "Đang khởi động cảm biến...",
-  "@compassStarting": {"description": "Trạng thái chờ luồng cảm biến đầu tiên"},
+  "@compassStarting": {
+    "description": "Trạng thái chờ luồng cảm biến đầu tiên"
+  },
   "compassNoSensor": "Thiết bị này không có cảm biến la bàn (từ kế).",
-  "@compassNoSensor": {"description": "Máy không có cảm biến từ trường"},
+  "@compassNoSensor": {
+    "description": "Máy không có cảm biến từ trường"
+  },
   "compassError": "Không đọc được cảm biến. Hãy mở lại ứng dụng.",
-  "@compassError": {"description": "Lỗi luồng cảm biến khác"},
+  "@compassError": {
+    "description": "Lỗi luồng cảm biến khác"
+  },
   "compassDegrees": "{value}°",
-  "@compassDegrees": {"description": "Số độ của hướng (đã làm tròn)", "placeholders": {"value": {"type": "int", "example": "127"}}},
+  "@compassDegrees": {
+    "description": "Số độ của hướng (đã làm tròn)",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "127"
+      }
+    }
+  },
   "compassMagneticNorth": "Theo bắc từ",
-  "@compassMagneticNorth": {"description": "Chú thích: hướng đang tính theo bắc từ"},
+  "@compassMagneticNorth": {
+    "description": "Chú thích: hướng đang tính theo bắc từ"
+  },
   "compassHeadingSemantics": "Hướng {value} độ, {direction}",
-  "@compassHeadingSemantics": {"description": "Nhãn trình đọc màn hình cho hướng", "placeholders": {"value": {"type": "int", "example": "127"}, "direction": {"type": "String", "example": "Đông Nam"}}},
+  "@compassHeadingSemantics": {
+    "description": "Nhãn trình đọc màn hình cho hướng",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "127"
+      },
+      "direction": {
+        "type": "String",
+        "example": "Đông Nam"
+      }
+    }
+  },
   "compassTilt": "Ngóc {pitch}° · Nghiêng {roll}°",
-  "@compassTilt": {"description": "Góc ngóc / nghiêng của máy", "placeholders": {"pitch": {"type": "int", "example": "3"}, "roll": {"type": "int", "example": "-2"}}},
+  "@compassTilt": {
+    "description": "Góc ngóc / nghiêng của máy",
+    "placeholders": {
+      "pitch": {
+        "type": "int",
+        "example": "3"
+      },
+      "roll": {
+        "type": "int",
+        "example": "-2"
+      }
+    }
+  },
   "compassAccuracy": "Độ tin cậy: {level}",
-  "@compassAccuracy": {"description": "Mức tin cậy hướng", "placeholders": {"level": {"type": "String", "example": "Cao"}}},
+  "@compassAccuracy": {
+    "description": "Mức tin cậy hướng",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "Cao"
+      }
+    }
+  },
   "accuracyHigh": "Cao",
-  "@accuracyHigh": {"description": "Mức tin cậy cao"},
+  "@accuracyHigh": {
+    "description": "Mức tin cậy cao"
+  },
   "accuracyMedium": "Trung bình",
-  "@accuracyMedium": {"description": "Mức tin cậy trung bình"},
+  "@accuracyMedium": {
+    "description": "Mức tin cậy trung bình"
+  },
   "accuracyLow": "Thấp",
-  "@accuracyLow": {"description": "Mức tin cậy thấp"},
+  "@accuracyLow": {
+    "description": "Mức tin cậy thấp"
+  },
   "compassInterference": "Nhiễu từ: tránh xa nam châm, loa, ốp lưng có nam châm hoặc vật kim loại lớn.",
-  "@compassInterference": {"description": "Cảnh báo nhiễu từ"},
+  "@compassInterference": {
+    "description": "Cảnh báo nhiễu từ"
+  },
   "compassCalibrate": "Độ chính xác thấp: cầm máy vẽ hình số 8 trong không khí vài lần.",
-  "@compassCalibrate": {"description": "Hướng dẫn hiệu chuẩn hình số 8"},
+  "@compassCalibrate": {
+    "description": "Hướng dẫn hiệu chuẩn hình số 8"
+  },
   "dirShortN": "B",
-  "@dirShortN": {"description": "Ký hiệu hướng Bắc"},
+  "@dirShortN": {
+    "description": "Ký hiệu hướng Bắc"
+  },
   "dirLongN": "Bắc",
-  "@dirLongN": {"description": "Tên đầy đủ hướng Bắc"},
+  "@dirLongN": {
+    "description": "Tên đầy đủ hướng Bắc"
+  },
   "dirShortNE": "ĐB",
-  "@dirShortNE": {"description": "Ký hiệu hướng Đông Bắc"},
+  "@dirShortNE": {
+    "description": "Ký hiệu hướng Đông Bắc"
+  },
   "dirLongNE": "Đông Bắc",
-  "@dirLongNE": {"description": "Tên đầy đủ hướng Đông Bắc"},
+  "@dirLongNE": {
+    "description": "Tên đầy đủ hướng Đông Bắc"
+  },
   "dirShortE": "Đ",
-  "@dirShortE": {"description": "Ký hiệu hướng Đông"},
+  "@dirShortE": {
+    "description": "Ký hiệu hướng Đông"
+  },
   "dirLongE": "Đông",
-  "@dirLongE": {"description": "Tên đầy đủ hướng Đông"},
+  "@dirLongE": {
+    "description": "Tên đầy đủ hướng Đông"
+  },
   "dirShortSE": "ĐN",
-  "@dirShortSE": {"description": "Ký hiệu hướng Đông Nam"},
+  "@dirShortSE": {
+    "description": "Ký hiệu hướng Đông Nam"
+  },
   "dirLongSE": "Đông Nam",
-  "@dirLongSE": {"description": "Tên đầy đủ hướng Đông Nam"},
+  "@dirLongSE": {
+    "description": "Tên đầy đủ hướng Đông Nam"
+  },
   "dirShortS": "N",
-  "@dirShortS": {"description": "Ký hiệu hướng Nam"},
+  "@dirShortS": {
+    "description": "Ký hiệu hướng Nam"
+  },
   "dirLongS": "Nam",
-  "@dirLongS": {"description": "Tên đầy đủ hướng Nam"},
+  "@dirLongS": {
+    "description": "Tên đầy đủ hướng Nam"
+  },
   "dirShortSW": "TN",
-  "@dirShortSW": {"description": "Ký hiệu hướng Tây Nam"},
+  "@dirShortSW": {
+    "description": "Ký hiệu hướng Tây Nam"
+  },
   "dirLongSW": "Tây Nam",
-  "@dirLongSW": {"description": "Tên đầy đủ hướng Tây Nam"},
+  "@dirLongSW": {
+    "description": "Tên đầy đủ hướng Tây Nam"
+  },
   "dirShortW": "T",
-  "@dirShortW": {"description": "Ký hiệu hướng Tây"},
+  "@dirShortW": {
+    "description": "Ký hiệu hướng Tây"
+  },
   "dirLongW": "Tây",
-  "@dirLongW": {"description": "Tên đầy đủ hướng Tây"},
+  "@dirLongW": {
+    "description": "Tên đầy đủ hướng Tây"
+  },
   "dirShortNW": "TB",
-  "@dirShortNW": {"description": "Ký hiệu hướng Tây Bắc"},
+  "@dirShortNW": {
+    "description": "Ký hiệu hướng Tây Bắc"
+  },
   "dirLongNW": "Tây Bắc",
-  "@dirLongNW": {"description": "Tên đầy đủ hướng Tây Bắc"},
+  "@dirLongNW": {
+    "description": "Tên đầy đủ hướng Tây Bắc"
+  },
   "compassHeadingPrecise": "{value}°",
-  "@compassHeadingPrecise": {"description": "Số độ của hướng, 1 chữ số thập phân", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "127.4"}}},
+  "@compassHeadingPrecise": {
+    "description": "Số độ của hướng, 1 chữ số thập phân",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "127.4"
+      }
+    }
+  },
   "compassTrueNorth": "Theo bắc thực",
-  "@compassTrueNorth": {"description": "Chú thích: hướng đang tính theo bắc thực (địa lý)"},
+  "@compassTrueNorth": {
+    "description": "Chú thích: hướng đang tính theo bắc thực (địa lý)"
+  },
   "compassDeclination": "Độ lệch từ {value}° {side}",
-  "@compassDeclination": {"description": "Độ lệch từ WMM tại vị trí hiện tại; side = Đông / Tây", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "0.8"}, "side": {"type": "String", "example": "Tây"}}},
+  "@compassDeclination": {
+    "description": "Độ lệch từ WMM tại vị trí hiện tại; side = Đông / Tây",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "0.8"
+      },
+      "side": {
+        "type": "String",
+        "example": "Tây"
+      }
+    }
+  },
   "compassNeedLocation": "Chưa có vị trí nên đang theo bắc từ. Bắc thực cần vị trí để tính độ lệch từ.",
-  "@compassNeedLocation": {"description": "Người dùng chọn bắc thực nhưng app chưa có vị trí"},
+  "@compassNeedLocation": {
+    "description": "Người dùng chọn bắc thực nhưng app chưa có vị trí"
+  },
   "compassModelExpired": "Mô hình từ trường đã hết hạn, độ lệch có thể kém chính xác. Hãy cập nhật ứng dụng.",
-  "@compassModelExpired": {"description": "WMM quá hạn hiệu lực"},
+  "@compassModelExpired": {
+    "description": "WMM quá hạn hiệu lực"
+  },
   "compassFieldStrength": "Từ trường {value} µT",
-  "@compassFieldStrength": {"description": "Cường độ từ trường đo được", "placeholders": {"value": {"type": "int", "example": "45"}}},
+  "@compassFieldStrength": {
+    "description": "Cường độ từ trường đo được",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "45"
+      }
+    }
+  },
   "compassCameraMode": "Theo hướng camera sau",
-  "@compassCameraMode": {"description": "Máy dựng đứng: hướng tính theo camera sau"},
+  "@compassCameraMode": {
+    "description": "Máy dựng đứng: hướng tính theo camera sau"
+  },
   "compassOptions": "Tuỳ chọn la bàn",
-  "@compassOptions": {"description": "Nút / tiêu đề bảng tuỳ chọn la bàn"},
+  "@compassOptions": {
+    "description": "Nút / tiêu đề bảng tuỳ chọn la bàn"
+  },
   "compassOptionTrueNorth": "Bắc thực",
-  "@compassOptionTrueNorth": {"description": "Công tắc: dùng bắc thực"},
+  "@compassOptionTrueNorth": {
+    "description": "Công tắc: dùng bắc thực"
+  },
   "compassOptionTrueNorthHint": "Cộng độ lệch từ theo mô hình WMM2025, tính ngoại tuyến.",
-  "@compassOptionTrueNorthHint": {"description": "Mô tả công tắc bắc thực"},
+  "@compassOptionTrueNorthHint": {
+    "description": "Mô tả công tắc bắc thực"
+  },
   "compassOptionHaptic": "Rung khi qua hướng chính",
-  "@compassOptionHaptic": {"description": "Công tắc: rung nhẹ khi qua 8 hướng"},
+  "@compassOptionHaptic": {
+    "description": "Công tắc: rung nhẹ khi qua 8 hướng"
+  },
   "compassOptionHapticHint": "Rung nhẹ mỗi khi kim đi qua một trong 8 hướng.",
-  "@compassOptionHapticHint": {"description": "Mô tả công tắc rung"},
+  "@compassOptionHapticHint": {
+    "description": "Mô tả công tắc rung"
+  },
   "compassCalibrateAction": "Hiệu chuẩn",
-  "@compassCalibrateAction": {"description": "Nút mở màn hiệu chuẩn"},
+  "@compassCalibrateAction": {
+    "description": "Nút mở màn hiệu chuẩn"
+  },
   "calibTitle": "Hiệu chuẩn la bàn",
-  "@calibTitle": {"description": "Tiêu đề màn hiệu chuẩn"},
+  "@calibTitle": {
+    "description": "Tiêu đề màn hiệu chuẩn"
+  },
   "calibInstruction": "Cầm chắc máy, xoay cổ tay vẽ hình số 8 trong không khí. Lần lượt nghiêng máy lên, xuống, sang trái, sang phải.",
-  "@calibInstruction": {"description": "Hướng dẫn hiệu chuẩn hình số 8"},
+  "@calibInstruction": {
+    "description": "Hướng dẫn hiệu chuẩn hình số 8"
+  },
   "calibTip": "Đứng xa nam châm, loa, sạc không dây, ốp lưng có nam châm và vật kim loại lớn.",
-  "@calibTip": {"description": "Mẹo khi hiệu chuẩn"},
+  "@calibTip": {
+    "description": "Mẹo khi hiệu chuẩn"
+  },
   "calibProgress": "Đã quét {percent}%",
-  "@calibProgress": {"description": "Tiến độ hiệu chuẩn", "placeholders": {"percent": {"type": "int", "example": "60"}}},
+  "@calibProgress": {
+    "description": "Tiến độ hiệu chuẩn",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "60"
+      }
+    }
+  },
   "calibDone": "Hiệu chuẩn xong. Độ tin cậy: {level}.",
-  "@calibDone": {"description": "Kết quả hiệu chuẩn", "placeholders": {"level": {"type": "String", "example": "Cao"}}},
+  "@calibDone": {
+    "description": "Kết quả hiệu chuẩn",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "Cao"
+      }
+    }
+  },
   "calibFinish": "Xong",
-  "@calibFinish": {"description": "Nút đóng màn hiệu chuẩn"},
+  "@calibFinish": {
+    "description": "Nút đóng màn hiệu chuẩn"
+  },
   "locTitle": "Vị trí & thông số",
-  "@locTitle": {"description": "Tiêu đề màn vị trí / telemetry"},
+  "@locTitle": {
+    "description": "Tiêu đề màn vị trí / telemetry"
+  },
   "locIntro": "Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Vị trí chỉ dùng trên máy, không gửi đi.",
-  "@locIntro": {"description": "Lời mời bật vị trí (trước khi hỏi quyền)"},
+  "@locIntro": {
+    "description": "Lời mời bật vị trí (trước khi hỏi quyền)"
+  },
   "locAllow": "Cho phép vị trí",
-  "@locAllow": {"description": "Nút xin quyền vị trí"},
+  "@locAllow": {
+    "description": "Nút xin quyền vị trí"
+  },
   "locDeniedForever": "Quyền vị trí đã bị tắt. Bật lại trong Cài đặt của ứng dụng.",
-  "@locDeniedForever": {"description": "Quyền bị từ chối hẳn"},
+  "@locDeniedForever": {
+    "description": "Quyền bị từ chối hẳn"
+  },
   "locOpenSettings": "Mở cài đặt",
-  "@locOpenSettings": {"description": "Nút mở cài đặt app / vị trí"},
+  "@locOpenSettings": {
+    "description": "Nút mở cài đặt app / vị trí"
+  },
   "locServiceOff": "Dịch vụ vị trí của máy đang tắt.",
-  "@locServiceOff": {"description": "Dịch vụ vị trí tắt"},
+  "@locServiceOff": {
+    "description": "Dịch vụ vị trí tắt"
+  },
   "locSearching": "Đang tìm vị trí...",
-  "@locSearching": {"description": "Chờ lần đọc vị trí đầu"},
+  "@locSearching": {
+    "description": "Chờ lần đọc vị trí đầu"
+  },
   "locApproximate": "Đang dùng vị trí xấp xỉ",
-  "@locApproximate": {"description": "Chỉ có quyền vị trí xấp xỉ"},
+  "@locApproximate": {
+    "description": "Chỉ có quyền vị trí xấp xỉ"
+  },
   "locDetails": "Chi tiết",
-  "@locDetails": {"description": "Nút mở màn chi tiết vị trí"},
+  "@locDetails": {
+    "description": "Nút mở màn chi tiết vị trí"
+  },
   "locCopied": "Đã chép toạ độ",
-  "@locCopied": {"description": "Thông báo đã chép"},
+  "@locCopied": {
+    "description": "Thông báo đã chép"
+  },
   "locCopy": "Chép",
-  "@locCopy": {"description": "Nút chép toạ độ"},
+  "@locCopy": {
+    "description": "Nút chép toạ độ"
+  },
   "locCycleFormat": "Đổi định dạng toạ độ",
-  "@locCycleFormat": {"description": "Gợi ý chạm để đổi định dạng"},
+  "@locCycleFormat": {
+    "description": "Gợi ý chạm để đổi định dạng"
+  },
   "locAccuracy": "±{value} m",
-  "@locAccuracy": {"description": "Sai số ngang (m)", "placeholders": {"value": {"type": "int", "example": "5"}}},
+  "@locAccuracy": {
+    "description": "Sai số ngang (m)",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "locAltitude": "Cao {value} m",
-  "@locAltitude": {"description": "Độ cao ngắn gọn trên thẻ", "placeholders": {"value": {"type": "int", "example": "25"}}},
+  "@locAltitude": {
+    "description": "Độ cao ngắn gọn trên thẻ",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "locOutsideVn": "Ngoài lãnh thổ Việt Nam",
-  "@locOutsideVn": {"description": "Không tra được địa giới VN"},
+  "@locOutsideVn": {
+    "description": "Không tra được địa giới VN"
+  },
   "locOsmCredit": "Địa giới © OpenStreetMap contributors (ODbL)",
-  "@locOsmCredit": {"description": "Ghi công dữ liệu OSM"},
+  "@locOsmCredit": {
+    "description": "Ghi công dữ liệu OSM"
+  },
   "locSectionCoords": "Toạ độ",
-  "@locSectionCoords": {"description": "Mục toạ độ"},
+  "@locSectionCoords": {
+    "description": "Mục toạ độ"
+  },
   "locSectionPlace": "Địa giới hành chính",
-  "@locSectionPlace": {"description": "Mục địa giới"},
+  "@locSectionPlace": {
+    "description": "Mục địa giới"
+  },
   "locSectionAltitude": "Độ cao",
-  "@locSectionAltitude": {"description": "Mục độ cao"},
+  "@locSectionAltitude": {
+    "description": "Mục độ cao"
+  },
   "locSectionMotion": "Di chuyển",
-  "@locSectionMotion": {"description": "Mục tốc độ / hướng đi"},
+  "@locSectionMotion": {
+    "description": "Mục tốc độ / hướng đi"
+  },
   "locSectionField": "Từ trường",
-  "@locSectionField": {"description": "Mục từ trường"},
+  "@locSectionField": {
+    "description": "Mục từ trường"
+  },
   "locSectionLevel": "Thước thuỷ",
-  "@locSectionLevel": {"description": "Mục thước thuỷ"},
+  "@locSectionLevel": {
+    "description": "Mục thước thuỷ"
+  },
   "locSectionSun": "Mặt trời",
-  "@locSectionSun": {"description": "Mục mặt trời"},
+  "@locSectionSun": {
+    "description": "Mục mặt trời"
+  },
   "locSectionMoon": "Mặt trăng",
-  "@locSectionMoon": {"description": "Mục mặt trăng"},
+  "@locSectionMoon": {
+    "description": "Mục mặt trăng"
+  },
   "locFormatDd": "Độ thập phân",
-  "@locFormatDd": {"description": "Tên định dạng DD"},
+  "@locFormatDd": {
+    "description": "Tên định dạng DD"
+  },
   "locFormatDms": "Độ phút giây",
-  "@locFormatDms": {"description": "Tên định dạng DMS"},
+  "@locFormatDms": {
+    "description": "Tên định dạng DMS"
+  },
   "locFormatUtm": "UTM",
-  "@locFormatUtm": {"description": "Tên định dạng UTM"},
+  "@locFormatUtm": {
+    "description": "Tên định dạng UTM"
+  },
   "locFormatMgrs": "MGRS",
-  "@locFormatMgrs": {"description": "Tên định dạng MGRS"},
+  "@locFormatMgrs": {
+    "description": "Tên định dạng MGRS"
+  },
   "locNotAvailable": "Không có",
-  "@locNotAvailable": {"description": "Giá trị không có"},
+  "@locNotAvailable": {
+    "description": "Giá trị không có"
+  },
   "locHorizontalAccuracy": "Sai số ngang",
-  "@locHorizontalAccuracy": {"description": "Nhãn sai số ngang"},
+  "@locHorizontalAccuracy": {
+    "description": "Nhãn sai số ngang"
+  },
   "locAltGps": "GPS (trên mực biển)",
-  "@locAltGps": {"description": "Nhãn độ cao GPS"},
+  "@locAltGps": {
+    "description": "Nhãn độ cao GPS"
+  },
   "locAltBaro": "Khí áp kế",
-  "@locAltBaro": {"description": "Nhãn độ cao khí áp"},
+  "@locAltBaro": {
+    "description": "Nhãn độ cao khí áp"
+  },
   "locBaroCalibrated": "đã hiệu chỉnh theo GPS",
-  "@locBaroCalibrated": {"description": "Ghi chú khí áp đã hiệu chỉnh"},
+  "@locBaroCalibrated": {
+    "description": "Ghi chú khí áp đã hiệu chỉnh"
+  },
   "locBaroStandard": "theo áp suất chuẩn 1013 hPa",
-  "@locBaroStandard": {"description": "Ghi chú khí áp chưa hiệu chỉnh"},
+  "@locBaroStandard": {
+    "description": "Ghi chú khí áp chưa hiệu chỉnh"
+  },
   "locPressure": "Áp suất",
-  "@locPressure": {"description": "Nhãn áp suất"},
+  "@locPressure": {
+    "description": "Nhãn áp suất"
+  },
   "locMeters": "{value} m",
-  "@locMeters": {"description": "Giá trị mét", "placeholders": {"value": {"type": "int", "example": "25"}}},
+  "@locMeters": {
+    "description": "Giá trị mét",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "locMetersPm": "{value} m ±{acc} m",
-  "@locMetersPm": {"description": "Mét kèm sai số", "placeholders": {"value": {"type": "int", "example": "25"}, "acc": {"type": "int", "example": "8"}}},
+  "@locMetersPm": {
+    "description": "Mét kèm sai số",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "25"
+      },
+      "acc": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "locHpa": "{value} hPa",
-  "@locHpa": {"description": "Áp suất hPa", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "1008.4"}}},
+  "@locHpa": {
+    "description": "Áp suất hPa",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "1008.4"
+      }
+    }
+  },
   "locSpeed": "Tốc độ",
-  "@locSpeed": {"description": "Nhãn tốc độ"},
+  "@locSpeed": {
+    "description": "Nhãn tốc độ"
+  },
   "locKmh": "{value} km/h",
-  "@locKmh": {"description": "Tốc độ km/h", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "4.5"}}},
+  "@locKmh": {
+    "description": "Tốc độ km/h",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "4.5"
+      }
+    }
+  },
   "locCourse": "Hướng đi",
-  "@locCourse": {"description": "Nhãn hướng di chuyển"},
+  "@locCourse": {
+    "description": "Nhãn hướng di chuyển"
+  },
   "locDegrees": "{value}°",
-  "@locDegrees": {"description": "Góc nguyên", "placeholders": {"value": {"type": "int", "example": "90"}}},
+  "@locDegrees": {
+    "description": "Góc nguyên",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "90"
+      }
+    }
+  },
   "locFieldMeasured": "Đo được",
-  "@locFieldMeasured": {"description": "Nhãn từ trường đo"},
+  "@locFieldMeasured": {
+    "description": "Nhãn từ trường đo"
+  },
   "locFieldModel": "Mô hình WMM",
-  "@locFieldModel": {"description": "Nhãn từ trường mô hình"},
+  "@locFieldModel": {
+    "description": "Nhãn từ trường mô hình"
+  },
   "locMicroTesla": "{value} µT",
-  "@locMicroTesla": {"description": "Giá trị µT", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "45.2"}}},
+  "@locMicroTesla": {
+    "description": "Giá trị µT",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "45.2"
+      }
+    }
+  },
   "locFieldDeviation": "Lệch {value}%",
-  "@locFieldDeviation": {"description": "Lệch so với mô hình", "placeholders": {"value": {"type": "int", "example": "12"}}},
+  "@locFieldDeviation": {
+    "description": "Lệch so với mô hình",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
   "locFieldAbnormal": "Từ trường bất thường (bình thường 25-65 µT): có thể có nam châm hoặc kim loại gần máy.",
-  "@locFieldAbnormal": {"description": "Cảnh báo µT ngoài dải"},
+  "@locFieldAbnormal": {
+    "description": "Cảnh báo µT ngoài dải"
+  },
   "locLevelTilt": "Nghiêng {value}°",
-  "@locLevelTilt": {"description": "Góc nghiêng thước thuỷ", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "1.2"}}},
+  "@locLevelTilt": {
+    "description": "Góc nghiêng thước thuỷ",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "1.2"
+      }
+    }
+  },
   "locLevelOk": "Cân bằng",
-  "@locLevelOk": {"description": "Thước thuỷ đã cân bằng"},
+  "@locLevelOk": {
+    "description": "Thước thuỷ đã cân bằng"
+  },
   "locLevelHint": "Đặt máy nằm trên mặt cần đo.",
-  "@locLevelHint": {"description": "Gợi ý dùng thước thuỷ"},
+  "@locLevelHint": {
+    "description": "Gợi ý dùng thước thuỷ"
+  },
   "locRise": "Mọc",
-  "@locRise": {"description": "Giờ mọc"},
+  "@locRise": {
+    "description": "Giờ mọc"
+  },
   "locSet": "Lặn",
-  "@locSet": {"description": "Giờ lặn"},
+  "@locSet": {
+    "description": "Giờ lặn"
+  },
   "locNoon": "Trưa thực",
-  "@locNoon": {"description": "Giờ trưa thực"},
+  "@locNoon": {
+    "description": "Giờ trưa thực"
+  },
   "locTransit": "Qua kinh tuyến",
-  "@locTransit": {"description": "Giờ mặt trăng qua kinh tuyến"},
+  "@locTransit": {
+    "description": "Giờ mặt trăng qua kinh tuyến"
+  },
   "locAlwaysUp": "Ở trên chân trời cả ngày",
-  "@locAlwaysUp": {"description": "Không lặn trong ngày"},
+  "@locAlwaysUp": {
+    "description": "Không lặn trong ngày"
+  },
   "locAlwaysDown": "Ở dưới chân trời cả ngày",
-  "@locAlwaysDown": {"description": "Không mọc trong ngày"},
+  "@locAlwaysDown": {
+    "description": "Không mọc trong ngày"
+  },
   "locNow": "Hiện tại",
-  "@locNow": {"description": "Vị trí bầu trời hiện tại"},
+  "@locNow": {
+    "description": "Vị trí bầu trời hiện tại"
+  },
   "locSkyPosition": "Phương vị {az}° · cao {alt}°",
-  "@locSkyPosition": {"description": "Phương vị / độ cao thiên thể", "placeholders": {"az": {"type": "int", "example": "120"}, "alt": {"type": "int", "example": "35"}}},
+  "@locSkyPosition": {
+    "description": "Phương vị / độ cao thiên thể",
+    "placeholders": {
+      "az": {
+        "type": "int",
+        "example": "120"
+      },
+      "alt": {
+        "type": "int",
+        "example": "35"
+      }
+    }
+  },
   "locMoonIllumination": "Sáng {value}%",
-  "@locMoonIllumination": {"description": "Phần trăm đĩa trăng được chiếu sáng", "placeholders": {"value": {"type": "int", "example": "64"}}},
+  "@locMoonIllumination": {
+    "description": "Phần trăm đĩa trăng được chiếu sáng",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "64"
+      }
+    }
+  },
   "locNeedLocationSky": "Cần vị trí để tính giờ mọc / lặn.",
-  "@locNeedLocationSky": {"description": "Chưa có vị trí cho mặt trời / mặt trăng"},
+  "@locNeedLocationSky": {
+    "description": "Chưa có vị trí cho mặt trời / mặt trăng"
+  },
   "moonNew": "Trăng mới",
-  "@moonNew": {"description": "Pha trăng"},
+  "@moonNew": {
+    "description": "Pha trăng"
+  },
   "moonWaxingCrescent": "Trăng lưỡi liềm đầu tháng",
-  "@moonWaxingCrescent": {"description": "Pha trăng"},
+  "@moonWaxingCrescent": {
+    "description": "Pha trăng"
+  },
   "moonFirstQuarter": "Trăng thượng huyền",
-  "@moonFirstQuarter": {"description": "Pha trăng"},
+  "@moonFirstQuarter": {
+    "description": "Pha trăng"
+  },
   "moonWaxingGibbous": "Trăng khuyết đầu tháng",
-  "@moonWaxingGibbous": {"description": "Pha trăng"},
+  "@moonWaxingGibbous": {
+    "description": "Pha trăng"
+  },
   "moonFull": "Trăng tròn",
-  "@moonFull": {"description": "Pha trăng"},
+  "@moonFull": {
+    "description": "Pha trăng"
+  },
   "moonWaningGibbous": "Trăng khuyết cuối tháng",
-  "@moonWaningGibbous": {"description": "Pha trăng"},
+  "@moonWaningGibbous": {
+    "description": "Pha trăng"
+  },
   "moonLastQuarter": "Trăng hạ huyền",
-  "@moonLastQuarter": {"description": "Pha trăng"},
+  "@moonLastQuarter": {
+    "description": "Pha trăng"
+  },
   "moonWaningCrescent": "Trăng lưỡi liềm cuối tháng",
-  "@moonWaningCrescent": {"description": "Pha trăng"},
+  "@moonWaningCrescent": {
+    "description": "Pha trăng"
+  },
   "locSourceGps": "GPS",
-  "@locSourceGps": {"description": "Nguồn vị trí"},
+  "@locSourceGps": {
+    "description": "Nguồn vị trí"
+  },
   "locSourceNetwork": "Mạng",
-  "@locSourceNetwork": {"description": "Nguồn vị trí"},
+  "@locSourceNetwork": {
+    "description": "Nguồn vị trí"
+  },
   "locSourceFused": "Hợp nhất",
-  "@locSourceFused": {"description": "Nguồn vị trí"},
-  "securityRef": "Mã tham chiếu: {ref}",
-  "@securityRef": {"description": "Mã REF hiện trên màn khoá / băng hạn chế (không lộ nguyên nhân kỹ thuật)", "placeholders": {"ref": {"type": "String", "example": "REF-7K2QM-X9F3A"}}},
-  "securityCopyRef": "Chép mã",
-  "@securityCopyRef": {"description": "Tooltip nút chép mã tham chiếu"},
-  "securityRefCopied": "Đã chép mã tham chiếu",
-  "@securityRefCopied": {"description": "SnackBar sau khi chép mã REF"},
-  "securityRestrictedTitle": "Một số tính năng đang bị hạn chế",
-  "@securityRestrictedTitle": {"description": "Tiêu đề băng khi thiết bị bị hạn chế (Risk Level HIGH)"},
-  "securityRestrictedBody": "Thiết bị này tạm thời không dùng được các tính năng trực tuyến. La bàn vẫn hoạt động bình thường.",
-  "@securityRestrictedBody": {"description": "Nội dung băng hạn chế"},
-  "securityLockedTitle": "Ứng dụng tạm khoá trên thiết bị này",
-  "@securityLockedTitle": {"description": "Tiêu đề màn khoá (Risk Level CRITICAL)"},
-  "securityLockedBody": "Vì lý do an toàn, ứng dụng không thể tiếp tục trên thiết bị này. Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại kèm mã tham chiếu bên dưới.",
-  "@securityLockedBody": {"description": "Nội dung màn khoá"},
-  "securityAppeal": "Gửi khiếu nại",
-  "@securityAppeal": {"description": "Nút mở trang khiếu nại"},
-  "securityAppealOpenFailed": "Không mở được trình duyệt. Hãy vào compass.tsumind.com/appeal để gửi khiếu nại.",
-  "@securityAppealOpenFailed": {"description": "Lỗi khi không mở được trang khiếu nại"},
+  "@locSourceFused": {
+    "description": "Nguồn vị trí"
+  },
   "wpSaveHere": "Lưu vị trí",
-  "@wpSaveHere": {"description": "Nút nổi: lưu vị trí hiện tại thành điểm"},
+  "@wpSaveHere": {
+    "description": "Nút nổi: lưu vị trí hiện tại thành điểm"
+  },
   "wpAddManual": "Nhập toạ độ",
-  "@wpAddManual": {"description": "Mục menu: tạo điểm bằng toạ độ gõ tay"},
+  "@wpAddManual": {
+    "description": "Mục menu: tạo điểm bằng toạ độ gõ tay"
+  },
   "wpNewTitle": "Điểm mới",
-  "@wpNewTitle": {"description": "Tiêu đề màn tạo điểm"},
+  "@wpNewTitle": {
+    "description": "Tiêu đề màn tạo điểm"
+  },
   "wpEditTitle": "Sửa điểm",
-  "@wpEditTitle": {"description": "Tiêu đề màn sửa điểm"},
+  "@wpEditTitle": {
+    "description": "Tiêu đề màn sửa điểm"
+  },
   "wpName": "Tên",
-  "@wpName": {"description": "Nhãn ô tên điểm"},
+  "@wpName": {
+    "description": "Nhãn ô tên điểm"
+  },
   "wpLat": "Vĩ độ",
-  "@wpLat": {"description": "Nhãn ô vĩ độ"},
+  "@wpLat": {
+    "description": "Nhãn ô vĩ độ"
+  },
   "wpLon": "Kinh độ",
-  "@wpLon": {"description": "Nhãn ô kinh độ"},
+  "@wpLon": {
+    "description": "Nhãn ô kinh độ"
+  },
   "wpAlt": "Cao độ (m, tuỳ chọn)",
-  "@wpAlt": {"description": "Nhãn ô cao độ"},
+  "@wpAlt": {
+    "description": "Nhãn ô cao độ"
+  },
   "wpNote": "Ghi chú",
-  "@wpNote": {"description": "Nhãn ô ghi chú"},
+  "@wpNote": {
+    "description": "Nhãn ô ghi chú"
+  },
   "wpPhotos": "Ảnh",
-  "@wpPhotos": {"description": "Tiêu đề phần ảnh"},
+  "@wpPhotos": {
+    "description": "Tiêu đề phần ảnh"
+  },
   "wpAddPhoto": "Thêm ảnh",
-  "@wpAddPhoto": {"description": "Nút thêm ảnh"},
+  "@wpAddPhoto": {
+    "description": "Nút thêm ảnh"
+  },
   "wpRemovePhoto": "Xoá ảnh",
-  "@wpRemovePhoto": {"description": "Nhãn nút xoá ảnh (trình đọc màn hình)"},
+  "@wpRemovePhoto": {
+    "description": "Nhãn nút xoá ảnh (trình đọc màn hình)"
+  },
   "wpPhotoSemantics": "Ảnh {index} của điểm",
-  "@wpPhotoSemantics": {"description": "Nhãn trình đọc màn hình cho ảnh", "placeholders": {"index": {"type": "int", "example": "1"}}},
+  "@wpPhotoSemantics": {
+    "description": "Nhãn trình đọc màn hình cho ảnh",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
   "wpPhotoHint": "Ảnh được thu nhỏ và xoá thông tin vị trí / máy chụp trước khi lưu.",
-  "@wpPhotoHint": {"description": "Ghi chú quyền riêng tư dưới phần ảnh"},
+  "@wpPhotoHint": {
+    "description": "Ghi chú quyền riêng tư dưới phần ảnh"
+  },
   "wpPhotoError": "Không đọc được ảnh này.",
-  "@wpPhotoError": {"description": "Lỗi khi chọn ảnh"},
+  "@wpPhotoError": {
+    "description": "Lỗi khi chọn ảnh"
+  },
   "wpSave": "Lưu",
-  "@wpSave": {"description": "Nút lưu"},
+  "@wpSave": {
+    "description": "Nút lưu"
+  },
   "wpCancel": "Huỷ",
-  "@wpCancel": {"description": "Nút huỷ"},
+  "@wpCancel": {
+    "description": "Nút huỷ"
+  },
   "wpDelete": "Xoá",
-  "@wpDelete": {"description": "Nút / menu xoá điểm"},
+  "@wpDelete": {
+    "description": "Nút / menu xoá điểm"
+  },
   "wpDeleteConfirm": "Xoá \"{name}\" cùng ảnh của điểm? Không hoàn tác được.",
-  "@wpDeleteConfirm": {"description": "Hộp thoại xác nhận xoá", "placeholders": {"name": {"type": "String", "example": "Hồ Gươm"}}},
+  "@wpDeleteConfirm": {
+    "description": "Hộp thoại xác nhận xoá",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Hồ Gươm"
+      }
+    }
+  },
   "wpUseCurrent": "Dùng vị trí hiện tại",
-  "@wpUseCurrent": {"description": "Nút điền toạ độ từ GPS"},
+  "@wpUseCurrent": {
+    "description": "Nút điền toạ độ từ GPS"
+  },
   "wpLocating": "Đang lấy vị trí...",
-  "@wpLocating": {"description": "Đang chờ GPS"},
+  "@wpLocating": {
+    "description": "Đang chờ GPS"
+  },
   "wpLocationNeeded": "Cần quyền vị trí để lưu chỗ bạn đang đứng.",
-  "@wpLocationNeeded": {"description": "Chưa có quyền vị trí"},
+  "@wpLocationNeeded": {
+    "description": "Chưa có quyền vị trí"
+  },
   "wpGrant": "Cho phép vị trí",
-  "@wpGrant": {"description": "Nút xin quyền vị trí"},
+  "@wpGrant": {
+    "description": "Nút xin quyền vị trí"
+  },
   "wpErrNameEmpty": "Nhập tên điểm",
-  "@wpErrNameEmpty": {"description": "Lỗi tên trống"},
+  "@wpErrNameEmpty": {
+    "description": "Lỗi tên trống"
+  },
   "wpErrNameLong": "Tên tối đa {max} ký tự",
-  "@wpErrNameLong": {"description": "Lỗi tên dài", "placeholders": {"max": {"type": "int", "example": "120"}}},
+  "@wpErrNameLong": {
+    "description": "Lỗi tên dài",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
   "wpErrLat": "Vĩ độ từ -90 đến 90",
-  "@wpErrLat": {"description": "Lỗi vĩ độ"},
+  "@wpErrLat": {
+    "description": "Lỗi vĩ độ"
+  },
   "wpErrLon": "Kinh độ từ -180 đến 180",
-  "@wpErrLon": {"description": "Lỗi kinh độ"},
+  "@wpErrLon": {
+    "description": "Lỗi kinh độ"
+  },
   "wpErrAlt": "Cao độ không hợp lệ",
-  "@wpErrAlt": {"description": "Lỗi cao độ"},
+  "@wpErrAlt": {
+    "description": "Lỗi cao độ"
+  },
   "wpErrNoteLong": "Ghi chú tối đa {max} ký tự",
-  "@wpErrNoteLong": {"description": "Lỗi ghi chú dài", "placeholders": {"max": {"type": "int", "example": "2000"}}},
+  "@wpErrNoteLong": {
+    "description": "Lỗi ghi chú dài",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "2000"
+      }
+    }
+  },
   "wpNavigate": "Dẫn đường",
-  "@wpNavigate": {"description": "Nút dẫn đường tới điểm"},
+  "@wpNavigate": {
+    "description": "Nút dẫn đường tới điểm"
+  },
   "wpShare": "Chia sẻ",
-  "@wpShare": {"description": "Nút chia sẻ điểm"},
+  "@wpShare": {
+    "description": "Nút chia sẻ điểm"
+  },
   "wpEdit": "Sửa",
-  "@wpEdit": {"description": "Nút sửa điểm"},
+  "@wpEdit": {
+    "description": "Nút sửa điểm"
+  },
   "wpMeters": "{value} m",
-  "@wpMeters": {"description": "Khoảng cách theo mét", "placeholders": {"value": {"type": "int", "example": "850"}}},
+  "@wpMeters": {
+    "description": "Khoảng cách theo mét",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "850"
+      }
+    }
+  },
   "wpKilometers": "{value} km",
-  "@wpKilometers": {"description": "Khoảng cách theo km", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "12.5"}}},
+  "@wpKilometers": {
+    "description": "Khoảng cách theo km",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "12.5"
+      }
+    }
+  },
   "wpAway": "Cách {distance}",
-  "@wpAway": {"description": "Khoảng cách từ vị trí hiện tại", "placeholders": {"distance": {"type": "String", "example": "1,2 km"}}},
+  "@wpAway": {
+    "description": "Khoảng cách từ vị trí hiện tại",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "1,2 km"
+      }
+    }
+  },
   "wpBearing": "Hướng {value}° (bắc thực)",
-  "@wpBearing": {"description": "Phương vị tới điểm", "placeholders": {"value": {"type": "int", "example": "127"}}},
+  "@wpBearing": {
+    "description": "Phương vị tới điểm",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "127"
+      }
+    }
+  },
   "wpTurn": "Quay {value}° sang {side}",
-  "@wpTurn": {"description": "Hướng dẫn quay người", "placeholders": {"value": {"type": "int", "example": "30"}, "side": {"type": "String", "example": "phải"}}},
+  "@wpTurn": {
+    "description": "Hướng dẫn quay người",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "30"
+      },
+      "side": {
+        "type": "String",
+        "example": "phải"
+      }
+    }
+  },
   "wpLeft": "trái",
-  "@wpLeft": {"description": "Bên trái"},
+  "@wpLeft": {
+    "description": "Bên trái"
+  },
   "wpRight": "phải",
-  "@wpRight": {"description": "Bên phải"},
+  "@wpRight": {
+    "description": "Bên phải"
+  },
   "wpAhead": "Đi thẳng",
-  "@wpAhead": {"description": "Đang hướng đúng điểm"},
+  "@wpAhead": {
+    "description": "Đang hướng đúng điểm"
+  },
   "wpArrived": "Đã tới nơi",
-  "@wpArrived": {"description": "Đã tới điểm"},
+  "@wpArrived": {
+    "description": "Đã tới điểm"
+  },
   "wpNoCompass": "Máy không có cảm biến la bàn: đi theo hướng bên dưới bằng la bàn khác.",
-  "@wpNoCompass": {"description": "Không có la bàn khi dẫn đường"},
+  "@wpNoCompass": {
+    "description": "Không có la bàn khi dẫn đường"
+  },
   "wpWaitingGps": "Đang chờ vị trí GPS...",
-  "@wpWaitingGps": {"description": "Đang chờ vị trí khi dẫn đường"},
+  "@wpWaitingGps": {
+    "description": "Đang chờ vị trí khi dẫn đường"
+  },
   "wpAccuracy": "Sai số vị trí ±{value} m",
-  "@wpAccuracy": {"description": "Sai số GPS", "placeholders": {"value": {"type": "int", "example": "8"}}},
+  "@wpAccuracy": {
+    "description": "Sai số GPS",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "wpArrowSemantics": "Mũi tên chỉ tới {name}, {distance}",
-  "@wpArrowSemantics": {"description": "Nhãn trình đọc màn hình cho mũi tên dẫn đường", "placeholders": {"name": {"type": "String", "example": "Hồ Gươm"}, "distance": {"type": "String", "example": "1,2 km"}}},
+  "@wpArrowSemantics": {
+    "description": "Nhãn trình đọc màn hình cho mũi tên dẫn đường",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Hồ Gươm"
+      },
+      "distance": {
+        "type": "String",
+        "example": "1,2 km"
+      }
+    }
+  },
   "wpCreated": "Tạo lúc {date}",
-  "@wpCreated": {"description": "Thời điểm tạo điểm", "placeholders": {"date": {"type": "String", "example": "30/10/2026 10:00"}}},
+  "@wpCreated": {
+    "description": "Thời điểm tạo điểm",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "30/10/2026 10:00"
+      }
+    }
+  },
   "wpCoords": "Toạ độ",
-  "@wpCoords": {"description": "Nhãn toạ độ"},
+  "@wpCoords": {
+    "description": "Nhãn toạ độ"
+  },
   "wpAltValue": "Cao độ {value} m",
-  "@wpAltValue": {"description": "Cao độ của điểm", "placeholders": {"value": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "12.3"}}},
+  "@wpAltValue": {
+    "description": "Cao độ của điểm",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "12.3"
+      }
+    }
+  },
   "wpCopyCoords": "Sao chép toạ độ",
-  "@wpCopyCoords": {"description": "Nút sao chép toạ độ"},
+  "@wpCopyCoords": {
+    "description": "Nút sao chép toạ độ"
+  },
   "wpImport": "Nhập GPX / KML",
-  "@wpImport": {"description": "Menu nhập tệp"},
+  "@wpImport": {
+    "description": "Menu nhập tệp"
+  },
   "wpExportGpx": "Xuất GPX",
-  "@wpExportGpx": {"description": "Menu xuất GPX"},
+  "@wpExportGpx": {
+    "description": "Menu xuất GPX"
+  },
   "wpExportKml": "Xuất KML",
-  "@wpExportKml": {"description": "Menu xuất KML"},
+  "@wpExportKml": {
+    "description": "Menu xuất KML"
+  },
   "wpMore": "Thêm tuỳ chọn",
-  "@wpMore": {"description": "Nhãn nút menu"},
+  "@wpMore": {
+    "description": "Nhãn nút menu"
+  },
   "wpImportResult": "Đã thêm {added}, cập nhật {updated}, bỏ qua {skipped} điểm.",
-  "@wpImportResult": {"description": "Kết quả nhập tệp", "placeholders": {"added": {"type": "int", "example": "3"}, "updated": {"type": "int", "example": "1"}, "skipped": {"type": "int", "example": "0"}}},
+  "@wpImportResult": {
+    "description": "Kết quả nhập tệp",
+    "placeholders": {
+      "added": {
+        "type": "int",
+        "example": "3"
+      },
+      "updated": {
+        "type": "int",
+        "example": "1"
+      },
+      "skipped": {
+        "type": "int",
+        "example": "0"
+      }
+    }
+  },
   "wpImportError": "Không đọc được tệp: không phải GPX / KML hợp lệ.",
-  "@wpImportError": {"description": "Lỗi nhập tệp"},
+  "@wpImportError": {
+    "description": "Lỗi nhập tệp"
+  },
   "wpImportEmpty": "Tệp không có điểm nào.",
-  "@wpImportEmpty": {"description": "Tệp không có điểm"},
+  "@wpImportEmpty": {
+    "description": "Tệp không có điểm"
+  },
   "wpFileError": "Không mở / lưu được tệp.",
-  "@wpFileError": {"description": "Lỗi đọc ghi tệp"},
+  "@wpFileError": {
+    "description": "Lỗi đọc ghi tệp"
+  },
   "wpExported": "Đã lưu tệp.",
-  "@wpExported": {"description": "Xuất tệp xong"},
+  "@wpExported": {
+    "description": "Xuất tệp xong"
+  },
   "wpUnnamed": "Điểm {index}",
-  "@wpUnnamed": {"description": "Tên mặc định cho điểm nhập không có tên", "placeholders": {"index": {"type": "int", "example": "1"}}},
+  "@wpUnnamed": {
+    "description": "Tên mặc định cho điểm nhập không có tên",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
   "wpShareTitle": "Chia sẻ điểm",
-  "@wpShareTitle": {"description": "Tiêu đề màn chia sẻ"},
+  "@wpShareTitle": {
+    "description": "Tiêu đề màn chia sẻ"
+  },
   "wpShareExpiry": "Link hết hạn sau",
-  "@wpShareExpiry": {"description": "Nhãn chọn hạn link"},
+  "@wpShareExpiry": {
+    "description": "Nhãn chọn hạn link"
+  },
   "wpDays": "{count, plural, =1{1 ngày} other{{count} ngày}}",
-  "@wpDays": {"description": "Số ngày", "placeholders": {"count": {"type": "int", "example": "7"}}},
+  "@wpDays": {
+    "description": "Số ngày",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
   "wpShareInfo": "Link chứa tên, toạ độ, cao độ và tối đa {max} ký tự ghi chú, không kèm ảnh. Ai có link đều xem được tới khi hết hạn.",
-  "@wpShareInfo": {"description": "Giải thích nội dung link chia sẻ", "placeholders": {"max": {"type": "int", "example": "140"}}},
+  "@wpShareInfo": {
+    "description": "Giải thích nội dung link chia sẻ",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "140"
+      }
+    }
+  },
   "wpCopyLink": "Sao chép link",
-  "@wpCopyLink": {"description": "Nút sao chép link"},
+  "@wpCopyLink": {
+    "description": "Nút sao chép link"
+  },
   "wpCopied": "Đã sao chép",
-  "@wpCopied": {"description": "Thông báo đã sao chép"},
+  "@wpCopied": {
+    "description": "Thông báo đã sao chép"
+  },
   "wpSendLink": "Gửi link",
-  "@wpSendLink": {"description": "Nút mở bảng chia sẻ hệ thống"},
+  "@wpSendLink": {
+    "description": "Nút mở bảng chia sẻ hệ thống"
+  },
   "wpQrSemantics": "Mã QR của link chia sẻ",
-  "@wpQrSemantics": {"description": "Nhãn trình đọc màn hình cho QR"},
+  "@wpQrSemantics": {
+    "description": "Nhãn trình đọc màn hình cho QR"
+  },
   "wpShareDisabled": "Chia sẻ đang tạm tắt.",
-  "@wpShareDisabled": {"description": "Cờ chia sẻ bị tắt"},
+  "@wpShareDisabled": {
+    "description": "Cờ chia sẻ bị tắt"
+  },
   "wpReceivedTitle": "Điểm được chia sẻ",
-  "@wpReceivedTitle": {"description": "Tiêu đề màn mở link chia sẻ"},
+  "@wpReceivedTitle": {
+    "description": "Tiêu đề màn mở link chia sẻ"
+  },
   "wpReceivedExpires": "Link hết hạn lúc {date}",
-  "@wpReceivedExpires": {"description": "Hạn của link nhận được", "placeholders": {"date": {"type": "String", "example": "06/11/2026 10:00"}}},
+  "@wpReceivedExpires": {
+    "description": "Hạn của link nhận được",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "06/11/2026 10:00"
+      }
+    }
+  },
   "wpReceivedSave": "Lưu vào Điểm",
-  "@wpReceivedSave": {"description": "Nút lưu điểm nhận được"},
+  "@wpReceivedSave": {
+    "description": "Nút lưu điểm nhận được"
+  },
   "wpReceivedSaved": "Đã lưu vào Điểm.",
-  "@wpReceivedSaved": {"description": "Đã lưu điểm nhận được"},
+  "@wpReceivedSaved": {
+    "description": "Đã lưu điểm nhận được"
+  },
   "wpReceivedUntrusted": "Nội dung do người gửi đặt, ứng dụng không kiểm chứng.",
-  "@wpReceivedUntrusted": {"description": "Cảnh báo nội dung link không kiểm chứng"},
+  "@wpReceivedUntrusted": {
+    "description": "Cảnh báo nội dung link không kiểm chứng"
+  },
   "wpLinkBroken": "Link không hợp lệ hoặc bị cắt mất khi gửi.",
-  "@wpLinkBroken": {"description": "Link hỏng"},
+  "@wpLinkBroken": {
+    "description": "Link hỏng"
+  },
   "wpLinkExpired": "Link đã hết hạn. Hãy nhờ người gửi chia sẻ lại.",
-  "@wpLinkExpired": {"description": "Link hết hạn"},
+  "@wpLinkExpired": {
+    "description": "Link hết hạn"
+  },
   "wpLinkNewer": "Link được tạo bởi phiên bản mới hơn. Hãy cập nhật ứng dụng.",
-  "@wpLinkNewer": {"description": "Link của bản app mới hơn"},
+  "@wpLinkNewer": {
+    "description": "Link của bản app mới hơn"
+  },
   "wpGoWaypoints": "Mở danh sách điểm",
-  "@wpGoWaypoints": {"description": "Nút về tab Điểm"},
+  "@wpGoWaypoints": {
+    "description": "Nút về tab Điểm"
+  },
   "wpSafeTitle": "Xuất điểm đã lưu",
-  "@wpSafeTitle": {"description": "Tiêu đề khi ở chế độ an toàn"},
+  "@wpSafeTitle": {
+    "description": "Tiêu đề khi ở chế độ an toàn"
+  },
   "wpSafeBody": "Ở chế độ an toàn, danh sách điểm tạm khoá. Bạn vẫn có thể xuất toàn bộ điểm ra tệp GPX để giữ an toàn.",
-  "@wpSafeBody": {"description": "Giải thích xuất điểm ở chế độ an toàn"},
+  "@wpSafeBody": {
+    "description": "Giải thích xuất điểm ở chế độ an toàn"
+  },
   "wpSafeReadError": "Không đọc được điểm đã lưu.",
-  "@wpSafeReadError": {"description": "Lỗi đọc thô ở chế độ an toàn"},
+  "@wpSafeReadError": {
+    "description": "Lỗi đọc thô ở chế độ an toàn"
+  },
   "wpSafeCount": "{count, plural, =0{Không có điểm nào} other{{count} điểm}}",
-  "@wpSafeCount": {"description": "Số điểm đọc được", "placeholders": {"count": {"type": "int", "example": "12"}}},
+  "@wpSafeCount": {
+    "description": "Số điểm đọc được",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
   "mapMyLocation": "Vị trí của tôi",
-  "@mapMyLocation": {"description": "Nút đưa bản đồ về vị trí hiện tại"},
+  "@mapMyLocation": {
+    "description": "Nút đưa bản đồ về vị trí hiện tại"
+  },
   "mapNoLocation": "Chưa có vị trí - đang chờ GPS.",
-  "@mapNoLocation": {"description": "Thông báo khi chưa có vị trí"},
+  "@mapNoLocation": {
+    "description": "Thông báo khi chưa có vị trí"
+  },
   "mapFollowHeading": "Xoay bản đồ theo hướng",
-  "@mapFollowHeading": {"description": "Nút bật chế độ xoay theo hướng máy"},
+  "@mapFollowHeading": {
+    "description": "Nút bật chế độ xoay theo hướng máy"
+  },
   "mapNorthUp": "Đưa hướng bắc lên trên",
-  "@mapNorthUp": {"description": "Nút tắt xoay, đưa bắc lên trên"},
+  "@mapNorthUp": {
+    "description": "Nút tắt xoay, đưa bắc lên trên"
+  },
   "mapOffline": "Bản đồ ngoại tuyến",
-  "@mapOffline": {"description": "Nút / tiêu đề màn vùng offline"},
+  "@mapOffline": {
+    "description": "Nút / tiêu đề màn vùng offline"
+  },
   "mapOfflineIntro": "Tải trước vùng bản đồ để dùng khi không có mạng: chế độ máy bay, vùng núi, trên biển.",
-  "@mapOfflineIntro": {"description": "Giới thiệu màn vùng offline"},
+  "@mapOfflineIntro": {
+    "description": "Giới thiệu màn vùng offline"
+  },
   "mapOfflineOverview": "Tổng quan Việt Nam",
-  "@mapOfflineOverview": {"description": "Tên gói cả nước"},
+  "@mapOfflineOverview": {
+    "description": "Tên gói cả nước"
+  },
   "mapOfflineOverviewDesc": "Cả nước, gồm quần đảo Hoàng Sa và Trường Sa; đường chính, tên tỉnh và thành phố.",
-  "@mapOfflineOverviewDesc": {"description": "Mô tả gói cả nước"},
+  "@mapOfflineOverviewDesc": {
+    "description": "Mô tả gói cả nước"
+  },
   "mapOfflineCurrent": "Vùng đang xem",
-  "@mapOfflineCurrent": {"description": "Tên mục tải vùng đang xem trên bản đồ"},
+  "@mapOfflineCurrent": {
+    "description": "Tên mục tải vùng đang xem trên bản đồ"
+  },
   "mapOfflineCurrentDesc": "{tiles} ô bản đồ, chi tiết tới từng con phố.",
-  "@mapOfflineCurrentDesc": {"description": "Mô tả vùng đang xem", "placeholders": {"tiles": {"type": "int", "example": "1200"}}},
+  "@mapOfflineCurrentDesc": {
+    "description": "Mô tả vùng đang xem",
+    "placeholders": {
+      "tiles": {
+        "type": "int",
+        "example": "1200"
+      }
+    }
+  },
   "mapOfflineTooLarge": "Vùng quá rộng ({tiles} ô). Hãy phóng to bản đồ rồi tải lại.",
-  "@mapOfflineTooLarge": {"description": "Vùng vượt trần số tile", "placeholders": {"tiles": {"type": "int", "example": "1200"}}},
+  "@mapOfflineTooLarge": {
+    "description": "Vùng vượt trần số tile",
+    "placeholders": {
+      "tiles": {
+        "type": "int",
+        "example": "1200"
+      }
+    }
+  },
   "mapOfflineNoView": "Mở tab Bản đồ và di chuyển tới vùng cần tải.",
-  "@mapOfflineNoView": {"description": "Chưa có vùng đang xem"},
+  "@mapOfflineNoView": {
+    "description": "Chưa có vùng đang xem"
+  },
   "mapOfflineDownload": "Tải về",
-  "@mapOfflineDownload": {"description": "Nút tải vùng"},
+  "@mapOfflineDownload": {
+    "description": "Nút tải vùng"
+  },
   "mapOfflineDownloading": "Đang tải {done}/{total}",
-  "@mapOfflineDownloading": {"description": "Tiến độ tải tài nguyên", "placeholders": {"done": {"type": "int", "example": "120"}, "total": {"type": "int", "example": "900"}}},
+  "@mapOfflineDownloading": {
+    "description": "Tiến độ tải tài nguyên",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "120"
+      },
+      "total": {
+        "type": "int",
+        "example": "900"
+      }
+    }
+  },
   "mapOfflineDone": "Đã tải xong vùng bản đồ.",
-  "@mapOfflineDone": {"description": "Tải xong"},
+  "@mapOfflineDone": {
+    "description": "Tải xong"
+  },
   "mapOfflineFailed": "Chưa tải xong - kiểm tra kết nối mạng rồi thử lại.",
-  "@mapOfflineFailed": {"description": "Tải lỗi"},
+  "@mapOfflineFailed": {
+    "description": "Tải lỗi"
+  },
   "mapOfflineSaved": "Vùng đã tải",
-  "@mapOfflineSaved": {"description": "Tiêu đề danh sách vùng"},
+  "@mapOfflineSaved": {
+    "description": "Tiêu đề danh sách vùng"
+  },
   "mapOfflineEmpty": "Chưa có vùng nào.",
-  "@mapOfflineEmpty": {"description": "Danh sách rỗng"},
+  "@mapOfflineEmpty": {
+    "description": "Danh sách rỗng"
+  },
   "mapOfflineDelete": "Xoá vùng",
-  "@mapOfflineDelete": {"description": "Nút xoá vùng"},
+  "@mapOfflineDelete": {
+    "description": "Nút xoá vùng"
+  },
   "mapOfflineDeleteTitle": "Xoá vùng \"{name}\"?",
-  "@mapOfflineDeleteTitle": {"description": "Hộp thoại xác nhận xoá", "placeholders": {"name": {"type": "String", "example": "Vùng 30/10/2026"}}},
+  "@mapOfflineDeleteTitle": {
+    "description": "Hộp thoại xác nhận xoá",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Vùng 30/10/2026"
+      }
+    }
+  },
   "mapOfflineStorage": "Đang dùng {mb} MB trên máy",
-  "@mapOfflineStorage": {"description": "Dung lượng CSDL offline", "placeholders": {"mb": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}, "example": "42.5"}}},
+  "@mapOfflineStorage": {
+    "description": "Dung lượng CSDL offline",
+    "placeholders": {
+      "mb": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "42.5"
+      }
+    }
+  },
   "mapOfflineAreaName": "Vùng {date}",
-  "@mapOfflineAreaName": {"description": "Tên tự đặt cho vùng tải theo ngày giờ", "placeholders": {"date": {"type": "String", "example": "30/10/2026 15:40"}}},
+  "@mapOfflineAreaName": {
+    "description": "Tên tự đặt cho vùng tải theo ngày giờ",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "30/10/2026 15:40"
+      }
+    }
+  },
   "mapOfflineZoom": "Mức chi tiết {from}-{to}",
-  "@mapOfflineZoom": {"description": "Dải zoom của vùng", "placeholders": {"from": {"type": "int", "example": "6"}, "to": {"type": "int", "example": "14"}}},
+  "@mapOfflineZoom": {
+    "description": "Dải zoom của vùng",
+    "placeholders": {
+      "from": {
+        "type": "int",
+        "example": "6"
+      },
+      "to": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
   "arOpen": "Xem hướng qua camera",
-  "@arOpen": {"description": "Nút mở Camera AR trên màn La bàn"},
+  "@arOpen": {
+    "description": "Nút mở Camera AR trên màn La bàn"
+  },
   "arTitle": "Camera AR",
-  "@arTitle": {"description": "Tiêu đề màn Camera AR"},
+  "@arTitle": {
+    "description": "Tiêu đề màn Camera AR"
+  },
   "arPermission": "Cần quyền camera để phủ hướng và điểm đã lưu lên khung hình. Hình ảnh chỉ hiện trên máy: không chụp, không lưu, không gửi đi.",
-  "@arPermission": {"description": "Giải thích trước khi xin quyền camera"},
+  "@arPermission": {
+    "description": "Giải thích trước khi xin quyền camera"
+  },
   "arPermissionBlocked": "Quyền camera đang tắt. Bật lại trong Cài đặt của máy để dùng Camera AR.",
-  "@arPermissionBlocked": {"description": "Quyền camera bị từ chối hẳn"},
+  "@arPermissionBlocked": {
+    "description": "Quyền camera bị từ chối hẳn"
+  },
   "arGrant": "Cho phép camera",
-  "@arGrant": {"description": "Nút xin quyền camera"},
+  "@arGrant": {
+    "description": "Nút xin quyền camera"
+  },
   "arOpenSettings": "Mở Cài đặt",
-  "@arOpenSettings": {"description": "Nút mở cài đặt ứng dụng của hệ thống"},
+  "@arOpenSettings": {
+    "description": "Nút mở cài đặt ứng dụng của hệ thống"
+  },
   "arNoCamera": "Không mở được camera sau - máy không có hoặc ứng dụng khác đang dùng.",
-  "@arNoCamera": {"description": "Lỗi mở camera"},
+  "@arNoCamera": {
+    "description": "Lỗi mở camera"
+  },
   "arRetry": "Thử lại",
-  "@arRetry": {"description": "Nút thử mở lại camera"},
+  "@arRetry": {
+    "description": "Nút thử mở lại camera"
+  },
   "arHoldUpright": "Giữ máy thẳng đứng, camera hướng ra phía trước.",
-  "@arHoldUpright": {"description": "Nhắc khi máy nằm ngang"},
+  "@arHoldUpright": {
+    "description": "Nhắc khi máy nằm ngang"
+  },
   "arCalibrate": "Độ chính xác la bàn thấp - hãy hiệu chuẩn hình số 8.",
-  "@arCalibrate": {"description": "Nhắc hiệu chuẩn trên màn AR"},
+  "@arCalibrate": {
+    "description": "Nhắc hiệu chuẩn trên màn AR"
+  },
   "arNoLocation": "Chưa có vị trí - điểm đã lưu sẽ hiện khi có GPS.",
-  "@arNoLocation": {"description": "Nhắc khi chưa có vị trí"},
+  "@arNoLocation": {
+    "description": "Nhắc khi chưa có vị trí"
+  },
   "arDistanceM": "{value} m",
-  "@arDistanceM": {"description": "Khoảng cách theo mét", "placeholders": {"value": {"type": "int", "format": "decimalPattern", "example": "460"}}},
+  "@arDistanceM": {
+    "description": "Khoảng cách theo mét",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "460"
+      }
+    }
+  },
   "arDistanceKm": "{value} km",
-  "@arDistanceKm": {"description": "Khoảng cách theo km (một chữ số thập phân)", "placeholders": {"value": {"type": "double", "format": "decimalPattern", "example": "1,2"}}},
+  "@arDistanceKm": {
+    "description": "Khoảng cách theo km (một chữ số thập phân)",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPattern",
+        "example": "1,2"
+      }
+    }
+  },
   "arHeadingLabel": "Camera đang hướng {degrees} độ",
-  "@arHeadingLabel": {"description": "Nhãn trợ năng cho số độ", "placeholders": {"degrees": {"type": "int", "example": "45"}}},
+  "@arHeadingLabel": {
+    "description": "Nhãn trợ năng cho số độ",
+    "placeholders": {
+      "degrees": {
+        "type": "int",
+        "example": "45"
+      }
+    }
+  },
   "settingsPrivacy": "Quyền riêng tư",
-  "@settingsPrivacy": {"description": "Mục mở màn Quyền riêng tư trong Cài đặt"},
+  "@settingsPrivacy": {
+    "description": "Mục mở màn Quyền riêng tư trong Cài đặt"
+  },
   "noticeTitle": "Dữ liệu của bạn",
-  "@noticeTitle": {"description": "Tiêu đề thông báo xử lý dữ liệu (NĐ 13/2023)"},
-  "noticeDevice": "Điểm mốc, cài đặt và vị trí gần nhất được lưu mã hoá trên máy, không gửi về máy chủ.",
-  "@noticeDevice": {"description": "Thông báo dữ liệu: dữ liệu trên máy"},
+  "@noticeTitle": {
+    "description": "Tiêu đề thông báo xử lý dữ liệu (NĐ 13/2023)"
+  },
+  "noticeDevice": "Điểm mốc được lưu mã hoá; cài đặt và vị trí gần nhất nằm trong vùng riêng của ứng dụng. Tất cả ở trên máy, không gửi về máy chủ.",
+  "@noticeDevice": {
+    "description": "Thông báo dữ liệu: dữ liệu trên máy"
+  },
   "noticeSensors": "Vị trí, camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.",
-  "@noticeSensors": {"description": "Thông báo dữ liệu: cảm biến, quyền"},
-  "noticeSecurity": "Nếu bạn đồng ý, ứng dụng gửi dữ liệu bảo mật kỹ thuật để chống gian lận và bản bị sửa đổi: mã cài đặt ngẫu nhiên, loại máy, phiên bản Android và ứng dụng, kết quả xác thực thiết bị của Google, tín hiệu môi trường (root, trình gỡ lỗi) và địa chỉ IP. Thư viện bảo mật freeRASP (Talsec) gửi thông tin môi trường tương tự.",
-  "@noticeSecurity": {"description": "Thông báo dữ liệu: dữ liệu bảo mật gửi máy chủ"},
-  "noticeRetention": "Sự kiện bảo mật lưu 180 ngày, địa chỉ IP được rút gọn sau 90 ngày. Không bán dữ liệu, không quảng cáo theo dõi.",
-  "@noticeRetention": {"description": "Thông báo dữ liệu: thời hạn lưu"},
-  "noticeRights": "Bạn có thể xem, xuất, xoá dữ liệu và rút lại đồng ý bất cứ lúc nào trong Cài đặt > Quyền riêng tư.",
-  "@noticeRights": {"description": "Thông báo dữ liệu: quyền của người dùng"},
+  "@noticeSensors": {
+    "description": "Thông báo dữ liệu: cảm biến, quyền"
+  },
+  "noticeNetwork": "Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ ở vùng bạn xem. Không có tài khoản, không theo dõi, không quảng cáo.",
+  "noticeRights": "Bạn có thể xem, xuất và xoá dữ liệu bất cứ lúc nào trong Cài đặt > Quyền riêng tư.",
+  "@noticeRights": {
+    "description": "Thông báo dữ liệu: quyền của người dùng"
+  },
   "noticePolicy": "Đọc chính sách quyền riêng tư đầy đủ",
-  "@noticePolicy": {"description": "Liên kết mở chính sách quyền riêng tư trên web"},
-  "consentAccept": "Đồng ý và bắt đầu",
-  "@consentAccept": {"description": "Nút đồng ý xử lý dữ liệu ở màn giới thiệu"},
-  "consentOffline": "Chỉ dùng ngoại tuyến",
-  "@consentOffline": {"description": "Nút từ chối gửi dữ liệu, dùng ngoại tuyến"},
-  "consentOfflineHint": "Ngoại tuyến: la bàn, bản đồ đã tải và điểm mốc vẫn dùng đủ, nhưng không nhận cấu hình và cảnh báo bảo mật từ máy chủ.",
-  "@consentOfflineHint": {"description": "Giải thích chế độ chỉ ngoại tuyến"},
-  "privacyOnline": "Kết nối bảo mật trực tuyến",
-  "@privacyOnline": {"description": "Công tắc đồng ý gửi dữ liệu bảo mật kỹ thuật"},
-  "privacyOnlineHint": "Gửi dữ liệu bảo mật kỹ thuật và nhận cấu hình ký số. Tắt là rút lại đồng ý; thư viện bảo mật dừng hẳn từ lần mở ứng dụng sau.",
-  "@privacyOnlineHint": {"description": "Mô tả công tắc kết nối trực tuyến"},
-  "privacyCrash": "Gửi báo cáo sự cố",
-  "@privacyCrash": {"description": "Công tắc gửi báo cáo lỗi / treo ứng dụng"},
-  "privacyCrashHint": "Khi ứng dụng gặp lỗi, gửi loại lỗi, dấu vết mã đã mã hoá, phiên bản ứng dụng và Android để chúng tôi sửa. Không gửi vị trí, điểm mốc hay nội dung bạn nhập; lưu 90 ngày.",
-  "@privacyCrashHint": {"description": "Mô tả dữ liệu báo cáo sự cố"},
-  "privacyCrashNeedsOnline": "Cần bật Kết nối bảo mật trực tuyến trước.",
-  "@privacyCrashNeedsOnline": {"description": "Lý do công tắc báo cáo sự cố bị khoá"},
-  "privacyChoiceAt": "Lựa chọn ghi lúc {date}",
-  "@privacyChoiceAt": {"description": "Thời điểm người dùng chọn đồng ý / từ chối", "placeholders": {"date": {"type": "String", "example": "30/10/2026"}}},
+  "@noticePolicy": {
+    "description": "Liên kết mở chính sách quyền riêng tư trên web"
+  },
   "privacyOnDevice": "Dữ liệu trên máy",
-  "@privacyOnDevice": {"description": "Tiêu đề mục dữ liệu trên máy"},
+  "@privacyOnDevice": {
+    "description": "Tiêu đề mục dữ liệu trên máy"
+  },
   "privacyWaypoints": "{count, plural, =0{Chưa có điểm mốc} other{{count} điểm mốc đã lưu}}",
-  "@privacyWaypoints": {"description": "Số điểm mốc đang lưu", "placeholders": {"count": {"type": "int", "example": "3"}}},
+  "@privacyWaypoints": {
+    "description": "Số điểm mốc đang lưu",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "privacyExport": "Xuất dữ liệu (JSON)",
-  "@privacyExport": {"description": "Nút xuất toàn bộ dữ liệu cá nhân ra tệp"},
+  "@privacyExport": {
+    "description": "Nút xuất toàn bộ dữ liệu cá nhân ra tệp"
+  },
   "privacyExportDone": "Đã lưu tệp dữ liệu",
-  "@privacyExportDone": {"description": "Thông báo xuất dữ liệu thành công"},
+  "@privacyExportDone": {
+    "description": "Thông báo xuất dữ liệu thành công"
+  },
   "privacyExportFailed": "Chưa lưu tệp dữ liệu",
-  "@privacyExportFailed": {"description": "Thông báo xuất dữ liệu không thành công / bị huỷ"},
+  "privacyCrashExport": "Xuất báo lỗi ra tệp",
+  "privacyCrashExportHint": "Chỉ gồm loại lỗi, dấu vết mã, phiên bản ứng dụng và thời điểm lỗi; không có vị trí, điểm mốc hay nội dung bạn nhập. Tệp chỉ rời máy khi bạn tự gửi.",
+  "@privacyExportFailed": {
+    "description": "Thông báo xuất dữ liệu không thành công / bị huỷ"
+  },
   "privacyDeleteAll": "Xoá toàn bộ dữ liệu trên máy",
-  "@privacyDeleteAll": {"description": "Nút xoá toàn bộ dữ liệu ứng dụng"},
+  "@privacyDeleteAll": {
+    "description": "Nút xoá toàn bộ dữ liệu ứng dụng"
+  },
   "privacyDeleteTitle": "Xoá toàn bộ dữ liệu?",
-  "@privacyDeleteTitle": {"description": "Tiêu đề hộp thoại xác nhận xoá"},
-  "privacyDeleteBody": "Điểm mốc, bản đồ offline, cài đặt và khoá thiết bị bị xoá vĩnh viễn, rồi ứng dụng đóng lại. Hãy xuất dữ liệu trước nếu cần giữ.",
-  "@privacyDeleteBody": {"description": "Nội dung hộp thoại xác nhận xoá"},
+  "@privacyDeleteTitle": {
+    "description": "Tiêu đề hộp thoại xác nhận xoá"
+  },
+  "privacyDeleteBody": "Điểm mốc, bản đồ offline và cài đặt bị xoá vĩnh viễn, rồi ứng dụng đóng lại. Hãy xuất dữ liệu trước nếu cần giữ.",
+  "@privacyDeleteBody": {
+    "description": "Nội dung hộp thoại xác nhận xoá"
+  },
   "privacyDeleteConfirm": "Xoá vĩnh viễn",
-  "@privacyDeleteConfirm": {"description": "Nút xác nhận xoá"},
-  "privacyOnServer": "Dữ liệu trên máy chủ",
-  "@privacyOnServer": {"description": "Tiêu đề mục dữ liệu máy chủ"},
-  "privacyServerBody": "Máy chủ chỉ giữ dữ liệu bảo mật kỹ thuật gắn với mã thiết bị dưới đây, theo thời hạn trong chính sách.",
-  "@privacyServerBody": {"description": "Mô tả dữ liệu phía máy chủ"},
-  "privacyDeviceId": "Mã thiết bị: {id}",
-  "@privacyDeviceId": {"description": "Mã thiết bị máy chủ cấp", "placeholders": {"id": {"type": "String", "example": "dv_abc"}}},
-  "privacyNoDeviceId": "Thiết bị chưa đăng ký với máy chủ",
-  "@privacyNoDeviceId": {"description": "Khi chưa có mã thiết bị"},
-  "privacyCopied": "Đã chép mã thiết bị",
-  "@privacyCopied": {"description": "Thông báo đã chép mã thiết bị"},
-  "privacyRequestDelete": "Yêu cầu xoá dữ liệu trên máy chủ",
-  "@privacyRequestDelete": {"description": "Nút gửi thư yêu cầu xoá dữ liệu máy chủ"},
-  "privacyRequestSubject": "Yêu cầu xoá dữ liệu La bàn",
-  "@privacyRequestSubject": {"description": "Tiêu đề thư yêu cầu xoá"},
-  "privacyRequestBody": "Mã thiết bị: {id}\nTôi yêu cầu xoá dữ liệu gắn với thiết bị này.\n",
-  "@privacyRequestBody": {"description": "Nội dung thư yêu cầu xoá", "placeholders": {"id": {"type": "String", "example": "dv_abc"}}},
-  "privacyMailFailed": "Không mở được ứng dụng thư - hãy gửi tới {email}",
-  "@privacyMailFailed": {"description": "Lỗi mở ứng dụng thư", "placeholders": {"email": {"type": "String", "example": "privacy@tsudev.com"}}},
+  "@privacyDeleteConfirm": {
+    "description": "Nút xác nhận xoá"
+  },
   "privacyPermissions": "Quyền hệ thống",
-  "@privacyPermissions": {"description": "Tiêu đề mục quyền hệ thống"},
+  "@privacyPermissions": {
+    "description": "Tiêu đề mục quyền hệ thống"
+  },
   "privacyPermissionsBody": "Vị trí và camera do hệ điều hành quản lý - thu hồi bất cứ lúc nào trong cài đặt ứng dụng.",
-  "@privacyPermissionsBody": {"description": "Mô tả quyền hệ thống"},
+  "@privacyPermissionsBody": {
+    "description": "Mô tả quyền hệ thống"
+  },
   "privacyOpenSettings": "Mở cài đặt ứng dụng",
-  "@privacyOpenSettings": {"description": "Nút mở trang cài đặt ứng dụng của hệ thống"},
+  "@privacyOpenSettings": {
+    "description": "Nút mở trang cài đặt ứng dụng của hệ thống"
+  },
   "devModeBlockedTitle": "Hãy tắt chế độ Nhà phát triển",
-  "@devModeBlockedTitle": {"description": "Tiêu đề màn chặn khi bật Tùy chọn nhà phát triển (S11)"},
-  "devModeBlockedBody": "Để bảo vệ dữ liệu và tài khoản của bạn, La bàn không chạy khi thiết bị đang bật Tùy chọn nhà phát triển hoặc gỡ lỗi USB / không dây. Hãy tắt chúng rồi quay lại ứng dụng.",
-  "@devModeBlockedBody": {"description": "Giải thích màn chặn"},
+  "@devModeBlockedTitle": {
+    "description": "Tiêu đề màn chặn khi bật Tùy chọn nhà phát triển (S11)"
+  },
+  "devModeBlockedBody": "Để bảo vệ dữ liệu của bạn, La bàn không chạy khi thiết bị đang bật Tùy chọn nhà phát triển hoặc gỡ lỗi USB / không dây. Hãy tắt chúng rồi quay lại ứng dụng.",
+  "@devModeBlockedBody": {
+    "description": "Giải thích màn chặn"
+  },
   "devModeStatusTitle": "Đang bật trên thiết bị",
-  "@devModeStatusTitle": {"description": "Tiêu đề danh sách công tắc đang bật"},
+  "@devModeStatusTitle": {
+    "description": "Tiêu đề danh sách công tắc đang bật"
+  },
   "devModeItemOptions": "Tùy chọn nhà phát triển",
-  "@devModeItemOptions": {"description": "Công tắc Developer options"},
+  "@devModeItemOptions": {
+    "description": "Công tắc Developer options"
+  },
   "devModeItemUsb": "Gỡ lỗi USB",
-  "@devModeItemUsb": {"description": "Công tắc USB debugging"},
+  "@devModeItemUsb": {
+    "description": "Công tắc USB debugging"
+  },
   "devModeItemWifi": "Gỡ lỗi không dây",
-  "@devModeItemWifi": {"description": "Công tắc Wireless debugging"},
+  "@devModeItemWifi": {
+    "description": "Công tắc Wireless debugging"
+  },
   "devModeHowTo": "Cài đặt > Hệ thống (hoặc Cài đặt bổ sung) > Tùy chọn nhà phát triển > gạt công tắc trên cùng sang Tắt.",
-  "@devModeHowTo": {"description": "Hướng dẫn tắt"},
+  "@devModeHowTo": {
+    "description": "Hướng dẫn tắt"
+  },
   "devModeOpenSettings": "Mở Tùy chọn nhà phát triển",
-  "@devModeOpenSettings": {"description": "Nút mở cài đặt"},
+  "@devModeOpenSettings": {
+    "description": "Nút mở cài đặt"
+  },
   "devModeOpenFailed": "Không mở được cài đặt - hãy mở ứng dụng Cài đặt của máy.",
-  "@devModeOpenFailed": {"description": "Lỗi mở cài đặt"},
+  "@devModeOpenFailed": {
+    "description": "Lỗi mở cài đặt"
+  },
   "devModeRecheck": "Kiểm tra lại",
-  "@devModeRecheck": {"description": "Nút kiểm tra lại"},
-  "devModeServerOnly": "Máy chủ vẫn ghi nhận chế độ Nhà phát triển - hãy kết nối mạng rồi bấm Kiểm tra lại.",
-  "@devModeServerOnly": {"description": "Khi máy đã tắt nhưng máy chủ chưa cập nhật"},
+  "@devModeRecheck": {
+    "description": "Nút kiểm tra lại"
+  },
   "a9FieldNormal": "Từ trường bình thường - không thấy nhiễu từ gần máy.",
-  "@a9FieldNormal": {"description": "A9c: ghi chú cố định khi từ trường bình thường (giữ chỗ cho cảnh báo)"},
+  "@a9FieldNormal": {
+    "description": "A9c: ghi chú cố định khi từ trường bình thường (giữ chỗ cho cảnh báo)"
+  },
   "a9SrcCompass": "La bàn (từ kế)",
-  "@a9SrcCompass": {"description": "A9a"},
+  "@a9SrcCompass": {
+    "description": "A9a"
+  },
   "a9SrcGps": "Hướng di chuyển GPS",
-  "@a9SrcGps": {"description": "A9a"},
+  "@a9SrcGps": {
+    "description": "A9a"
+  },
   "a9SrcSun": "Mặt Trời",
-  "@a9SrcSun": {"description": "A9a"},
+  "@a9SrcSun": {
+    "description": "A9a"
+  },
   "a9SrcMoon": "Mặt Trăng",
-  "@a9SrcMoon": {"description": "A9a"},
+  "@a9SrcMoon": {
+    "description": "A9a"
+  },
   "a9SrcManual": "Tự đặt",
-  "@a9SrcManual": {"description": "A9a"},
+  "@a9SrcManual": {
+    "description": "A9a"
+  },
   "a9SrcWithGyro": "{nguon} + con quay",
-  "@a9SrcWithGyro": {"description": "A9a", "placeholders": {"nguon": {"type": "String"}}},
+  "@a9SrcWithGyro": {
+    "description": "A9a",
+    "placeholders": {
+      "nguon": {
+        "type": "String"
+      }
+    }
+  },
   "a9SrcLine": "Nguồn: {nguon} · ±{saiSo}°",
-  "@a9SrcLine": {"description": "A9a", "placeholders": {"nguon": {"type": "String"}, "saiSo": {"type": "int"}}},
+  "@a9SrcLine": {
+    "description": "A9a",
+    "placeholders": {
+      "nguon": {
+        "type": "String"
+      },
+      "saiSo": {
+        "type": "int"
+      }
+    }
+  },
   "a9NoMagTitle": "Máy không có la bàn từ",
-  "@a9NoMagTitle": {"description": "A9a"},
+  "@a9NoMagTitle": {
+    "description": "A9a"
+  },
   "a9NoMagBody": "Vẫn lấy được hướng: đi bộ vài bước để dùng hướng di chuyển GPS, hoặc neo theo Mặt Trời, Mặt Trăng hay một mốc bạn biết hướng.",
-  "@a9NoMagBody": {"description": "A9a"},
+  "@a9NoMagBody": {
+    "description": "A9a"
+  },
   "a9BtnSun": "Theo bóng Mặt Trời",
-  "@a9BtnSun": {"description": "A9a"},
+  "@a9BtnSun": {
+    "description": "A9a"
+  },
   "a9BtnMoon": "Ngắm Mặt Trăng",
-  "@a9BtnMoon": {"description": "A9a"},
+  "@a9BtnMoon": {
+    "description": "A9a"
+  },
   "a9BtnManual": "Tự đặt hướng",
-  "@a9BtnManual": {"description": "A9a"},
+  "@a9BtnManual": {
+    "description": "A9a"
+  },
   "a9BtnDevice": "Thiết bị của bạn",
-  "@a9BtnDevice": {"description": "A9a"},
+  "@a9BtnDevice": {
+    "description": "A9a"
+  },
   "a9BtnSet": "Neo hướng",
-  "@a9BtnSet": {"description": "A9a"},
+  "@a9BtnSet": {
+    "description": "A9a"
+  },
   "a9SunHelp": "Dựng một vật thẳng đứng (bút, que). Đặt máy nằm ngang dọc theo bóng của nó, mép trên hướng ra xa gốc vật, rồi bấm Neo hướng. Đừng nhìn thẳng vào Mặt Trời.",
-  "@a9SunHelp": {"description": "A9a"},
+  "@a9SunHelp": {
+    "description": "A9a"
+  },
   "a9MoonHelp": "Chĩa mép trên máy thẳng về phía Mặt Trăng rồi bấm Neo hướng.",
-  "@a9MoonHelp": {"description": "A9a"},
+  "@a9MoonHelp": {
+    "description": "A9a"
+  },
   "a9ManualHelp": "Chĩa mép trên máy về một mốc bạn biết hướng (vd con đường chạy hướng Bắc), kéo tới đúng số độ rồi bấm Neo hướng.",
-  "@a9ManualHelp": {"description": "A9a"},
+  "@a9ManualHelp": {
+    "description": "A9a"
+  },
   "a9SkyLow": "Mặt Trời và Mặt Trăng đang dưới chân trời hoặc chưa có vị trí - hãy dùng GPS hoặc tự đặt hướng.",
-  "@a9SkyLow": {"description": "A9a"},
+  "@a9SkyLow": {
+    "description": "A9a"
+  },
   "a9SetFailed": "Không neo được: thiên thể đã xuống quá thấp.",
-  "@a9SetFailed": {"description": "A9a"},
+  "@a9SetFailed": {
+    "description": "A9a"
+  },
   "a9Reanchor": "Đã lâu, hướng có thể trôi - hãy neo lại.",
-  "@a9Reanchor": {"description": "A9a"},
+  "@a9Reanchor": {
+    "description": "A9a"
+  },
   "a9StaticAnchor": "Máy không có con quay: giữ nguyên tư thế đã căn; xoay máy thì neo lại.",
-  "@a9StaticAnchor": {"description": "A9a"},
+  "@a9StaticAnchor": {
+    "description": "A9a"
+  },
   "a9Walking": "Đang đi: hướng di chuyển GPS được dùng tự động.",
-  "@a9Walking": {"description": "A9a"},
+  "@a9Walking": {
+    "description": "A9a"
+  },
   "a9DeviceTitle": "Thiết bị của bạn",
-  "@a9DeviceTitle": {"description": "A9a"},
+  "@a9DeviceTitle": {
+    "description": "A9a"
+  },
   "a9DeviceIntro": "La bàn dò cảm biến của máy một lần (chỉ có / không, không đọc mã thiết bị) để chọn cách lấy hướng tốt nhất.",
-  "@a9DeviceIntro": {"description": "A9a"},
+  "@a9DeviceIntro": {
+    "description": "A9a"
+  },
   "a9DeviceProbing": "Đang dò cảm biến…",
-  "@a9DeviceProbing": {"description": "A9a"},
+  "@a9DeviceProbing": {
+    "description": "A9a"
+  },
   "a9SensMag": "Từ kế (la bàn)",
-  "@a9SensMag": {"description": "A9a"},
+  "@a9SensMag": {
+    "description": "A9a"
+  },
   "a9SensGyro": "Con quay hồi chuyển",
-  "@a9SensGyro": {"description": "A9a"},
+  "@a9SensGyro": {
+    "description": "A9a"
+  },
   "a9SensAccel": "Gia tốc kế",
-  "@a9SensAccel": {"description": "A9a"},
+  "@a9SensAccel": {
+    "description": "A9a"
+  },
   "a9SensGameRot": "Hợp nhất xoay của hệ thống",
-  "@a9SensGameRot": {"description": "A9a"},
+  "@a9SensGameRot": {
+    "description": "A9a"
+  },
   "a9SensBaro": "Khí áp kế (độ cao)",
-  "@a9SensBaro": {"description": "A9a"},
+  "@a9SensBaro": {
+    "description": "A9a"
+  },
   "a9SensGps": "GPS",
-  "@a9SensGps": {"description": "A9a"},
+  "@a9SensGps": {
+    "description": "A9a"
+  },
   "a9SensCamera": "Camera sau",
-  "@a9SensCamera": {"description": "A9a"},
+  "@a9SensCamera": {
+    "description": "A9a"
+  },
   "a9Yes": "Có",
-  "@a9Yes": {"description": "A9a"},
+  "@a9Yes": {
+    "description": "A9a"
+  },
   "a9No": "Không",
-  "@a9No": {"description": "A9a"},
+  "@a9No": {
+    "description": "A9a"
+  },
   "a9SourcesTitle": "Nguồn hướng dùng được (theo thứ tự ưu tiên)",
-  "@a9SourcesTitle": {"description": "A9a"},
+  "@a9SourcesTitle": {
+    "description": "A9a"
+  },
   "a9LiteOn": "Chế độ nhẹ đang bật: mặt la bàn bỏ hiệu ứng quay trượt để máy chạy mượt.",
-  "@a9LiteOn": {"description": "A9a"},
+  "@a9LiteOn": {
+    "description": "A9a"
+  },
   "a9LiteOff": "Chế độ nhẹ: tắt - máy đủ mạnh cho hiệu ứng đầy đủ.",
-  "@a9LiteOff": {"description": "A9a"}
+  "@a9LiteOff": {
+    "description": "A9a"
+  }
 }

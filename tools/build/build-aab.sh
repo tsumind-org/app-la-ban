@@ -82,6 +82,10 @@ done
 # ADR-0003: app không bán gì -> không được còn quyền BILLING.
 if printf '%s\n' $QUYEN | grep -qx 'com.android.vending.BILLING'; then echo "AAB còn quyền BILLING" >&2; exit 1; fi
 
+# ADR-0004: không còn thư viện giám sát thiết bị (freeRASP, dò môi trường).
+TEP_AAB=$(unzip -Z1 "$AAB")
+if grep -E '/(libts|libla_ban_kt)\.so$' <<<"$TEP_AAB"; then echo "AAB còn thư viện giám sát thiết bị" >&2; exit 1; fi
+
 TAM=$(mktemp -d); trap 'rm -rf "$TAM"' EXIT
 # Q69 (T4, PRODUCT_POLICY mục 3): app KHÔNG chứa SDK quảng cáo / Advertising ID.
 (cd "$TAM" && unzip -qo "$AAB" 'base/dex/*' 'base/manifest/*')

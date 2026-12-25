@@ -1,8 +1,6 @@
-import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:app_shell/src/cong_truc_tuyen.dart';
-import 'package:app_shell/src/dinh_danh.dart';
+import 'package:app_shell/src/phien_ban.dart';
 import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
@@ -53,41 +51,21 @@ final class KhoBanKe implements TsuKeyValueStore {
   }
 }
 
-/// Chưa đồng ý dịch vụ trực tuyến (Q43) thì không gọi mạng; bản kê đã đệm vẫn
-/// được xét.
-final class NguonTheoDongY implements TsuManifestSource {
-  new(this._cong, [TsuManifestSource? nguon])
-    : _nguon = nguon ?? HttpTsuManifestSource();
-
-  final CongTrucTuyen _cong;
-  final TsuManifestSource _nguon;
-
-  @override
-  Future<TsuSignedManifest> fetch() async {
-    if (!_cong.value) throw StateError('chưa đồng ý trực tuyến');
-    return await _nguon.fetch();
-  }
-}
-
-/// Cổng thật của app: đồng ý trực tuyến muộn thì kiểm ngay lúc đó. Gói ký ngoài
-/// [chungChi] thì khoá kể cả khi chưa đồng ý, vì chỉ đọc tại máy.
+/// Cổng thật của app, `dungApp` gọi `check`: tải bản kê phiên bản có chữ ký,
+/// không gửi dữ liệu nào. Gói ký ngoài [chungChi] thì khoá, chỉ đọc tại máy.
 TsuUpdateGate taoCongCapNhat(
   String thuMuc,
-  String phienBan,
-  CongTrucTuyen cong, {
+  String phienBan, {
   List<String> chungChi = const [],
 }) {
-  final gate = TsuUpdateGate(
+  return TsuUpdateGate(
     product: 'compass',
     channel: kenhPhatHanh,
     platform: Platform.operatingSystem,
-    version: tachPhienBan(phienBan).ten,
+    version: tenPhienBan(phienBan),
     store: KhoBanKe(TepJson.mo('$thuMuc/ban_ke.json')),
-    source: NguonTheoDongY(cong),
     officialCerts: chungChi.join(','),
   );
-  cong.khiMo(() => unawaited(gate.check()));
-  return gate;
 }
 
 /// Bọc toàn app (MaterialApp.builder): có bản mới thì chỉ còn màn cập nhật.

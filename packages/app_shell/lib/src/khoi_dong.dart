@@ -6,12 +6,8 @@ import 'package:app_shell/src/ar.dart';
 import 'package:app_shell/src/ban_do.dart';
 import 'package:app_shell/src/bao_loi.dart';
 import 'package:app_shell/src/cong_cap_nhat.dart';
-import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/diem.dart';
-import 'package:app_shell/src/dinh_danh.dart';
 import 'package:app_shell/src/flavor.dart';
-import 'package:app_shell/src/kenh.dart';
-import 'package:app_shell/src/lam_cung.dart';
 import 'package:app_shell/src/luu_tru.dart';
 import 'package:app_shell/src/phat_trien.dart';
 import 'package:app_shell/src/phien_ban.dart';
@@ -24,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:location_feature/location_feature.dart';
 import 'package:map_feature/map_feature.dart';
+import 'package:security_sdk/security_sdk.dart';
 import 'package:settings_feature/settings_feature.dart';
 import 'package:storage/storage.dart';
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
@@ -36,19 +33,19 @@ Future<void> khoiDong(CauHinhSanPham cauHinh) async {
   dangKyGiayPhepDuLieu();
   dangKyGiayPhepBanDo();
   dangKyGiayPhepLuuTru();
-  runApp(await dungApp(cauHinh, dinhDanh: true));
+  runApp(await dungApp(cauHinh, that: true));
 }
 
 /// Mở kho lưu trữ (canh gác crash -> cài đặt -> CSDL mã hoá) rồi dựng cây
 /// app với các provider đã nối. Lỗi kho -> vẫn chạy, ở chế độ an toàn.
 /// [ghiDeThem]: thay nguồn nền tảng khác trong test (ví dụ cảm biến).
-/// [dinhDanh]: đăng ký thiết bị + kênh ký số với API (S2, S3) - tắt trong
-/// test (không mạng).
+/// [that]: app chạy thật - bật cổng cập nhật, chặn chế độ Nhà phát triển, ghi
+/// sự cố. Test để tắt (không mạng, không kênh nền tảng).
 Future<Widget> dungApp(
   CauHinhSanPham cauHinh, {
   KhoKhoa khoKhoa = const KhoKhoaNenTang(),
   bool nen = true,
-  bool dinhDanh = false,
+  bool that = false,
   List<Override> ghiDeThem = const [],
 }) async {
   phienBanApp = cauHinh.phienBan;
@@ -65,70 +62,33 @@ Future<Widget> dungApp(
   }
   if (kho != null) {
     theoDoiOnDinh(kho.danhDauOnDinh);
-    await xoaQuyenLoiCu(kho.thuMuc);
+    // Không chờ: Keystore treo thì app vẫn mở, lần sau dọn lại.
+    unawaited(xoaTepBanCu(kho.thuMuc, xoaKhoa: xoaKhoaThietBiCu));
   }
-  final kenh = kho != null && dinhDanh ? KenhApp.tao(flavor, kho) : null;
-  final dv = kho != null && kenh != null
-      ? taoDichVuDinhDanh(kho, kenh.apiGhim)
-      : null;
-  // A8a: chỉ gọi máy chủ khi người dùng đồng ý (Q43) - app.dart đồng bộ cổng
-  // theo cài đặt, đồng ý muộn ở màn giới thiệu thì dịch vụ chạy lúc đó.
-  final cong = kenh == null
-      ? null
-      : CongTrucTuyen(mo: KhoCaiDatTep(kho!.caiDat).doc().trucTuyen);
-  final capNhat = cong == null
-      ? null
-      : taoCongCapNhat(
-          kho!.thuMuc,
-          phienBanApp,
-          cong,
-          chungChi: kReleaseMode && flavor == Flavor.prod
-              ? Flavor.chungChiHopLe
-              : const [],
-        );
-  // Nút Quay lại khi đang khoá thuộc về màn cập nhật, không lọt xuống app.
-  if (capNhat != null) TsuGateBackObserver(capNhat).attach();
-  if (dv != null) batDauDinhDanh(dv, cong!);
-  // S10b: báo cáo sự cố tự xây (Q49) - chỉ ghi / gửi khi người dùng bật công
-  // tắc riêng trong Quyền riêng tư VÀ đã đồng ý trực tuyến.
-  if (kho != null && dinhDanh) {
-    final caiDat = KhoCaiDatTep(kho.caiDat);
-    bool duoc() => caiDat.doc().guiBaoLoi;
-    final hang = HangBaoLoi(TepJson.mo('${kho.thuMuc}/bao_cao_loi.json'));
-    batLoi(hang, duoc, phienBanApp);
-    if (dv != null) batDauGuiBaoLoi(hang, dv, cong!, duoc);
+  TsuUpdateGate? capNhat;
+  HangBaoLoi? hang;
+  if (kho != null && that) {
+    capNhat = taoCongCapNhat(
+      kho.thuMuc,
+      phienBanApp,
+      chungChi: kReleaseMode && flavor == Flavor.prod
+          ? Flavor.chungChiHopLe
+          : const [],
+    );
+    unawaited(capNhat.check());
+    // Nút Quay lại khi đang khoá thuộc về màn cập nhật, không lọt xuống app.
+    TsuGateBackObserver(capNhat).attach();
+    hang = HangBaoLoi(TepJson.mo('${kho.thuMuc}/bao_cao_loi.json'));
+    batLoi(hang, phienBanApp);
   }
-  // S11 (Q57): theo dõi Developer options cả khi chưa đồng ý trực tuyến (màn
-  // chặn cục bộ không cần mạng); báo server chỉ khi cổng trực tuyến mở.
-  final phatTrien = dinhDanh ? GiamSatPhatTrien() : null;
-  if (kenh != null) {
-    batDauKenh(kenh, dv, cong!, phatTrien: () => phatTrien!.hienTai);
-    phatTrien!.khiDoi = (moi) {
-      if (!moi.bat) kenh.boChanMayChu();
-      if (cong.value) unawaited(kenh.lamMoi(dv, phatTrien: moi));
-    };
-  }
-  phatTrien?.batDau();
-  // S4: kiểm tra môi trường + freeRASP, chỉ báo server (SEC-APP).
-  final rasp = kho != null && dv != null ? taoDichVuRasp(kho, dv) : null;
-  if (rasp != null) {
-    batDauRasp(rasp, cauHinh.goi, cong!, dinhDanh: dv, kenh: kenh);
-  }
+  // S11 (Q57): theo dõi Developer options, chỉ chặn tại máy.
+  final phatTrien = that ? (GiamSatPhatTrien()..batDau()) : null;
   return ProviderScope(
     overrides: [
       khoLuuTruProvider.overrideWithValue(kho),
-      dichVuDinhDanhProvider.overrideWithValue(dv),
-      kenhProvider.overrideWithValue(kenh),
       giamSatPhatTrienProvider.overrideWithValue(phatTrien),
       banProdProvider.overrideWithValue(flavor == Flavor.prod),
-      dichVuRaspProvider.overrideWithValue(rasp),
-      congTrucTuyenProvider.overrideWithValue(cong),
       congCapNhatProvider.overrideWithValue(capNhat),
-      // R3b: vị trí giả (Location.isMock) -> tín hiệu MOCK_LOCATION, chỉ báo.
-      if (rasp != null)
-        baoViTriGiaProvider.overrideWithValue(baoViTriGia(rasp, cong!)),
-      if (kho != null && dinhDanh)
-        khoaDaLuuProvider.overrideWithValue(docKhoaDaLuu(kho)),
       if (kho != null) ...[
         khoCaiDatProvider.overrideWithValue(KhoCaiDatTep(kho.caiDat)),
         khoTuyChonLaBanProvider.overrideWithValue(
@@ -144,19 +104,35 @@ Future<Widget> dungApp(
       ...noiDiem(kho),
       ...noiBanDo(flavor),
       ...noiAr(),
-      ...noiRiengTu(kho),
+      ...noiRiengTu(kho, baoLoi: hang),
       ...ghiDeThem,
     ],
     child: LaBanApp(cauHinh: cauHinh),
   );
 }
 
-/// Xoá tệp quyền lợi của gói Pro đã bỏ (ADR-0003). Không có tệp hay không xoá
-/// được -> bỏ qua, app chạy tiếp.
-Future<void> xoaQuyenLoiCu(String thuMuc) async {
-  try {
-    await File('$thuMuc/quyen_loi.json').delete();
-  } on FileSystemException {
-    return;
+/// Tệp của các phần đã bỏ: gói Pro (ADR-0003); định danh thiết bị, giám sát an
+/// toàn, cấu hình từ xa (ADR-0004).
+const _tepBanCu = [
+  'quyen_loi.json',
+  'dinh_danh.json',
+  'rasp.json',
+  'cau_hinh_tu_xa.json',
+];
+
+/// Dọn dữ liệu của phần đã bỏ. Có tệp định danh nghĩa là bản cũ từng tạo khoá
+/// thiết bị nên gọi [xoaKhoa] trước; không có tệp hay không xoá được thì bỏ
+/// qua, app chạy tiếp.
+Future<void> xoaTepBanCu(
+  String thuMuc, {
+  required Future<void> Function() xoaKhoa,
+}) async {
+  if (File('$thuMuc/dinh_danh.json').existsSync()) await xoaKhoa();
+  for (final ten in _tepBanCu) {
+    try {
+      await File('$thuMuc/$ten').delete();
+    } on FileSystemException {
+      continue;
+    }
   }
 }

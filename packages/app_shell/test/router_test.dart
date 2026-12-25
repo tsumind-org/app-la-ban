@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:app_shell/src/flavor.dart';
-import 'package:app_shell/src/khoi_dong.dart';
 import 'package:app_shell/src/router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,16 +32,5 @@ void main() {
     expect(c(Flavor.prod).appName, 'La bàn');
     expect(c(Flavor.prod).goi, 'com.tsudev.laban');
     expect(c(Flavor.dev).goi, 'com.tsudev.laban.dev');
-  });
-
-  test('tệp quyền lợi của gói Pro cũ bị xoá, chạy lại vô hại', () async {
-    final thuMuc = Directory.systemTemp.createTempSync('laban-ql');
-    addTearDown(() => thuMuc.deleteSync(recursive: true));
-    final cu = File('${thuMuc.path}/quyen_loi.json')..writeAsStringSync('{}');
-    final khac = File('${thuMuc.path}/cai_dat.json')..writeAsStringSync('{}');
-    await xoaQuyenLoiCu(thuMuc.path);
-    await xoaQuyenLoiCu(thuMuc.path);
-    expect(cu.existsSync(), isFalse);
-    expect(khac.existsSync(), isTrue);
   });
 }
