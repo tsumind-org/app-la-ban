@@ -69,5 +69,5 @@ Phiếu này không mang uỷ quyền: tạo app, gửi duyệt, khoá ký và c
   1. Việc trước đó ở `dell` là xoay khoá sao lưu (XK3), đã xong, không sửa tệp nào thuộc `BG-0037`. Hiện chỉ một phiên làm phiếu này.
   2. Có khoá tải lên (kiểm tệp có tồn tại, không đọc nội dung). Dựng AAB tại `dell`.
   3. Không vướng việc đang làm. Có một điểm phải sửa: theo trang An toàn dữ liệu của Google, dữ liệu xử lý tạm thời vẫn phải khai trong biểu mẫu. Hồ sơ đổi từ "Không thu thập" sang
-     "Vị trí gần đúng, xử lý tạm thời" cho phần tải ô bản đồ.
-- **Ghi chú cho phiên gửi**: trang `https://tsumind.com/privacy/compass` vẫn 404, là điều kiện chặn của tờ An toàn dữ liệu và việc gửi duyệt; cần phiên repo `tsumind` xử lý `XD-0105`.
+     "Vị trí gần đúng" cho phần tải ô bản đồ.
+- **Ghi chú cho phiên gửi**: trang `https://tsumind.com/privacy/compass` đã trả 200 (đo 26/12/2026); câu "không nhận vị trí" ở đó cần sửa cho khớp tờ khai, theo phiếu gửi repo `tsumind`.

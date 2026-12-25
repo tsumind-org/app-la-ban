@@ -2,7 +2,7 @@
 
 ## 26/12/2026 - tạo app, điền hồ sơ (máy `dell`)
 
-Mã app trên Play Console: `4974495072899110401`. Chủ dự án đồng ý trong phiên trước khi tạo app và cấp quyền.
+Chủ dự án đồng ý trong phiên trước khi tạo app và cấp quyền.
 
 **Bằng tài khoản chủ sở hữu** (xong thì đã đăng xuất, xoá hồ sơ Edge):
 
@@ -22,9 +22,10 @@ Mã app trên Play Console: `4974495072899110401`. Chủ dự án đồng ý tro
 | Sức khoẻ | Không có | Đã lưu |
 | Mức phân loại nội dung | IARC 3+, PEGI 3, ESRB mọi người | Đã lưu |
 | Đối tượng mục tiêu | 13-15, 16-17, 18 trở lên | Đã lưu |
-| An toàn dữ liệu | Vị trí ước chừng, xử lý tạm thời, không chia sẻ | Bản nháp, chờ trang quyền riêng tư |
-| Chính sách quyền riêng tư | `https://tsumind.com/privacy/compass` | Chưa điền, trang còn 404 (`XD-0105`) |
+| An toàn dữ liệu | Vị trí ước chừng, không phải xử lý tạm thời, không chia sẻ | Đã lưu |
+| Chính sách quyền riêng tư | `https://tsumind.com/privacy/compass` | Đã lưu |
 | Tư cách người bán | - | Chưa điền, chờ chủ dự án |
+| Trang cửa hàng (chữ, biểu tượng, ảnh nổi bật, 6 ảnh) | theo `play-listing.md`; không gắn nhãn AI | Đã lưu, đã đọc lại |
 | Danh mục, thẻ, liên hệ | theo hồ sơ mục 2 | Đã lưu, đã đọc lại |
 
-Chưa gửi duyệt.
+Chưa gửi duyệt. Trước khi gửi: trang quyền riêng tư ở `tsumind.com` phải sửa xong câu về vị trí (`XD-0112` ở repo `tsumind`).

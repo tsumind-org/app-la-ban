@@ -47,13 +47,13 @@ html[data-khien-nghi] [data-nhay-cam] {
 
 [data-theme='light'] .khien-phu {
   background:
-    radial-gradient(48rem 28rem at 50% -8rem, color-mix(in srgb, var(--lb-color-primary, #b14c03) 10%, transparent), transparent 70%),
+    radial-gradient(48rem 28rem at 50% -8rem, color-mix(in srgb, var(--lb-color-primary, #ae4c05) 10%, transparent), transparent 70%),
     var(--lb-color-bg, #eef1f5);
   color: var(--lb-color-text, #0a0a0a);
 }
 
 [data-theme='light'] .khien-phu h2 {
-  color: var(--lb-color-primary-deep, #974001);
+  color: var(--lb-color-primary-deep, #943f03);
 }
 
 .khien-phu p {

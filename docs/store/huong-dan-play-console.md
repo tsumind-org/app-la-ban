@@ -73,7 +73,7 @@ Chỉ mở được sau A3.
 Áp dụng khi bản đầu tiên sau `0.1.0-beta.17` thay bản cũ ở MỌI kênh (Play xét theo mọi bản còn hoạt động).
 
 1. "Ứng dụng có thu thập hoặc chia sẻ bất kỳ loại dữ liệu người dùng bắt buộc nào không?" -> **Có**. Mã hoá khi truyền -> **Có**. Yêu cầu xoá -> **Không**.
-   Loại dữ liệu: chỉ **Vị trí gần đúng** - thu thập, xử lý tạm thời, không bắt buộc, "Chức năng của ứng dụng", không chia sẻ (`google-play.md` mục 3).
+   Loại dữ liệu: chỉ **Vị trí gần đúng** - thu thập, không phải xử lý tạm thời, không bắt buộc, "Chức năng của ứng dụng", không chia sẻ (`google-play.md` mục 3).
 2. Phương thức tạo tài khoản -> **Ứng dụng của tôi không cho phép người dùng tạo tài khoản**; câu phụ -> **Không**.
 3. Xem trước phải ghi không chia sẻ dữ liệu với bên thứ ba -> **Lưu**.
 
@@ -113,7 +113,7 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
    - Hình ảnh nổi bật 1024 x 500: `design/store/play-feature-1024x500.png`.
    - Ảnh chụp màn hình điện thoại: `design/store/play/vi/light-1-la-ban.png` ... `light-6-rieng-tu.png` (đúng thứ tự số).
    - Máy tính bảng 7 / 10 inch, Chromebook, video YouTube: để trống (không bắt buộc).
-   - Ảnh từ WSL: mở `\\wsl.localhost\Ubuntu\home\devtsuitstmy\projects\app-la-ban\design\store` trong hộp chọn tệp Windows.
+   - Ảnh từ WSL: trong hộp chọn tệp Windows, mở thư mục `design\store` của repo qua `\\wsl.localhost\`.
 4. **Bản dịch**: không thêm. Nếu còn bản **en-US** thì **Quản lý bản dịch** -> xoá (chỉ tiếng Việt).
 5. **Lưu** (hoặc **Lưu dưới dạng bản nháp** nếu chưa đủ ảnh). Bước 2 "Bài đánh giá" bỏ qua.
 

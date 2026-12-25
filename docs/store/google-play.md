@@ -47,11 +47,11 @@ quản lý kênh thử và người thử, trang cửa hàng, nội dung khai b�
 | An toàn dữ liệu | Yêu cầu xoá dữ liệu | `Không`, vì máy chủ không giữ dữ liệu nào để xoá | `workers/ban-do` | - | 26/12/2026 |
 | An toàn dữ liệu | Loại dữ liệu | chỉ `Vị trí gần đúng` | `packages/map_feature/lib/src/domain/ban_do.dart` (ô nhỏ nhất mức 14, khoảng 5 km2) | - | 26/12/2026 |
 | An toàn dữ liệu > Vị trí gần đúng | Thu thập hay chia sẻ | `Thu thập`; không chia sẻ | Cloudflare là bên xử lý thay mặt TsuMIND | - | 26/12/2026 |
-| An toàn dữ liệu > Vị trí gần đúng | Xử lý tạm thời | `Có` | `workers/ban-do/wrangler.toml` tắt nhật ký, `test/cau-hinh.test.ts` chặn bật lại | - | 26/12/2026 |
+| An toàn dữ liệu > Vị trí gần đúng | Xử lý tạm thời | `Không` | Worker không ghi, nhưng Cloudflare có thể giữ sự kiện bảo mật gồm ô bản đồ (`data-safety.md` mục 3) | - | 26/12/2026 |
 | An toàn dữ liệu > Vị trí gần đúng | Bắt buộc hay không bắt buộc | `Người dùng có thể chọn` | la bàn chạy đủ khi không mở tab Bản đồ | - | 26/12/2026 |
 | An toàn dữ liệu > Vị trí gần đúng | Mục đích | `Chức năng của ứng dụng` | hiển thị bản đồ | - | 26/12/2026 |
 
-Lý do khai "Có": `data-safety.md` mục 3. Theo Google, dữ liệu xử lý tạm thời phải khai trong biểu mẫu nhưng không hiện ở trang cửa hàng.
+Lý do khai "Có": `data-safety.md` mục 3. Trang cửa hàng sẽ hiện "Vị trí gần đúng" là dữ liệu có thu thập.
 
 ## 4. Nội dung ứng dụng
 
@@ -69,6 +69,7 @@ Lý do khai "Có": `data-safety.md` mục 3. Theo Google, dữ liệu xử lý t
 | Mức phân loại nội dung | Mua hàng kỹ thuật số | `Không` | ADR-0003 | - | 26/12/2026 |
 | Đối tượng mục tiêu | Nhóm tuổi | 13-15, 16-17, 18 trở lên | IDENTITY.md | không chọn dưới 13 | 26/12/2026 |
 | Đối tượng mục tiêu | Có thể vô tình thu hút trẻ em | `Không` | giao diện công cụ, xem 6 ảnh | - | 26/12/2026 |
+| Trang cửa hàng | Khai báo các thành phần do AI tạo (17262077) | `Không gắn nhãn cho các thành phần` | biểu tượng, ảnh nổi bật: script `tools/build/thuong-hieu.mjs` vẽ từ hình vector; 6 ảnh màn hình: `tools/build/anh-store.sh` chụp app thật | - | 26/12/2026 |
 | Nội dung ứng dụng | Tư cách người bán và Điều khoản dịch vụ ở cấp ứng dụng | chủ dự án quyết định trong phiên; điều khoản `https://tsumind.com/terms` | IDENTITY.md; `STORE_SUBMISSION.md` mục 2.1 | pháp lý | 26/12/2026 |
 | Nội dung ứng dụng | Ứng dụng của chính phủ | `Không` | sản phẩm của TsuMIND | - | 26/12/2026 |
 | Nội dung ứng dụng | Tính năng tài chính | `Ứng dụng của tôi không cung cấp bất kỳ tính năng tài chính nào` | app không có | - | 26/12/2026 |

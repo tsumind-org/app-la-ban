@@ -376,7 +376,7 @@
   "@locTitle": {
     "description": "Tiêu đề màn vị trí / telemetry"
   },
-  "locIntro": "Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Vị trí chỉ dùng trên máy, không gửi đi.",
+  "locIntro": "Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.",
   "@locIntro": {
     "description": "Lời mời bật vị trí (trước khi hỏi quyền)"
   },
@@ -1460,11 +1460,11 @@
   "@noticeDevice": {
     "description": "Thông báo dữ liệu: dữ liệu trên máy"
   },
-  "noticeSensors": "Vị trí, camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.",
+  "noticeSensors": "Toạ độ chính xác, hình camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.",
   "@noticeSensors": {
     "description": "Thông báo dữ liệu: cảm biến, quyền"
   },
-  "noticeNetwork": "Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ ở vùng bạn xem. Không có tài khoản, không theo dõi, không quảng cáo.",
+  "noticeNetwork": "Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi, không quảng cáo.",
   "noticeRights": "Bạn có thể xem, xuất và xoá dữ liệu bất cứ lúc nào trong Cài đặt > Quyền riêng tư.",
   "@noticeRights": {
     "description": "Thông báo dữ liệu: quyền của người dùng"

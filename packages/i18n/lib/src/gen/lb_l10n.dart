@@ -537,7 +537,7 @@ abstract class LbL10n {
   /// Lời mời bật vị trí (trước khi hỏi quyền)
   ///
   /// In vi, this message translates to:
-  /// **'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Vị trí chỉ dùng trên máy, không gửi đi.'**
+  /// **'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.'**
   String get locIntro;
 
   /// Nút xin quyền vị trí
@@ -1701,13 +1701,13 @@ abstract class LbL10n {
   /// Thông báo dữ liệu: cảm biến, quyền
   ///
   /// In vi, this message translates to:
-  /// **'Vị trí, camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.'**
+  /// **'Toạ độ chính xác, hình camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.'**
   String get noticeSensors;
 
   /// No description provided for @noticeNetwork.
   ///
   /// In vi, this message translates to:
-  /// **'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ ở vùng bạn xem. Không có tài khoản, không theo dõi, không quảng cáo.'**
+  /// **'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi, không quảng cáo.'**
   String get noticeNetwork;
 
   /// Thông báo dữ liệu: quyền của người dùng
