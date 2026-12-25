@@ -39,6 +39,9 @@ if [ "$THU" = 0 ]; then
   [ -z "$(git status --porcelain)" ] || { echo "Cây git chưa sạch" >&2; exit 1; }
   git fetch -q origin main
   [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "main chưa trùng origin/main" >&2; exit 1; }
+  # Chưa có cổng cập nhật hoặc bản kê chưa có mục sản phẩm thì không phát hành (APP_INTEGRITY 8.1).
+  .standards/scripts/check-install-update.sh --phat-hanh
+  python3 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "$TEN"
   ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || { echo "Tag $TAG đã có - tăng version trong app/pubspec.yaml" >&2; exit 1; }
 fi
 
@@ -123,7 +126,7 @@ if [ "$GITHUB" = 1 ]; then
     echo "- \`la-ban_${TEN}_android-armv7.apk\`: máy Android 32-bit đời cũ (Android $MIN_SDK+) - chỉ dùng khi bản arm64 không cài được"
     echo
     echo "Kiểm toàn vẹn: \`sha256sum -c SHA256SUMS.txt\`. Chứng chỉ ký SHA-256: \`$CERT\`."
-    echo "Tải công khai + hướng dẫn cài: https://compass.tsudev.com/tai-ve"
+    echo "Tải công khai + hướng dẫn cài: https://compass.tsumind.com/tai-ve/"
   } > "$TAM/ghi-chu.md"
   gh release create "$TAG" "$RA"/*.apk "$RA/SHA256SUMS.txt" --target main $PRE --title "La bàn $TEN" --notes-file "$TAM/ghi-chu.md"
   git fetch -q --tags

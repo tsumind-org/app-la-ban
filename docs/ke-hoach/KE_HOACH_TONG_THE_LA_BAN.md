@@ -962,6 +962,17 @@ Console (RevenueCat KHÔNG còn cần - Q55; AdMob KHÔNG cần - M1b huỷ, Q69
   trên main sạch -> `./tools/build/deploy-web.sh landing`.
 - Phát sinh -> S3: `/v1/status` đọc `latest.json` để app báo có bản mới (bản tải ngoài Play chưa có cơ chế tự cập nhật).
 
+### CN1 - Bắt buộc cập nhật (LO-0072, APP_INTEGRITY 2.2)
+- Kết quả (25/12/2026): có bản mới thì khoá, đúng hai nút, bản kê có chữ ký ở `tsumind.com` qua gói chung `tsumind_update_gate`. Khoá thì gỡ app bên
+  dưới nên cảm biến, camera, vị trí đều nhả. Chưa đồng ý dịch vụ trực tuyến (Q43) thì không gọi mạng. Trang mở từ app sang `compass.tsumind.com`;
+  link chia sẻ điểm `/w/` giữ `compass.tsudev.com` vì App Links khai tên đó.
+
+### CN2 - Cập nhật một chạm và ký hiệu bản cũ (hạn: trước bản phát hành kế tiếp)
+- [ ] Đăng ký sản phẩm `compass` (kênh `github`, `play`) vào bản kê ở repo `tsumind`, đặt bí mật nâng kênh.
+- [ ] Tải, kiểm chữ ký, cài APK ngay trong app (APP_INTEGRITY 2.7); tự mở lại sau cập nhật.
+- [ ] Huy hiệu bản cũ (2.6), modal "Phiên bản không chính thức" (2.3).
+- [ ] App Links cho `compass.tsumind.com`, tên miền API mới; thử trên máy thật.
+
 ### I1 - iOS (đầu năm 2027, QUYET_DINH Q33)
 - Làm: build iOS trên Mac / Codemagic (Q6); scheme flavor dev/staging/prod; plugin `storage` Keychain + `sensors` CoreMotion
   thử thật; App Attest (client + xác minh attestation / assertion ở Worker); kiểm tra jailbreak (S4 phần iOS); Privacy Manifest

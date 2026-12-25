@@ -66,6 +66,6 @@ bool choPhepTrucTuyen(DongYXuLy? d) =>
 /// Trang Chính sách quyền riêng tư đầy đủ theo ngôn ngữ đang hiển thị.
 Uri urlChinhSach(String maNgonNgu) => Uri.parse(
   maNgonNgu == 'vi'
-      ? 'https://compass.tsudev.com/quyen-rieng-tu/'
-      : 'https://compass.tsudev.com/en/privacy/',
+      ? 'https://compass.tsumind.com/quyen-rieng-tu/'
+      : 'https://compass.tsumind.com/en/privacy/',
 );

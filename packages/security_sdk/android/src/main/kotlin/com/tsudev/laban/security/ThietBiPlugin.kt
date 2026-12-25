@@ -314,7 +314,7 @@ class ThietBiPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAw
     private companion object {
         const val KEYSTORE = "AndroidKeyStore"
         const val BI_DANH = "la_ban_thiet_bi_v1"
-        const val TRANG_CHO_PHEP = "https://compass.tsudev.com/"
+        const val TRANG_CHO_PHEP = "https://compass.tsumind.com/"
         const val THU_CHO_PHEP = "mailto:privacy@tsudev.com?"
         const val PLAY_GOI_CHO_PHEP = "https://play.google.com/store/account/subscriptions?"
     }

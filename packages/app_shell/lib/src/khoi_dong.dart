@@ -5,6 +5,7 @@ import 'package:app_shell/src/app.dart';
 import 'package:app_shell/src/ar.dart';
 import 'package:app_shell/src/ban_do.dart';
 import 'package:app_shell/src/bao_loi.dart';
+import 'package:app_shell/src/cong_cap_nhat.dart';
 import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/diem.dart';
 import 'package:app_shell/src/dinh_danh.dart';
@@ -24,6 +25,7 @@ import 'package:location_feature/location_feature.dart';
 import 'package:map_feature/map_feature.dart';
 import 'package:settings_feature/settings_feature.dart';
 import 'package:storage/storage.dart';
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 /// Điểm vào chung của mọi flavor. Màn chờ native giữ tới khung đầu, nên mở
 /// kho trước `runApp` không làm nháy theme / màn giới thiệu.
@@ -73,6 +75,11 @@ Future<Widget> dungApp(
   final cong = kenh == null
       ? null
       : CongTrucTuyen(mo: KhoCaiDatTep(kho!.caiDat).doc().trucTuyen);
+  final capNhat = cong == null
+      ? null
+      : taoCongCapNhat(kho!.thuMuc, phienBanApp, cong);
+  // Nút Quay lại khi đang khoá thuộc về màn cập nhật, không lọt xuống app.
+  if (capNhat != null) TsuGateBackObserver(capNhat).attach();
   if (dv != null) batDauDinhDanh(dv, cong!);
   // S10b: báo cáo sự cố tự xây (Q49) - chỉ ghi / gửi khi người dùng bật công
   // tắc riêng trong Quyền riêng tư VÀ đã đồng ý trực tuyến.
@@ -108,6 +115,7 @@ Future<Widget> dungApp(
       banProdProvider.overrideWithValue(flavor == Flavor.prod),
       dichVuRaspProvider.overrideWithValue(rasp),
       congTrucTuyenProvider.overrideWithValue(cong),
+      congCapNhatProvider.overrideWithValue(capNhat),
       // R3b: vị trí giả (Location.isMock) -> tín hiệu MOCK_LOCATION, chỉ báo.
       if (rasp != null)
         baoViTriGiaProvider.overrideWithValue(baoViTriGia(rasp, cong!)),

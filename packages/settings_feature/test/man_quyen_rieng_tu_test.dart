@@ -200,7 +200,7 @@ void main() {
     await tester.pump();
     expect(
       g.mo.single.toString(),
-      'https://compass.tsudev.com/quyen-rieng-tu/',
+      'https://compass.tsumind.com/quyen-rieng-tu/',
     );
 
     await _toi(tester, 'ma-thiet-bi');

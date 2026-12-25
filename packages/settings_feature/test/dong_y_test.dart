@@ -175,11 +175,11 @@ void main() {
     test('chính sách theo ngôn ngữ', () {
       expect(
         urlChinhSach('vi').toString(),
-        'https://compass.tsudev.com/quyen-rieng-tu/',
+        'https://compass.tsumind.com/quyen-rieng-tu/',
       );
       expect(
         urlChinhSach('en').toString(),
-        'https://compass.tsudev.com/en/privacy/',
+        'https://compass.tsumind.com/en/privacy/',
       );
       expect(urlChinhSach('en_XA').path, '/en/privacy/');
     });
