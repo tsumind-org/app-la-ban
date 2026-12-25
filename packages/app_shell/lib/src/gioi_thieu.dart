@@ -8,9 +8,7 @@ import 'package:i18n/i18n.dart';
 import 'package:settings_feature/settings_feature.dart';
 
 /// Màn giới thiệu lần đầu: logo động (cùng biểu tượng với splash native ->
-/// chuyển mượt), một câu giới thiệu, thông báo xử lý dữ liệu (NĐ 13/2023) và
-/// hai lựa chọn: đồng ý gửi dữ liệu bảo mật kỹ thuật, hoặc chỉ dùng ngoại
-/// tuyến. Hiện lại (không còn bước chào) khi thông báo có bản mới.
+/// chuyển mượt), một câu giới thiệu, dữ liệu nằm ở đâu và nút Bắt đầu.
 class ManGioiThieu extends ConsumerWidget {
   const new({super.key});
 
@@ -59,8 +57,6 @@ class ManGioiThieu extends ConsumerWidget {
                           ),
                           const SizedBox(height: LbSpacing.lg),
                           const ThongBaoDuLieu(),
-                          const SizedBox(height: LbSpacing.xs),
-                          Text(l10n.consentOfflineHint, style: chu.bodySmall),
                         ],
                       ),
                     ),
@@ -77,21 +73,13 @@ class ManGioiThieu extends ConsumerWidget {
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 480),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    FilledButton(
-                      key: const ValueKey('bat-dau'),
-                      onPressed: () => tb.datDongY(trucTuyen: true),
-                      child: Text(l10n.consentAccept),
-                    ),
-                    const SizedBox(height: LbSpacing.xs),
-                    OutlinedButton(
-                      key: const ValueKey('ngoai-tuyen'),
-                      onPressed: () => tb.datDongY(trucTuyen: false),
-                      child: Text(l10n.consentOffline),
-                    ),
-                  ],
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    key: const ValueKey('bat-dau'),
+                    onPressed: tb.xongGioiThieu,
+                    child: Text(l10n.onboardingStart),
+                  ),
                 ),
               ),
             ),

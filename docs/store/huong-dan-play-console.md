@@ -71,40 +71,12 @@ Chỉ mở được sau A3.
 4. **Lưu**.
 
 ### A6. An toàn dữ liệu (ảnh 06) - khớp `docs/store/data-safety.md`
-Bấm **Tiếp theo** ở bước 1 "Tổng quan".
 
-**Bước 2 - Bảo mật và thu thập dữ liệu**
-| Câu hỏi | Chọn |
-|---|---|
-| Ứng dụng có thu thập hoặc chia sẻ loại dữ liệu người dùng bắt buộc nào không? | **Có** |
-| Mọi dữ liệu người dùng mà ứng dụng thu thập có được mã hoá khi truyền không? | **Có** |
-| Ứng dụng cho phép người dùng tạo tài khoản theo cách nào? | **Ứng dụng của tôi không cho phép người dùng tạo tài khoản** |
-| (nếu hỏi) Đường liên kết yêu cầu xoá dữ liệu | `https://compass.tsudev.com/quyen-rieng-tu` (mục quyền của bạn: email privacy@tsumind.com + mã thiết bị) |
-| (nếu hỏi) Người dùng có thể yêu cầu xoá dữ liệu? | **Có** |
+Áp dụng khi bản đầu tiên sau `0.1.0-beta.17` thay bản cũ ở MỌI kênh (Play xét theo mọi bản còn hoạt động).
 
-**Bước 3 - Loại dữ liệu**: tích ĐÚNG 5 loại, không tích gì khác:
-- **Vị trí** > **Vị trí gần đúng**
-- **Thông tin tài chính** > **Nhật ký mua hàng**
-- **Thông tin và hiệu suất ứng dụng** > **Nhật ký sự cố**, **Thông tin chẩn đoán**
-- **Mã thiết bị hoặc mã khác** > **Mã thiết bị hoặc mã khác**
-
-KHÔNG tích: Vị trí chính xác (xử lý trên máy), Ảnh / Video (camera AR không lưu, ảnh điểm mốc ở trên máy), Thông tin cá
-nhân, Danh bạ, Hoạt động ứng dụng, Tệp và tài liệu.
-
-**Bước 4 - Sử dụng và xử lý dữ liệu**: bấm mũi tên từng loại, điền:
-
-| Loại | Thu thập | Chia sẻ | Xử lý tạm thời? | Bắt buộc / tuỳ chọn | Mục đích |
-|---|---|---|---|---|---|
-| Vị trí gần đúng | Có | Không | Không | **Người dùng có thể chọn** | Ngăn chặn gian lận, bảo mật và tuân thủ |
-| Nhật ký sự cố | Có | Không | Không | **Người dùng có thể chọn** (công tắc "Gửi báo cáo sự cố", mặc định tắt) | Chức năng ứng dụng |
-| Thông tin chẩn đoán | Có | **Có** (Talsec - freeRASP) | Không | **Người dùng có thể chọn** | Ngăn chặn gian lận, bảo mật và tuân thủ |
-| Mã thiết bị hoặc mã khác | Có | **Có** (Talsec - freeRASP) | Không | **Người dùng có thể chọn** | Ngăn chặn gian lận, bảo mật và tuân thủ |
-
-"Người dùng có thể chọn" đúng vì chọn "Chỉ dùng ngoại tuyến" ở màn giới thiệu thì app không gửi gì. KHÔNG tích mục đích
-Quảng cáo, Phân tích, Cá nhân hoá, Liên lạc của nhà phát triển.
-
-**Bước 5 - Xem trước** -> đối chiếu phần "Chia sẻ dữ liệu" chỉ có 2 dòng (Thông tin chẩn đoán, Mã thiết bị) -> **Lưu**.
-Mẹo: sau khi lưu bấm **Xuất sang CSV**, gửi agent lưu vào `docs/store/` để lần sau **Nhập từ CSV**.
+1. "Ứng dụng có thu thập hoặc chia sẻ bất kỳ loại dữ liệu người dùng bắt buộc nào không?" -> **Không**.
+2. Phương thức tạo tài khoản -> **Ứng dụng của tôi không cho phép người dùng tạo tài khoản**; câu phụ -> **Không**.
+3. Xem trước phải ghi không thu thập, không chia sẻ dữ liệu -> **Lưu**.
 
 ### A7. Ứng dụng của chính phủ (ảnh 07)
 Chọn **Không** -> **Lưu**.
@@ -296,6 +268,9 @@ Mục tiêu: máy của người duyệt / pre-launch report (luôn bật ADB, n
    app cần cảm biến từ trường / vị trí, chạy ngoại tuyến, cơ chế bảo mật chỉ chặn máy root / bị can thiệp.
 8. **E1.1 - E1.3 đã xong** và agent đã báo "kiểm E1 đạt" (bước E1.4).
 9. Gửi -> ghi ngày giờ gửi vào `AGENTS_LOG.md` (báo agent) để đếm hạn E1 (30 ngày).
+
+> **26/12/2026 (ADR-0004)**: app sau `0.1.0-beta.17` không còn đọc cấu hình từ xa nên E1.1 và E2 không có tác dụng với bản mới. Cách xử
+> lý màn chặn Nhà phát triển khi Google duyệt: xem Phase Play Console trong `docs/PLAN.md`, chốt trước khi gửi.
 
 ### E1. Tắt chặn cho kỳ duyệt (làm TRƯỚC khi gửi, cùng ngày)
 **E1.1 - App (SOC, cần 2 Security Admin):**

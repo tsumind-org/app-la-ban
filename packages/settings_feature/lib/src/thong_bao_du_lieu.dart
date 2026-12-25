@@ -3,13 +3,11 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:i18n/i18n.dart';
-import 'package:settings_feature/src/domain/dong_y.dart';
+import 'package:settings_feature/src/domain/xuat_du_lieu.dart';
 import 'package:settings_feature/src/hanh_dong_rieng_tu.dart';
 
-/// Thông báo xử lý dữ liệu (NĐ 13/2023 Điều 13): dữ liệu gì, ở đâu, gửi cho
-/// ai, lưu bao lâu, quyền của người dùng + liên kết chính sách đầy đủ. Dùng ở
-/// màn giới thiệu (trước khi chọn) và đầu màn Quyền riêng tư (xem lại).
-/// Nội dung đổi -> tăng [banThongBaoDuLieu].
+/// Dữ liệu nằm ở đâu, app dùng mạng vào việc gì, quyền của người dùng + liên
+/// kết chính sách đầy đủ. Dùng ở màn giới thiệu và đầu màn Quyền riêng tư.
 class ThongBaoDuLieu extends ConsumerWidget {
   const new({super.key});
 
@@ -29,8 +27,7 @@ class ThongBaoDuLieu extends ConsumerWidget {
         for (final y in [
           l10n.noticeDevice,
           l10n.noticeSensors,
-          l10n.noticeSecurity,
-          l10n.noticeRetention,
+          l10n.noticeNetwork,
           l10n.noticeRights,
         ])
           _Y(y),

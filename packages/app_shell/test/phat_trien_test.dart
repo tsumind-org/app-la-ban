@@ -1,9 +1,7 @@
-import 'package:app_shell/src/kenh.dart';
 import 'package:app_shell/src/phat_trien.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:network/network.dart';
 import 'package:security_sdk/security_sdk.dart';
 import 'package:test_kit/test_kit.dart';
 
@@ -25,6 +23,8 @@ final class _Kenh implements KenhPhatTrien {
 }
 
 void main() {
+  setUpAll(napFontThat);
+
   late _Kenh kenh;
   late GiamSatPhatTrien g;
 
@@ -42,28 +42,10 @@ void main() {
         g.dung();
       });
 
-  Widget app({
-    bool prod = true,
-    TinhTrangThietBi? tt,
-    Set<String> tat = const {},
-  }) => appThu(
+  Widget app({bool prod = true}) => appThu(
     them: [
       giamSatPhatTrienProvider.overrideWithValue(g),
       banProdProvider.overrideWithValue(prod),
-      tinhTrangProvider.overrideWithValue(tt),
-      cauHinhTuXaProvider.overrideWithValue(
-        tat.isEmpty
-            ? null
-            : CauHinhTuXa(
-                phatHanh: 1,
-                het: 1 << 40,
-                toiThieu: 0,
-                khuyenNghi: 0,
-                tat: tat,
-                pin: const [],
-                gocThem: const [],
-              ),
-      ),
     ],
   );
 
@@ -107,35 +89,10 @@ void main() {
     expect(find.byKey(const ValueKey('man-chan-phat-trien')), findsNothing);
   });
 
-  tw('máy đã tắt nhưng máy chủ còn báo -> vẫn chặn, giải thích cần mạng', (
-    tester,
-  ) async {
-    datHeThong(tester, oChup.first);
-    kenh.t = TrangThaiPhatTrien.sach;
-    await g.kiem();
-    await tester.pumpWidget(
-      app(
-        tt: const TinhTrangThietBi(
-          trangThai: TrangThaiThietBi.clean,
-          mucTin: MucTin.device,
-          cheDoPhatTrien: true,
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('man-chan-phat-trien')), findsOneWidget);
-    expect(find.textContaining('Máy chủ vẫn ghi nhận'), findsOneWidget);
-  });
-
-  tw('staging / dev chỉ ghi nhận; kill-switch chanDevMode tắt màn chặn', (
-    tester,
-  ) async {
+  tw('staging / dev không chặn', (tester) async {
     datHeThong(tester, oChup.first);
     await g.kiem();
     await tester.pumpWidget(app(prod: false));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('man-chan-phat-trien')), findsNothing);
-    await tester.pumpWidget(app(tat: {khoaTatChanPhatTrien}));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('man-chan-phat-trien')), findsNothing);
   });

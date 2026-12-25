@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   S3 (SEC-NET): cấm HTTP, chỉ tin CA HỆ THỐNG (không CA người dùng cài thêm - chống proxy MITM).
-  Kênh API của app đi qua dart:io (ghim CA ở packages/network, xoay bằng Remote Config ký số); pin-set dưới đây
-  phủ thêm mọi kết nối native tới compass-api (cùng bộ CA - tools/build/goc-tin-cay.mjs). Hết hạn pin-set
+  Pin-set dưới đây phủ kết nối tải ô bản đồ tới compass-api (cùng bộ CA - tools/build/goc-tin-cay.mjs). Hết hạn pin-set
   = Android ngừng áp pin (không khoá app) - gia hạn trước mỗi bản phát hành.
 -->
 <network-security-config>

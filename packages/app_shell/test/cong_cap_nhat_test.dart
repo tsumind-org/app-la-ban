@@ -3,10 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:app_shell/src/cong_cap_nhat.dart';
-import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/flavor.dart';
-import 'package:app_shell/src/kenh.dart';
-import 'package:app_shell/src/luu_tru.dart';
 import 'package:compass_feature/compass_feature.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:cryptography/dart.dart';
@@ -16,7 +13,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:i18n/i18n.dart';
-import 'package:network/network.dart';
 import 'package:settings_feature/settings_feature.dart';
 import 'package:storage/storage.dart';
 import 'package:test_kit/test_kit.dart';
@@ -104,29 +100,6 @@ void main() {
     ],
   );
 
-  test('kill-switch từ Remote Config tắt cờ tương ứng', () {
-    final c = ProviderContainer(
-      overrides: [
-        cauHinhTuXaProvider.overrideWithValue(
-          CauHinhTuXa(
-            phatHanh: 1,
-            het: 1 << 52,
-            toiThieu: 1,
-            khuyenNghi: 1,
-            tat: const {'ban-do', 'ar'},
-            pin: [for (final g in gocTinCay) g.pin],
-            gocThem: const [],
-          ),
-        ),
-      ],
-    );
-    addTearDown(c.dispose);
-    final co = c.read(coTinhNangProvider);
-    expect(co[CoTinhNang.banDo], isFalse);
-    expect(co[CoTinhNang.ar], isFalse);
-    expect(co[CoTinhNang.chiaSe], isTrue);
-  });
-
   test('phiên bản trong pubspec đúng khuôn nên cổng thật có hiệu lực', () {
     final v = RegExp(
       r'^version: (\S+)',
@@ -134,21 +107,10 @@ void main() {
     ).firstMatch(File('../../app/pubspec.yaml').readAsStringSync())![1]!;
     final tam = Directory.systemTemp.createTempSync('laban');
     addTearDown(() => tam.deleteSync(recursive: true));
-    final g = taoCongCapNhat(tam.path, v, CongTrucTuyen(mo: false));
+    final g = taoCongCapNhat(tam.path, v);
     expect(g.isActive, isTrue);
     expect(kenhPhatHanh, 'github');
     expect(const TsuLinkPolicy().check(trangTai), isNotNull);
-  });
-
-  test('chưa đồng ý trực tuyến: không gọi mạng; đồng ý rồi thì gọi', () async {
-    final nguon = _Nguon(() => banKe(coBanMoi));
-    final dongY = CongTrucTuyen(mo: false);
-    final g = cong(NguonTheoDongY(dongY, nguon));
-    await g.check();
-    expect((nguon.lan, g.isLocked), (0, false));
-    dongY.value = true;
-    await g.check();
-    expect((nguon.lan, g.isLocked), (1, true));
   });
 
   test('bản kê đệm trong tệp còn nguyên sau khi mở lại app', () async {
@@ -213,7 +175,7 @@ void main() {
       platform: 'android',
       version: '26.11.2101',
       store: InMemoryKeyValueStore(),
-      source: _Nguon(() async => throw StateError('chưa đồng ý trực tuyến')),
+      source: _Nguon(() async => throw StateError('mất mạng')),
       officialCerts: Flavor.chungChiHopLe.join(','),
       readSigners: () async => ky,
     );

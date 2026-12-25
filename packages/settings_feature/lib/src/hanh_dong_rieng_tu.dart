@@ -8,7 +8,7 @@ final class HanhDongRiengTu {
     this.demDiem,
     this.xuatDuLieu,
     this.xoaToanBo,
-    this.maThietBi,
+    this.xuatBaoLoi,
     this.moLienKet,
     this.moCaiDatHeThong,
   });
@@ -23,10 +23,10 @@ final class HanhDongRiengTu {
   /// đóng app.
   final Future<void> Function()? xoaToanBo;
 
-  /// Mã thiết bị máy chủ cấp (null = chưa đăng ký).
-  final String? Function()? maThietBi;
+  /// Ghi tệp sự cố gần đây (người dùng chọn nơi lưu, tự gửi). true = đã lưu.
+  final Future<bool> Function()? xuatBaoLoi;
 
-  /// Mở trang web của La bàn / thư tới hộp thư quyền riêng tư.
+  /// Mở trang web của La bàn.
   final Future<bool> Function(Uri)? moLienKet;
 
   /// Trang cài đặt ứng dụng của hệ điều hành (thu hồi quyền).

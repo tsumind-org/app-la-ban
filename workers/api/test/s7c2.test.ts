@@ -25,12 +25,10 @@ const P = GOC_DONG_GOI.map((g) => g.pin);
 const NGAY = 86_400_000;
 
 describe('S7c2: Remote Config ký số', () => {
-  it('CA đóng gói khớp tools/cau-hinh/goc-tin-cay.json; khoá công khai khớp app + web', () => {
+  it('CA đóng gói khớp tools/cau-hinh/goc-tin-cay.json; khoá công khai khớp web', () => {
     const goc = JSON.parse(readFileSync(join(__dirname, '../../../tools/cau-hinh/goc-tin-cay.json'), 'utf8')) as { ten: string; pin: string; het: string }[];
     expect(GOC_DONG_GOI).toEqual(goc);
-    const dart = readFileSync(join(__dirname, '../../../packages/network/lib/src/khoa_cau_hinh.dart'), 'utf8');
     const web = readFileSync(join(__dirname, '../../../web/shield/src/khoa.ts'), 'utf8');
-    expect(dart).toContain(`'app-1': '${KHOA_CONG_KHAI['app-1']}'`);
     expect(web).toContain(`'web-1': '${KHOA_CONG_KHAI['web-1']}'`);
   });
 

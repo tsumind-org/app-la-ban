@@ -1,9 +1,8 @@
 import 'package:core/src/nhat_ky.dart';
 
-/// Báo cáo sự cố app (S10b, QUYET_DINH Q49) - tự xây thay Sentry / Crashlytics:
-/// không SDK bên thứ ba, gửi về Worker của dự án qua yêu cầu ký thiết bị, chỉ
-/// khi người dùng bật "Gửi báo cáo sự cố". Ngăn xếp bản release đã che mã
-/// (`--obfuscate`) - giải mã ở máy dev bằng symbol giữ ngoài repo.
+/// Bản ghi sự cố app, chỉ nằm trên máy (ADR-0004): người dùng tự xuất ra tệp
+/// rồi tự gửi nếu muốn. Ngăn xếp bản release đã che mã (`--obfuscate`) - giải
+/// mã ở máy dev bằng symbol giữ ngoài repo.
 final class BaoCaoLoi {
   const new({
     required this.loai,
@@ -65,11 +64,10 @@ final class BaoCaoLoi {
   }
 }
 
-/// Giới hạn khớp schema Worker (`/v1/app/su-co`).
+/// Giới hạn để tệp ghi luôn nhỏ.
 const doDaiThongDiepToiDa = 500;
 const doDaiNganXepToiDa = 8000;
 const hangDoiToiDa = 20;
-const loGuiToiDa = 10;
 
 String _cat(String s, int n) => s.length <= n ? s : s.substring(0, n);
 

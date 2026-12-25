@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:app_shell/src/kenh.dart';
 import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
@@ -23,9 +22,6 @@ final class GiamSatPhatTrien extends ChangeNotifier {
   final Duration khoangChan;
   final Duration khoangNen;
 
-  /// Gọi khi trạng thái đổi (kênh báo server ngay, không chờ nhịp 15 phút).
-  void Function(TrangThaiPhatTrien moi)? khiDoi;
-
   TrangThaiPhatTrien _hienTai = TrangThaiPhatTrien.sach;
   TrangThaiPhatTrien get hienTai => _hienTai;
 
@@ -47,7 +43,6 @@ final class GiamSatPhatTrien extends ChangeNotifier {
     if (moi != _hienTai) {
       _hienTai = moi;
       notifyListeners();
-      khiDoi?.call(moi);
     }
     _hen?.cancel();
     _hen = Timer(moi.bat ? khoangChan : khoangNen, () => unawaited(kiem()));
@@ -80,16 +75,27 @@ final phatTrienCucBoProvider = Provider<TrangThaiPhatTrien>((ref) {
   return g.hienTai;
 });
 
-/// Hiện màn chặn toàn phần: máy đang bật HOẶC Worker báo đang chặn; tắt từ xa
-/// bằng `chanDevMode` trong `tat` của Remote Config ký số.
+/// Hiện màn chặn toàn phần: máy đang bật chế độ Nhà phát triển.
 final chanPhatTrienProvider = Provider<bool>(
   (ref) => canChanPhatTrien(
     cucBo: ref.watch(phatTrienCucBoProvider),
     banProd: ref.watch(banProdProvider),
-    mayChuBao: ref.watch(tinhTrangProvider)?.cheDoPhatTrien ?? false,
-    tatTuXa: ref.watch(cauHinhTuXaProvider)?.tat ?? const {},
   ),
 );
+
+/// Bọc toàn app (MaterialApp.builder, ngoài KhungCapNhat): đang bật chế độ Nhà
+/// phát triển thì chỉ còn [ManChanPhatTrien].
+class KhungPhatTrien extends ConsumerWidget {
+  const new({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(chanPhatTrienProvider)
+      ? Overlay.wrap(child: const ManChanPhatTrien())
+      : child;
+}
 
 /// Màn chặn khi bật chế độ Nhà phát triển: không chạy tiếp tính năng nào,
 /// chỉ hướng dẫn tắt + mở thẳng Tùy chọn nhà phát triển + kiểm tra lại.
@@ -157,8 +163,6 @@ class _ManChanPhatTrienState extends ConsumerState<ManChanPhatTrien> {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
-                    // Chỗ dành sẵn cố định: danh sách rỗng (chỉ máy chủ còn
-                    // ghi nhận) vẫn giữ một dòng, nút không nhảy khi đổi.
                     Semantics(
                       liveRegion: true,
                       child: Card(
@@ -173,31 +177,25 @@ class _ManChanPhatTrienState extends ConsumerState<ManChanPhatTrien> {
                                 style: chu.titleSmall,
                               ),
                               const SizedBox(height: 8),
-                              if (dong.isEmpty)
-                                Text(
-                                  l10n.devModeServerOnly,
-                                  style: chu.bodyMedium,
-                                )
-                              else
-                                for (final d in dong)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 2,
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          Icons.toggle_on,
-                                          color: mau.error,
-                                          size: 24,
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Expanded(
-                                          child: Text(d, style: chu.bodyMedium),
-                                        ),
-                                      ],
-                                    ),
+                              for (final d in dong)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 2,
                                   ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.toggle_on,
+                                        color: mau.error,
+                                        size: 24,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(d, style: chu.bodyMedium),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                             ],
                           ),
                         ),

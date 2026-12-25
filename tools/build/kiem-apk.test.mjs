@@ -19,8 +19,7 @@ ${debuggable ? `      A: ${ANDROID}:debuggable(0x0101000f)=true\n` : ''}      E:
         A: ${ANDROID}:exported(0x01010010)=false
 ${them}`;
 
-const tep = ['AndroidManifest.xml', 'classes.dex', 'lib/arm64-v8a/libla_ban_kt.so', 'lib/arm64-v8a/libflutter.so'];
-const sach = [{ ten: 'lib/arm64-v8a/libla_ban_kt.so', noiDung: '\u0000JNI_OnLoad\u0000' }];
+const tep = ['AndroidManifest.xml', 'classes.dex', 'lib/arm64-v8a/libflutter.so'];
 
 test('phân tích manifest: tên, exported, intent-filter của đúng thành phần', () => {
   const m = phanTichManifest(manifest());
@@ -35,24 +34,23 @@ test('phân tích manifest: tên, exported, intent-filter của đúng thành ph
 });
 
 test('APK sạch -> không lỗi', () => {
-  assert.deepEqual(kiemApk({ xmltree: manifest(), tep, thuVienKiemTra: sach }), []);
+  assert.deepEqual(kiemApk({ xmltree: manifest(), tep }), []);
 });
 
-test('debuggable / thành phần lạ exported / thiếu thư viện native / lộ chuỗi -> lỗi', () => {
+test('debuggable / thành phần lạ exported / còn thư viện đã gỡ -> lỗi', () => {
   const them = `      E: receiver (line=50)
         A: ${ANDROID}:name(0x01010003)="com.vi.du.Nhan" (Raw: "com.vi.du.Nhan")
         A: ${ANDROID}:exported(0x01010010)=true
 `;
   const loi = kiemApk({
     xmltree: manifest({ debuggable: true, them }),
-    tep: ['classes.dex'],
-    thuVienKiemTra: [{ ten: 'lib/x86_64/libla_ban_kt.so', noiDung: 'abc/system/xbin/su\u0000frida' }],
+    tep: ['classes.dex', 'lib/x86_64/libts.so', 'lib/x86_64/libla_ban_kt.so'],
   });
-  assert.equal(loi.length, 5);
+  assert.equal(loi.length, 4);
   assert.match(loi.join('\n'), /debuggable/);
   assert.match(loi.join('\n'), /com\.vi\.du\.Nhan/);
-  assert.match(loi.join('\n'), /thiếu lib/);
-  assert.match(loi.join('\n'), /"frida"/);
+  assert.match(loi.join('\n'), /libts\.so/);
+  assert.match(loi.join('\n'), /libla_ban_kt\.so/);
 });
 
 test('receiver exported nhưng giữ bằng quyền hệ thống DUMP (ProfileInstaller) -> đạt', () => {
@@ -61,7 +59,7 @@ test('receiver exported nhưng giữ bằng quyền hệ thống DUMP (ProfileIn
         A: ${ANDROID}:permission(0x01010006)="android.permission.DUMP" (Raw: "android.permission.DUMP")
         A: ${ANDROID}:exported(0x01010010)=true
 `;
-  assert.deepEqual(kiemApk({ xmltree: manifest({ them }), tep, thuVienKiemTra: sach }), []);
+  assert.deepEqual(kiemApk({ xmltree: manifest({ them }), tep }), []);
 });
 
 const quyenChuKy = (muc) => `    E: permission (line=5)
@@ -83,13 +81,13 @@ const ghi = `        A: ${ANDROID}:writePermission(0x01010008)="com.tsudev.laban
 test('M2b: provider + activity giữ bằng quyền signature của chính app -> đạt', () => {
   const m = phanTichManifest(coQuyen('0x2', provider(ghi)));
   assert.deepEqual([...m.quyenChuKy], ['com.tsudev.laban.permission.CHUYEN_PRO']);
-  assert.deepEqual(kiemApk({ xmltree: coQuyen('0x2', provider(ghi)), tep, thuVienKiemTra: sach }), []);
+  assert.deepEqual(kiemApk({ xmltree: coQuyen('0x2', provider(ghi)), tep }), []);
 });
 
 test('M2b: quyền normal / provider thiếu quyền ghi -> lỗi', () => {
-  const thuong = kiemApk({ xmltree: coQuyen('0x0', provider(ghi)), tep, thuVienKiemTra: sach });
+  const thuong = kiemApk({ xmltree: coQuyen('0x0', provider(ghi)), tep });
   assert.equal(thuong.length, 2);
-  const thieuGhi = kiemApk({ xmltree: coQuyen('0x2', provider()), tep, thuVienKiemTra: sach });
+  const thieuGhi = kiemApk({ xmltree: coQuyen('0x2', provider()), tep });
   assert.deepEqual(thieuGhi, ['provider com.tsudev.laban.ChuyenProProvider exported=true (APP-06)']);
 });
 
@@ -97,5 +95,5 @@ test('M2b: định dạng aapt2 thật (build-tools 36, đo 06/11) "protectionLe
   const xml = coQuyen('0x2', provider(ghi)).replace('=(type 0x11)0x2', '=0x00000002');
   assert.match(xml, /protectionLevel\(0x01010009\)=0x00000002$/m);
   assert.deepEqual([...phanTichManifest(xml).quyenChuKy], ['com.tsudev.laban.permission.CHUYEN_PRO']);
-  assert.deepEqual(kiemApk({ xmltree: xml, tep, thuVienKiemTra: sach }), []);
+  assert.deepEqual(kiemApk({ xmltree: xml, tep }), []);
 });

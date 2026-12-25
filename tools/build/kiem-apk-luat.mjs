@@ -78,8 +78,11 @@ function duocBaoVe(t, quyenChuKy) {
   return t.loai === 'provider' && kin(t.quyenDoc) && kin(t.quyenGhi);
 }
 
-/** Lỗi APK release (rỗng = đạt). [tep]: danh sách đường dẫn trong APK; [noiDungSo]: nội dung các thư viện la_ban_kt. */
-export function kiemApk({ xmltree, tep, thuVienKiemTra }) {
+/** Thư viện native đã gỡ (ADR-0004): freeRASP của Talsec tự gửi dữ liệu, la_ban_kt dò môi trường. Có lại = lỗi. */
+const THU_VIEN_CAM = /^lib\/[^/]+\/(libts|libla_ban_kt)\.so$/;
+
+/** Lỗi APK release (rỗng = đạt). [tep]: danh sách đường dẫn trong APK. */
+export function kiemApk({ xmltree, tep }) {
   const loi = [];
   const m = phanTichManifest(xmltree);
   if (m.debuggable) loi.push('APK debuggable=true (APP-06)');
@@ -87,13 +90,7 @@ export function kiemApk({ xmltree, tep, thuVienKiemTra }) {
     // targetSdk >= 31 bắt buộc khai exported khi có intent-filter; thiếu khai -> mặc định false.
     if (t.exported && !EXPORTED_CHO_PHEP.has(t.ten) && !duocBaoVe(t, m.quyenChuKy)) loi.push(`${t.loai} ${t.ten} exported=true (APP-06)`);
   }
-  const so = tep.filter((p) => /^lib\/[^/]+\/libla_ban_kt\.so$/.test(p));
-  if (so.length === 0) loi.push('thiếu lib/*/libla_ban_kt.so - kiểm tra môi trường native (APP-02)');
-  for (const { ten, noiDung } of thuVienKiemTra) {
-    for (const lo of ['frida', 'magisk', 'XposedBridge', 'TracerPid', '/system/xbin/su', 'goldfish']) {
-      if (noiDung.includes(lo)) loi.push(`${ten} lộ chuỗi "${lo}" (chưa mã hoá lúc build)`);
-    }
-  }
+  for (const p of tep.filter((x) => THU_VIEN_CAM.test(x))) loi.push(`còn ${p} - thư viện giám sát thiết bị đã gỡ (ADR-0004)`);
   if (!tep.some((p) => p.startsWith('classes') && p.endsWith('.dex'))) loi.push('không có classes*.dex');
   return loi;
 }

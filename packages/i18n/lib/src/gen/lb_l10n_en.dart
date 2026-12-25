@@ -555,38 +555,6 @@ class LbL10nEn extends LbL10n {
   String get locSourceFused => 'Fused';
 
   @override
-  String securityRef(String ref) {
-    return 'Reference code: $ref';
-  }
-
-  @override
-  String get securityCopyRef => 'Copy code';
-
-  @override
-  String get securityRefCopied => 'Reference code copied';
-
-  @override
-  String get securityRestrictedTitle => 'Some features are restricted';
-
-  @override
-  String get securityRestrictedBody =>
-      'Online features are temporarily unavailable on this device. The compass keeps working as usual.';
-
-  @override
-  String get securityLockedTitle => 'The app is locked on this device';
-
-  @override
-  String get securityLockedBody =>
-      'For security reasons, the app can\'t continue on this device. If you think this is a mistake, send an appeal with the reference code below.';
-
-  @override
-  String get securityAppeal => 'Send an appeal';
-
-  @override
-  String get securityAppealOpenFailed =>
-      'Couldn\'t open the browser. Visit compass.tsumind.com/en/appeal to send an appeal.';
-
-  @override
   String get wpSaveHere => 'Save location';
 
   @override
@@ -1064,59 +1032,22 @@ class LbL10nEn extends LbL10n {
 
   @override
   String get noticeDevice =>
-      'Waypoints, settings and your last location are stored encrypted on this device and never sent to our servers.';
+      'Waypoints are stored encrypted; settings and your last location stay in the app\'s private storage. Everything is on this device and never sent to our servers.';
 
   @override
   String get noticeSensors =>
       'Location, camera and sensors are processed only on this device. Permissions are asked only when you use a feature that needs them.';
 
   @override
-  String get noticeSecurity =>
-      'If you agree, the app sends technical security data to fight fraud and tampered copies: a random installation ID, device model, Android and app version, Google\'s device verification result, environment signals (root, debugger) and your IP address. The freeRASP security library (Talsec) sends similar environment information.';
-
-  @override
-  String get noticeRetention =>
-      'Security events are kept for 180 days and IP addresses are truncated after 90 days. We never sell data or use tracking ads.';
+  String get noticeNetwork =>
+      'The app uses the network only to check for updates and to load map tiles for the area you view. No account, no tracking, no ads.';
 
   @override
   String get noticeRights =>
-      'You can view, export or delete your data and withdraw consent at any time in Settings > Privacy.';
+      'You can view, export or delete your data at any time in Settings > Privacy.';
 
   @override
   String get noticePolicy => 'Read the full privacy policy';
-
-  @override
-  String get consentAccept => 'Agree and start';
-
-  @override
-  String get consentOffline => 'Use offline only';
-
-  @override
-  String get consentOfflineHint =>
-      'Offline: the compass, downloaded maps and waypoints still work fully, but you won\'t receive configuration or security alerts from the server.';
-
-  @override
-  String get privacyOnline => 'Online security connection';
-
-  @override
-  String get privacyOnlineHint =>
-      'Sends technical security data and receives signed configuration. Turning it off withdraws consent; the security library stops completely from the next app launch.';
-
-  @override
-  String get privacyCrash => 'Send crash reports';
-
-  @override
-  String get privacyCrashHint =>
-      'When the app hits an error, sends the error type, the encoded code trace, and the app and Android versions so we can fix it. Never sends your location, waypoints or anything you type; kept for 90 days.';
-
-  @override
-  String get privacyCrashNeedsOnline =>
-      'Turn on Online security connection first.';
-
-  @override
-  String privacyChoiceAt(String date) {
-    return 'Choice recorded on $date';
-  }
 
   @override
   String get privacyOnDevice => 'Data on this device';
@@ -1143,6 +1074,13 @@ class LbL10nEn extends LbL10n {
   String get privacyExportFailed => 'Data file not saved';
 
   @override
+  String get privacyCrashExport => 'Export error report to a file';
+
+  @override
+  String get privacyCrashExportHint =>
+      'Error type, code trace and app version, with no location or waypoints. The file leaves your device only if you send it.';
+
+  @override
   String get privacyDeleteAll => 'Delete all data on this device';
 
   @override
@@ -1150,45 +1088,10 @@ class LbL10nEn extends LbL10n {
 
   @override
   String get privacyDeleteBody =>
-      'Waypoints, offline maps, settings and device keys will be permanently deleted and the app will close. Export your data first if you want to keep it.';
+      'Waypoints, offline maps and settings will be permanently deleted and the app will close. Export your data first if you want to keep it.';
 
   @override
   String get privacyDeleteConfirm => 'Delete permanently';
-
-  @override
-  String get privacyOnServer => 'Data on our servers';
-
-  @override
-  String get privacyServerBody =>
-      'Our servers only keep technical security data linked to the device ID below, for the periods stated in the policy.';
-
-  @override
-  String privacyDeviceId(String id) {
-    return 'Device ID: $id';
-  }
-
-  @override
-  String get privacyNoDeviceId =>
-      'This device is not registered with our servers';
-
-  @override
-  String get privacyCopied => 'Device ID copied';
-
-  @override
-  String get privacyRequestDelete => 'Request deletion of server data';
-
-  @override
-  String get privacyRequestSubject => 'La bàn data deletion request';
-
-  @override
-  String privacyRequestBody(String id) {
-    return 'Device ID: $id\nPlease delete the data linked to this device.\n';
-  }
-
-  @override
-  String privacyMailFailed(String email) {
-    return 'Couldn\'t open a mail app - please write to $email';
-  }
 
   @override
   String get privacyPermissions => 'System permissions';
@@ -1205,7 +1108,7 @@ class LbL10nEn extends LbL10n {
 
   @override
   String get devModeBlockedBody =>
-      'To protect your data and account, Compass doesn\'t run while Developer options or USB / wireless debugging are on. Turn them off, then come back to the app.';
+      'To protect your data, Compass doesn\'t run while Developer options or USB / wireless debugging are on. Turn them off, then come back to the app.';
 
   @override
   String get devModeStatusTitle => 'Currently on';
@@ -1232,10 +1135,6 @@ class LbL10nEn extends LbL10n {
 
   @override
   String get devModeRecheck => 'Check again';
-
-  @override
-  String get devModeServerOnly =>
-      'The server still sees developer mode - connect to the internet, then tap Check again.';
 
   @override
   String get a9FieldNormal => 'Field normal - no magnetic interference nearby.';
@@ -1922,40 +1821,6 @@ class LbL10nEnXa extends LbL10nEn {
   String get locSourceFused => '[Fữšẽđ ··]';
 
   @override
-  String securityRef(String ref) {
-    return '[Řẽfẽřẽñçẽ çởđẽ: $ref ·······]';
-  }
-
-  @override
-  String get securityCopyRef => '[Çởpỹ çởđẽ ····]';
-
-  @override
-  String get securityRefCopied => '[Řẽfẽřẽñçẽ çởđẽ çởpỉẽđ ·········]';
-
-  @override
-  String get securityRestrictedTitle =>
-      '[Šởmẽ fẽảťữřẽš ảřẽ řẽšťřỉçťẽđ ············]';
-
-  @override
-  String get securityRestrictedBody =>
-      '[Ởñłỉñẽ fẽảťữřẽš ảřẽ ťẽmpởřảřỉłỹ ữñảvảỉłảbłẽ ởñ ťhỉš đẽvỉçẽ. Ťhẽ çởmpảšš kẽẽpš ŵởřkỉñğ ảš ữšữảł. ······································]';
-
-  @override
-  String get securityLockedTitle =>
-      '[Ťhẽ ảpp ỉš łởçkẽđ ởñ ťhỉš đẽvỉçẽ ·············]';
-
-  @override
-  String get securityLockedBody =>
-      '[Fởř šẽçữřỉťỹ řẽảšởñš, ťhẽ ảpp çảñ\'ť çởñťỉñữẽ ởñ ťhỉš đẽvỉçẽ. Ỉf ỹởữ ťhỉñk ťhỉš ỉš ả mỉšťảkẽ, šẽñđ ảñ ảppẽảł ŵỉťh ťhẽ řẽfẽřẽñçẽ çởđẽ bẽłởŵ. ························································]';
-
-  @override
-  String get securityAppeal => '[Šẽñđ ảñ ảppẽảł ······]';
-
-  @override
-  String get securityAppealOpenFailed =>
-      '[Çởữłđñ\'ť ởpẽñ ťhẽ břởŵšẽř. Vỉšỉť çởmpảšš.ťšữmỉñđ.çởm/ẽñ/ảppẽảł ťở šẽñđ ảñ ảppẽảł. ·································]';
-
-  @override
   String get wpSaveHere => '[Šảvẽ łởçảťỉởñ ······]';
 
   @override
@@ -2440,59 +2305,22 @@ class LbL10nEnXa extends LbL10nEn {
 
   @override
   String get noticeDevice =>
-      '[Ŵảỹpởỉñťš, šẽťťỉñğš ảñđ ỹởữř łảšť łởçảťỉởñ ảřẽ šťởřẽđ ẽñçřỹpťẽđ ởñ ťhỉš đẽvỉçẽ ảñđ ñẽvẽř šẽñť ťở ởữř šẽřvẽřš. ············································]';
+      '[Ŵảỹpởỉñťš ảřẽ šťởřẽđ ẽñçřỹpťẽđ; šẽťťỉñğš ảñđ ỹởữř łảšť łởçảťỉởñ šťảỹ ỉñ ťhẽ ảpp\'š přỉvảťẽ šťởřảğẽ. Ẽvẽřỹťhỉñğ ỉš ởñ ťhỉš đẽvỉçẽ ảñđ ñẽvẽř šẽñť ťở ởữř šẽřvẽřš. ································································]';
 
   @override
   String get noticeSensors =>
       '[Łởçảťỉởñ, çảmẽřả ảñđ šẽñšởřš ảřẽ přởçẽššẽđ ởñłỹ ởñ ťhỉš đẽvỉçẽ. Pẽřmỉššỉởñš ảřẽ ảškẽđ ởñłỹ ŵhẽñ ỹởữ ữšẽ ả fẽảťữřẽ ťhảť ñẽẽđš ťhẽm. ····················································]';
 
   @override
-  String get noticeSecurity =>
-      '[Ỉf ỹởữ ảğřẽẽ, ťhẽ ảpp šẽñđš ťẽçhñỉçảł šẽçữřỉťỹ đảťả ťở fỉğhť fřảữđ ảñđ ťảmpẽřẽđ çởpỉẽš: ả řảñđởm ỉñšťảłłảťỉởñ ỈĐ, đẽvỉçẽ mởđẽł, Ảñđřởỉđ ảñđ ảpp vẽřšỉởñ, Ğởởğłẽ\'š đẽvỉçẽ vẽřỉfỉçảťỉởñ řẽšữłť, ẽñvỉřởñmẽñť šỉğñảłš (řởởť, đẽbữğğẽř) ảñđ ỹởữř ỈP ảđđřẽšš. Ťhẽ fřẽẽŘẢŠP šẽçữřỉťỹ łỉbřảřỹ (Ťảłšẽç) šẽñđš šỉmỉłảř ẽñvỉřởñmẽñť ỉñfởřmảťỉởñ. ··································································································································]';
-
-  @override
-  String get noticeRetention =>
-      '[Šẽçữřỉťỹ ẽvẽñťš ảřẽ kẽpť fởř 180 đảỹš ảñđ ỈP ảđđřẽššẽš ảřẽ ťřữñçảťẽđ ảfťẽř 90 đảỹš. Ŵẽ ñẽvẽř šẽłł đảťả ởř ữšẽ ťřảçkỉñğ ảđš. ··················································]';
+  String get noticeNetwork =>
+      '[Ťhẽ ảpp ữšẽš ťhẽ ñẽťŵởřk ởñłỹ ťở çhẽçk fởř ữpđảťẽš ảñđ ťở łởảđ mảp ťỉłẽš fởř ťhẽ ảřẽả ỹởữ vỉẽŵ. Ñở ảççởữñť, ñở ťřảçkỉñğ, ñở ảđš. ····················································]';
 
   @override
   String get noticeRights =>
-      '[Ỹởữ çảñ vỉẽŵ, ẽxpởřť ởř đẽłẽťẽ ỹởữř đảťả ảñđ ŵỉťhđřảŵ çởñšẽñť ảť ảñỹ ťỉmẽ ỉñ Šẽťťỉñğš > Přỉvảçỹ. ·······································]';
+      '[Ỹởữ çảñ vỉẽŵ, ẽxpởřť ởř đẽłẽťẽ ỹởữř đảťả ảť ảñỹ ťỉmẽ ỉñ Šẽťťỉñğš > Přỉvảçỹ. ······························]';
 
   @override
   String get noticePolicy => '[Řẽảđ ťhẽ fữłł přỉvảçỹ pởłỉçỹ ············]';
-
-  @override
-  String get consentAccept => '[Ảğřẽẽ ảñđ šťảřť ······]';
-
-  @override
-  String get consentOffline => '[Ữšẽ ởffłỉñẽ ởñłỹ ·······]';
-
-  @override
-  String get consentOfflineHint =>
-      '[Ởffłỉñẽ: ťhẽ çởmpảšš, đởŵñłởảđẽđ mảpš ảñđ ŵảỹpởỉñťš šťỉłł ŵởřk fữłłỹ, bữť ỹởữ ŵởñ\'ť řẽçẽỉvẽ çởñfỉğữřảťỉởñ ởř šẽçữřỉťỹ ảłẽřťš fřởm ťhẽ šẽřvẽř. ·························································]';
-
-  @override
-  String get privacyOnline => '[Ởñłỉñẽ šẽçữřỉťỹ çởññẽçťỉởñ ···········]';
-
-  @override
-  String get privacyOnlineHint =>
-      '[Šẽñđš ťẽçhñỉçảł šẽçữřỉťỹ đảťả ảñđ řẽçẽỉvẽš šỉğñẽđ çởñfỉğữřảťỉởñ. Ťữřñỉñğ ỉť ởff ŵỉťhđřảŵš çởñšẽñť; ťhẽ šẽçữřỉťỹ łỉbřảřỹ šťởpš çởmpłẽťẽłỹ fřởm ťhẽ ñẽxť ảpp łảữñçh. ·································································]';
-
-  @override
-  String get privacyCrash => '[Šẽñđ çřảšh řẽpởřťš ········]';
-
-  @override
-  String get privacyCrashHint =>
-      '[Ŵhẽñ ťhẽ ảpp hỉťš ảñ ẽřřởř, šẽñđš ťhẽ ẽřřởř ťỹpẽ, ťhẽ ẽñçởđẽđ çởđẽ ťřảçẽ, ảñđ ťhẽ ảpp ảñđ Ảñđřởỉđ vẽřšỉởñš šở ŵẽ çảñ fỉx ỉť. Ñẽvẽř šẽñđš ỹởữř łởçảťỉởñ, ŵảỹpởỉñťš ởř ảñỹťhỉñğ ỹởữ ťỹpẽ; kẽpť fởř 90 đảỹš. ·················································································]';
-
-  @override
-  String get privacyCrashNeedsOnline =>
-      '[Ťữřñ ởñ Ởñłỉñẽ šẽçữřỉťỹ çởññẽçťỉởñ fỉřšť. ·················]';
-
-  @override
-  String privacyChoiceAt(String date) {
-    return '[Çhởỉçẽ řẽçởřđẽđ ởñ $date ········]';
-  }
 
   @override
   String get privacyOnDevice => '[Đảťả ởñ ťhỉš đẽvỉçẽ ········]';
@@ -2519,6 +2347,14 @@ class LbL10nEnXa extends LbL10nEn {
   String get privacyExportFailed => '[Đảťả fỉłẽ ñởť šảvẽđ ········]';
 
   @override
+  String get privacyCrashExport =>
+      '[Ẽxpởřť ẽřřởř řẽpởřť ťở ả fỉłẽ ············]';
+
+  @override
+  String get privacyCrashExportHint =>
+      '[Ẽřřởř ťỹpẽ, çởđẽ ťřảçẽ ảñđ ảpp vẽřšỉởñ, ŵỉťh ñở łởçảťỉởñ ởř ŵảỹpởỉñťš. Ťhẽ fỉłẽ łẽảvẽš ỹởữř đẽvỉçẽ ởñłỹ ỉf ỹởữ šẽñđ ỉť. ················································]';
+
+  @override
   String get privacyDeleteAll =>
       '[Đẽłẽťẽ ảłł đảťả ởñ ťhỉš đẽvỉçẽ ············]';
 
@@ -2527,47 +2363,10 @@ class LbL10nEnXa extends LbL10nEn {
 
   @override
   String get privacyDeleteBody =>
-      '[Ŵảỹpởỉñťš, ởffłỉñẽ mảpš, šẽťťỉñğš ảñđ đẽvỉçẽ kẽỹš ŵỉłł bẽ pẽřmảñẽñťłỹ đẽłẽťẽđ ảñđ ťhẽ ảpp ŵỉłł çłởšẽ. Ẽxpởřť ỹởữř đảťả fỉřšť ỉf ỹởữ ŵảñť ťở kẽẽp ỉť. ····························································]';
+      '[Ŵảỹpởỉñťš, ởffłỉñẽ mảpš ảñđ šẽťťỉñğš ŵỉłł bẽ pẽřmảñẽñťłỹ đẽłẽťẽđ ảñđ ťhẽ ảpp ŵỉłł çłởšẽ. Ẽxpởřť ỹởữř đảťả fỉřšť ỉf ỹởữ ŵảñť ťở kẽẽp ỉť. ······················································]';
 
   @override
   String get privacyDeleteConfirm => '[Đẽłẽťẽ pẽřmảñẽñťłỹ ········]';
-
-  @override
-  String get privacyOnServer => '[Đảťả ởñ ởữř šẽřvẽřš ········]';
-
-  @override
-  String get privacyServerBody =>
-      '[Ởữř šẽřvẽřš ởñłỹ kẽẽp ťẽçhñỉçảł šẽçữřỉťỹ đảťả łỉñkẽđ ťở ťhẽ đẽvỉçẽ ỈĐ bẽłởŵ, fởř ťhẽ pẽřỉởđš šťảťẽđ ỉñ ťhẽ pởłỉçỹ. ··············································]';
-
-  @override
-  String privacyDeviceId(String id) {
-    return '[Đẽvỉçẽ ỈĐ: $id ·····]';
-  }
-
-  @override
-  String get privacyNoDeviceId =>
-      '[Ťhỉš đẽvỉçẽ ỉš ñởť řẽğỉšťẽřẽđ ŵỉťh ởữř šẽřvẽřš ···················]';
-
-  @override
-  String get privacyCopied => '[Đẽvỉçẽ ỈĐ çởpỉẽđ ·······]';
-
-  @override
-  String get privacyRequestDelete =>
-      '[Řẽqữẽšť đẽłẽťỉởñ ởf šẽřvẽř đảťả ·············]';
-
-  @override
-  String get privacyRequestSubject =>
-      '[Łả bàñ đảťả đẽłẽťỉởñ řẽqữẽšť ············]';
-
-  @override
-  String privacyRequestBody(String id) {
-    return '[Đẽvỉçẽ ỈĐ: $id\nPłẽảšẽ đẽłẽťẽ ťhẽ đảťả łỉñkẽđ ťở ťhỉš đẽvỉçẽ.\n ························]';
-  }
-
-  @override
-  String privacyMailFailed(String email) {
-    return '[Çởữłđñ\'ť ởpẽñ ả mảỉł ảpp - płẽảšẽ ŵřỉťẽ ťở $email ··················]';
-  }
 
   @override
   String get privacyPermissions => '[Šỹšťẽm pẽřmỉššỉởñš ········]';
@@ -2584,7 +2383,7 @@ class LbL10nEnXa extends LbL10nEn {
 
   @override
   String get devModeBlockedBody =>
-      '[Ťở přởťẽçť ỹởữř đảťả ảñđ ảççởữñť, Çởmpảšš đởẽšñ\'ť řữñ ŵhỉłẽ Đẽvẽłởpẽř ởpťỉởñš ởř ỮŠB / ŵỉřẽłẽšš đẽbữğğỉñğ ảřẽ ởñ. Ťữřñ ťhẽm ởff, ťhẽñ çởmẽ bảçk ťở ťhẽ ảpp. ······························································]';
+      '[Ťở přởťẽçť ỹởữř đảťả, Çởmpảšš đởẽšñ\'ť řữñ ŵhỉłẽ Đẽvẽłởpẽř ởpťỉởñš ởř ỮŠB / ŵỉřẽłẽšš đẽbữğğỉñğ ảřẽ ởñ. Ťữřñ ťhẽm ởff, ťhẽñ çởmẽ bảçk ťở ťhẽ ảpp. ··························································]';
 
   @override
   String get devModeStatusTitle => '[Çữřřẽñťłỹ ởñ ·····]';
@@ -2611,10 +2410,6 @@ class LbL10nEnXa extends LbL10nEn {
 
   @override
   String get devModeRecheck => '[Çhẽçk ảğảỉñ ·····]';
-
-  @override
-  String get devModeServerOnly =>
-      '[Ťhẽ šẽřvẽř šťỉłł šẽẽš đẽvẽłởpẽř mởđẽ - çởññẽçť ťở ťhẽ ỉñťẽřñẽť, ťhẽñ ťảp Çhẽçk ảğảỉñ. ··································]';
 
   @override
   String get a9FieldNormal =>

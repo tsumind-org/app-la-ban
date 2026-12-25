@@ -33,4 +33,7 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 
 ## Kết quả (phiên repo điền)
 
--
+- 26/12/2026: gỡ khỏi app đăng ký thiết bị, chứng thực, RASP, gửi sự kiện, báo lỗi qua mạng, cấu hình từ xa (ADR-0004 của repo). Báo lỗi
+  thành tệp người dùng tự xuất; `/privacy` đã sửa.
+- Đường mạng còn lại: `tsumind.com` (bản kê phiên bản, E1) và `compass-api.tsudev.com/ban-do` (ô bản đồ, chờ chủ dự án chốt).
+- Còn mở: `network-egress.json`, đo proxy và chế độ máy bay trên máy thật, sau khi chốt nguồn bản đồ.

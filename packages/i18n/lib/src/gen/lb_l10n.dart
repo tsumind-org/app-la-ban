@@ -977,60 +977,6 @@ abstract class LbL10n {
   /// **'Hợp nhất'**
   String get locSourceFused;
 
-  /// Mã REF hiện trên màn khoá / băng hạn chế (không lộ nguyên nhân kỹ thuật)
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã tham chiếu: {ref}'**
-  String securityRef(String ref);
-
-  /// Tooltip nút chép mã tham chiếu
-  ///
-  /// In vi, this message translates to:
-  /// **'Chép mã'**
-  String get securityCopyRef;
-
-  /// SnackBar sau khi chép mã REF
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã chép mã tham chiếu'**
-  String get securityRefCopied;
-
-  /// Tiêu đề băng khi thiết bị bị hạn chế (Risk Level HIGH)
-  ///
-  /// In vi, this message translates to:
-  /// **'Một số tính năng đang bị hạn chế'**
-  String get securityRestrictedTitle;
-
-  /// Nội dung băng hạn chế
-  ///
-  /// In vi, this message translates to:
-  /// **'Thiết bị này tạm thời không dùng được các tính năng trực tuyến. La bàn vẫn hoạt động bình thường.'**
-  String get securityRestrictedBody;
-
-  /// Tiêu đề màn khoá (Risk Level CRITICAL)
-  ///
-  /// In vi, this message translates to:
-  /// **'Ứng dụng tạm khoá trên thiết bị này'**
-  String get securityLockedTitle;
-
-  /// Nội dung màn khoá
-  ///
-  /// In vi, this message translates to:
-  /// **'Vì lý do an toàn, ứng dụng không thể tiếp tục trên thiết bị này. Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại kèm mã tham chiếu bên dưới.'**
-  String get securityLockedBody;
-
-  /// Nút mở trang khiếu nại
-  ///
-  /// In vi, this message translates to:
-  /// **'Gửi khiếu nại'**
-  String get securityAppeal;
-
-  /// Lỗi khi không mở được trang khiếu nại
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được trình duyệt. Hãy vào compass.tsumind.com/appeal để gửi khiếu nại.'**
-  String get securityAppealOpenFailed;
-
   /// Nút nổi: lưu vị trí hiện tại thành điểm
   ///
   /// In vi, this message translates to:
@@ -1754,7 +1700,7 @@ abstract class LbL10n {
   /// Thông báo dữ liệu: dữ liệu trên máy
   ///
   /// In vi, this message translates to:
-  /// **'Điểm mốc, cài đặt và vị trí gần nhất được lưu mã hoá trên máy, không gửi về máy chủ.'**
+  /// **'Điểm mốc được lưu mã hoá; cài đặt và vị trí gần nhất nằm trong vùng riêng của ứng dụng. Tất cả ở trên máy, không gửi về máy chủ.'**
   String get noticeDevice;
 
   /// Thông báo dữ liệu: cảm biến, quyền
@@ -1763,22 +1709,16 @@ abstract class LbL10n {
   /// **'Vị trí, camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.'**
   String get noticeSensors;
 
-  /// Thông báo dữ liệu: dữ liệu bảo mật gửi máy chủ
+  /// No description provided for @noticeNetwork.
   ///
   /// In vi, this message translates to:
-  /// **'Nếu bạn đồng ý, ứng dụng gửi dữ liệu bảo mật kỹ thuật để chống gian lận và bản bị sửa đổi: mã cài đặt ngẫu nhiên, loại máy, phiên bản Android và ứng dụng, kết quả xác thực thiết bị của Google, tín hiệu môi trường (root, trình gỡ lỗi) và địa chỉ IP. Thư viện bảo mật freeRASP (Talsec) gửi thông tin môi trường tương tự.'**
-  String get noticeSecurity;
-
-  /// Thông báo dữ liệu: thời hạn lưu
-  ///
-  /// In vi, this message translates to:
-  /// **'Sự kiện bảo mật lưu 180 ngày, địa chỉ IP được rút gọn sau 90 ngày. Không bán dữ liệu, không quảng cáo theo dõi.'**
-  String get noticeRetention;
+  /// **'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ ở vùng bạn xem. Không có tài khoản, không theo dõi, không quảng cáo.'**
+  String get noticeNetwork;
 
   /// Thông báo dữ liệu: quyền của người dùng
   ///
   /// In vi, this message translates to:
-  /// **'Bạn có thể xem, xuất, xoá dữ liệu và rút lại đồng ý bất cứ lúc nào trong Cài đặt > Quyền riêng tư.'**
+  /// **'Bạn có thể xem, xuất và xoá dữ liệu bất cứ lúc nào trong Cài đặt > Quyền riêng tư.'**
   String get noticeRights;
 
   /// Liên kết mở chính sách quyền riêng tư trên web
@@ -1786,60 +1726,6 @@ abstract class LbL10n {
   /// In vi, this message translates to:
   /// **'Đọc chính sách quyền riêng tư đầy đủ'**
   String get noticePolicy;
-
-  /// Nút đồng ý xử lý dữ liệu ở màn giới thiệu
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng ý và bắt đầu'**
-  String get consentAccept;
-
-  /// Nút từ chối gửi dữ liệu, dùng ngoại tuyến
-  ///
-  /// In vi, this message translates to:
-  /// **'Chỉ dùng ngoại tuyến'**
-  String get consentOffline;
-
-  /// Giải thích chế độ chỉ ngoại tuyến
-  ///
-  /// In vi, this message translates to:
-  /// **'Ngoại tuyến: la bàn, bản đồ đã tải và điểm mốc vẫn dùng đủ, nhưng không nhận cấu hình và cảnh báo bảo mật từ máy chủ.'**
-  String get consentOfflineHint;
-
-  /// Công tắc đồng ý gửi dữ liệu bảo mật kỹ thuật
-  ///
-  /// In vi, this message translates to:
-  /// **'Kết nối bảo mật trực tuyến'**
-  String get privacyOnline;
-
-  /// Mô tả công tắc kết nối trực tuyến
-  ///
-  /// In vi, this message translates to:
-  /// **'Gửi dữ liệu bảo mật kỹ thuật và nhận cấu hình ký số. Tắt là rút lại đồng ý; thư viện bảo mật dừng hẳn từ lần mở ứng dụng sau.'**
-  String get privacyOnlineHint;
-
-  /// Công tắc gửi báo cáo lỗi / treo ứng dụng
-  ///
-  /// In vi, this message translates to:
-  /// **'Gửi báo cáo sự cố'**
-  String get privacyCrash;
-
-  /// Mô tả dữ liệu báo cáo sự cố
-  ///
-  /// In vi, this message translates to:
-  /// **'Khi ứng dụng gặp lỗi, gửi loại lỗi, dấu vết mã đã mã hoá, phiên bản ứng dụng và Android để chúng tôi sửa. Không gửi vị trí, điểm mốc hay nội dung bạn nhập; lưu 90 ngày.'**
-  String get privacyCrashHint;
-
-  /// Lý do công tắc báo cáo sự cố bị khoá
-  ///
-  /// In vi, this message translates to:
-  /// **'Cần bật Kết nối bảo mật trực tuyến trước.'**
-  String get privacyCrashNeedsOnline;
-
-  /// Thời điểm người dùng chọn đồng ý / từ chối
-  ///
-  /// In vi, this message translates to:
-  /// **'Lựa chọn ghi lúc {date}'**
-  String privacyChoiceAt(String date);
 
   /// Tiêu đề mục dữ liệu trên máy
   ///
@@ -1871,6 +1757,18 @@ abstract class LbL10n {
   /// **'Chưa lưu tệp dữ liệu'**
   String get privacyExportFailed;
 
+  /// No description provided for @privacyCrashExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất báo lỗi ra tệp'**
+  String get privacyCrashExport;
+
+  /// No description provided for @privacyCrashExportHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại lỗi, dấu vết mã và phiên bản ứng dụng, không có vị trí hay điểm mốc. Tệp chỉ rời máy khi bạn tự gửi.'**
+  String get privacyCrashExportHint;
+
   /// Nút xoá toàn bộ dữ liệu ứng dụng
   ///
   /// In vi, this message translates to:
@@ -1886,7 +1784,7 @@ abstract class LbL10n {
   /// Nội dung hộp thoại xác nhận xoá
   ///
   /// In vi, this message translates to:
-  /// **'Điểm mốc, bản đồ offline, cài đặt và khoá thiết bị bị xoá vĩnh viễn, rồi ứng dụng đóng lại. Hãy xuất dữ liệu trước nếu cần giữ.'**
+  /// **'Điểm mốc, bản đồ offline và cài đặt bị xoá vĩnh viễn, rồi ứng dụng đóng lại. Hãy xuất dữ liệu trước nếu cần giữ.'**
   String get privacyDeleteBody;
 
   /// Nút xác nhận xoá
@@ -1894,60 +1792,6 @@ abstract class LbL10n {
   /// In vi, this message translates to:
   /// **'Xoá vĩnh viễn'**
   String get privacyDeleteConfirm;
-
-  /// Tiêu đề mục dữ liệu máy chủ
-  ///
-  /// In vi, this message translates to:
-  /// **'Dữ liệu trên máy chủ'**
-  String get privacyOnServer;
-
-  /// Mô tả dữ liệu phía máy chủ
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy chủ chỉ giữ dữ liệu bảo mật kỹ thuật gắn với mã thiết bị dưới đây, theo thời hạn trong chính sách.'**
-  String get privacyServerBody;
-
-  /// Mã thiết bị máy chủ cấp
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã thiết bị: {id}'**
-  String privacyDeviceId(String id);
-
-  /// Khi chưa có mã thiết bị
-  ///
-  /// In vi, this message translates to:
-  /// **'Thiết bị chưa đăng ký với máy chủ'**
-  String get privacyNoDeviceId;
-
-  /// Thông báo đã chép mã thiết bị
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã chép mã thiết bị'**
-  String get privacyCopied;
-
-  /// Nút gửi thư yêu cầu xoá dữ liệu máy chủ
-  ///
-  /// In vi, this message translates to:
-  /// **'Yêu cầu xoá dữ liệu trên máy chủ'**
-  String get privacyRequestDelete;
-
-  /// Tiêu đề thư yêu cầu xoá
-  ///
-  /// In vi, this message translates to:
-  /// **'Yêu cầu xoá dữ liệu La bàn'**
-  String get privacyRequestSubject;
-
-  /// Nội dung thư yêu cầu xoá
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã thiết bị: {id}\nTôi yêu cầu xoá dữ liệu gắn với thiết bị này.\n'**
-  String privacyRequestBody(String id);
-
-  /// Lỗi mở ứng dụng thư
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được ứng dụng thư - hãy gửi tới {email}'**
-  String privacyMailFailed(String email);
 
   /// Tiêu đề mục quyền hệ thống
   ///
@@ -1976,7 +1820,7 @@ abstract class LbL10n {
   /// Giải thích màn chặn
   ///
   /// In vi, this message translates to:
-  /// **'Để bảo vệ dữ liệu và tài khoản của bạn, La bàn không chạy khi thiết bị đang bật Tùy chọn nhà phát triển hoặc gỡ lỗi USB / không dây. Hãy tắt chúng rồi quay lại ứng dụng.'**
+  /// **'Để bảo vệ dữ liệu của bạn, La bàn không chạy khi thiết bị đang bật Tùy chọn nhà phát triển hoặc gỡ lỗi USB / không dây. Hãy tắt chúng rồi quay lại ứng dụng.'**
   String get devModeBlockedBody;
 
   /// Tiêu đề danh sách công tắc đang bật
@@ -2026,12 +1870,6 @@ abstract class LbL10n {
   /// In vi, this message translates to:
   /// **'Kiểm tra lại'**
   String get devModeRecheck;
-
-  /// Khi máy đã tắt nhưng máy chủ chưa cập nhật
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy chủ vẫn ghi nhận chế độ Nhà phát triển - hãy kết nối mạng rồi bấm Kiểm tra lại.'**
-  String get devModeServerOnly;
 
   /// A9c: ghi chú cố định khi từ trường bình thường (giữ chỗ cho cảnh báo)
   ///

@@ -1,7 +1,6 @@
 import 'package:app_shell/src/cong_cap_nhat.dart';
-import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/flavor.dart';
-import 'package:app_shell/src/lam_cung.dart';
+import 'package:app_shell/src/phat_trien.dart';
 import 'package:app_shell/src/router.dart';
 import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
@@ -24,12 +23,6 @@ class LaBanApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ma = ref.watch(caiDatProvider.select((c) => c.ngonNgu.maNgonNgu));
     final cheDo = ref.watch(caiDatProvider.select((c) => c.cheDo));
-    // Đồng ý / rút đồng ý (màn giới thiệu, Quyền riêng tư) -> mở / đóng cổng
-    // dịch vụ trực tuyến ngay, không dựng lại cây.
-    ref.listen(
-      caiDatProvider.select((c) => c.trucTuyen),
-      (_, v) => ref.read(congTrucTuyenProvider)?.value = v,
-    );
     return MaterialApp.router(
       onGenerateTitle: (c) => switch (cauHinh) {
         CauHinhSanPham(flavor: Flavor.prod) => c.l10n.appTitle,
@@ -37,10 +30,9 @@ class LaBanApp extends ConsumerWidget {
       },
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
-      // Khoá / hạn chế theo Risk Level (S4) rồi khoá chờ cập nhật, phủ trên
-      // mọi màn.
+      // Chặn chế độ Nhà phát triển rồi khoá chờ cập nhật, phủ trên mọi màn.
       builder: (_, child) =>
-          KhungRuiRo(child: KhungCapNhat(child: child ?? const SizedBox())),
+          KhungPhatTrien(child: KhungCapNhat(child: child ?? const SizedBox())),
       theme: LbTheme.light,
       darkTheme: LbTheme.dark,
       themeMode: switch (cheDo) {

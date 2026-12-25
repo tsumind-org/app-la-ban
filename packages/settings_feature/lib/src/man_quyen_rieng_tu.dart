@@ -1,11 +1,8 @@
 import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:i18n/i18n.dart';
-import 'package:settings_feature/src/cai_dat_provider.dart';
-import 'package:settings_feature/src/domain/xuat_du_lieu.dart';
 import 'package:settings_feature/src/hanh_dong_rieng_tu.dart';
 import 'package:settings_feature/src/thong_bao_du_lieu.dart';
 
@@ -17,9 +14,8 @@ final FutureProvider<int?> _soDiemProvider = FutureProvider.autoDispose<int?>((
   return dem == null ? null : await dem();
 });
 
-/// Màn Quyền riêng tư (A8a, QUYET_DINH Q43): xem lại thông báo, bật / rút
-/// đồng ý gửi dữ liệu bảo mật, xuất / xoá dữ liệu trên máy, mã thiết bị +
-/// yêu cầu xoá phía máy chủ, lối tắt thu hồi quyền hệ thống.
+/// Màn Quyền riêng tư: dữ liệu nằm ở đâu, xuất / xoá dữ liệu trên máy, xuất
+/// báo lỗi ra tệp, lối tắt thu hồi quyền hệ thống.
 class ManQuyenRiengTu extends ConsumerWidget {
   const new({super.key});
 
@@ -28,11 +24,7 @@ class ManQuyenRiengTu extends ConsumerWidget {
     final l10n = context.l10n;
     final chu = Theme.of(context).textTheme;
     final hd = ref.watch(hanhDongRiengTuProvider);
-    final dongY = ref.watch(caiDatProvider.select((c) => c.dongY));
-    final trucTuyen = ref.watch(caiDatProvider.select((c) => c.trucTuyen));
-    final baoLoi = ref.watch(caiDatProvider.select((c) => c.baoLoi));
     final soDiem = ref.watch(_soDiemProvider).value;
-    final ma = hd.maThietBi?.call();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsPrivacy)),
       body: ListView(
@@ -41,35 +33,6 @@ class ManQuyenRiengTu extends ConsumerWidget {
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: LbSpacing.md),
             child: ThongBaoDuLieu(),
-          ),
-          const Divider(),
-          SwitchListTile(
-            key: const ValueKey('truc-tuyen'),
-            value: trucTuyen,
-            onChanged: (v) =>
-                ref.read(caiDatProvider.notifier).datDongY(trucTuyen: v),
-            title: Text(l10n.privacyOnline),
-            subtitle: Text(
-              [
-                l10n.privacyOnlineHint,
-                if (dongY != null)
-                  l10n.privacyChoiceAt(
-                    MaterialLocalizations.of(context)
-                        .formatMediumDate(dongY.luc.toLocal()),
-                  ),
-              ].join('\n'),
-            ),
-          ),
-          SwitchListTile(
-            key: const ValueKey('bao-loi'),
-            value: trucTuyen && baoLoi,
-            onChanged: trucTuyen
-                ? (v) => ref.read(caiDatProvider.notifier).datBaoLoi(bat: v)
-                : null,
-            title: Text(l10n.privacyCrash),
-            subtitle: Text(
-              trucTuyen ? l10n.privacyCrashHint : l10n.privacyCrashNeedsOnline,
-            ),
           ),
           const Divider(),
           _TieuDe(l10n.privacyOnDevice),
@@ -82,15 +45,14 @@ class ManQuyenRiengTu extends ConsumerWidget {
             ListTile(
               key: const ValueKey('xuat'),
               title: Text(l10n.privacyExport),
-              onTap: () async {
-                final ok = await xuat();
-                if (context.mounted) {
-                  _bao(
-                    context,
-                    ok ? l10n.privacyExportDone : l10n.privacyExportFailed,
-                  );
-                }
-              },
+              onTap: () => _xuat(context, xuat),
+            ),
+          if (hd.xuatBaoLoi case final xuat?)
+            ListTile(
+              key: const ValueKey('xuat-bao-loi'),
+              title: Text(l10n.privacyCrashExport),
+              subtitle: Text(l10n.privacyCrashExportHint),
+              onTap: () => _xuat(context, xuat),
             ),
           if (hd.xoaToanBo case final xoa?)
             ListTile(
@@ -101,41 +63,6 @@ class ManQuyenRiengTu extends ConsumerWidget {
               ),
               onTap: () async {
                 if (await _xacNhanXoa(context)) await xoa();
-              },
-            ),
-          const Divider(),
-          _TieuDe(l10n.privacyOnServer),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: LbSpacing.md),
-            child: Text(l10n.privacyServerBody, style: chu.bodyMedium),
-          ),
-          ListTile(
-            key: const ValueKey('ma-thiet-bi'),
-            leading: const LbIcon(LbIcons.khien),
-            title: Text(
-              ma == null ? l10n.privacyNoDeviceId : l10n.privacyDeviceId(ma),
-            ),
-            onTap: ma == null
-                ? null
-                : () async {
-                    await Clipboard.setData(ClipboardData(text: ma));
-                    if (context.mounted) _bao(context, l10n.privacyCopied);
-                  },
-          ),
-          if (hd.moLienKet case final mo?)
-            ListTile(
-              key: const ValueKey('yeu-cau-xoa'),
-              title: Text(l10n.privacyRequestDelete),
-              onTap: () async {
-                final ok = await mo(
-                  thuYeuCauXoa(
-                    chuDe: l10n.privacyRequestSubject,
-                    noiDung: l10n.privacyRequestBody(ma ?? '-'),
-                  ),
-                );
-                if (!ok && context.mounted) {
-                  _bao(context, l10n.privacyMailFailed(thuRiengTu));
-                }
               },
             ),
           if (hd.moCaiDatHeThong case final moCaiDat?) ...[
@@ -155,6 +82,14 @@ class ManQuyenRiengTu extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+Future<void> _xuat(BuildContext context, Future<bool> Function() xuat) async {
+  final l10n = context.l10n;
+  final ok = await xuat();
+  if (context.mounted) {
+    _bao(context, ok ? l10n.privacyExportDone : l10n.privacyExportFailed);
   }
 }
 

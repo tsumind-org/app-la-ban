@@ -9,10 +9,12 @@
 
 **Nghiệm thu**: `check-network-egress.sh` đạt; chế độ máy bay dùng đủ tính năng; đo proxy không có yêu cầu ngoài kiểm và tải bản cập nhật.
 
-- [ ] 👤 Chốt phạm vi: gỡ máy chủ giám sát thiết bị (SOC, chứng thực, sự kiện, báo lỗi) hay xin ngoại lệ.
-- [ ] Gỡ các lệnh gọi `/v1/device/*`, `/v1/session/*`, `/v1/events`, `/v1/app/su-co`, `/v1/status`, `/v1/config` ở app.
-- [ ] Bản đồ: nêu rõ nguồn ô bản đồ, quyết định đi kèm app hay khai ngoại lệ bằng ADR.
-- [ ] Thêm `network-egress.json` và cổng vào CI; sửa trang quyền riêng tư, tờ khai An toàn dữ liệu.
+- [x] Phạm vi: gỡ hẳn phần gửi dữ liệu và giám sát thiết bị (chủ dự án duyệt 26/12/2026, ADR-0004).
+- [x] Gỡ các lệnh gọi `/v1/device/*`, `/v1/session/*`, `/v1/events`, `/v1/app/su-co`, `/v1/status`, `/v1/config` ở app.
+- [x] Sửa trang quyền riêng tư, tờ khai An toàn dữ liệu, ghi chú cho người duyệt.
+- [ ] 👤 Bản đồ: app tải ô bản đồ từ máy chủ của mình. Chọn đóng gói sẵn trong app hay xin ngoại lệ ở bộ quy ước (khuôn E5 không cho đích cố định).
+- [ ] Thêm `network-egress.json` và cổng vào CI, sau khi chốt nguồn bản đồ.
+- [ ] 👤 Dừng máy chủ giám sát và xoá dữ liệu đã nhận, sau khi mọi người dùng thử đã rời bản 0.1.0-beta.17.
 
 ## Phase CN2 - Cập nhật một chạm (LO-0072, DP-0003)
 
@@ -67,6 +69,7 @@
 
 ⏰ 26/12/2026 - điều kiện: NB1, VI1 và đổi mã gói ở TM7 xong - lý do: chủ dự án ấn định ngày (DP-0010).
 
+- [ ] 👤 Màn chặn chế độ Nhà phát triển (Q57): không còn tắt được từ xa, trong khi máy thử tự động của Google thường bật gỡ lỗi. Chọn bỏ chặn hoặc chỉ cảnh báo trước khi gửi duyệt.
 - [ ] Sửa `docs/store/data-safety.md`, `play-listing.md` cho khớp bản sẽ gửi; chủ dự án bấm gửi.
 
 ## Kế hoạch huy hiệu
@@ -83,4 +86,5 @@ Theo `CERTIFICATION.md` mục 3. Repo công khai, giấy phép riêng (mọi quy
 
 ## Việc cần chủ dự án
 
-- [ ] Chốt phạm vi ở Phase NB1.
+- [ ] Chốt nguồn bản đồ và việc dừng máy chủ giám sát (Phase NB1).
+- [ ] Chốt màn chặn chế độ Nhà phát triển (Phase Play Console).

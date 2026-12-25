@@ -554,38 +554,6 @@ class LbL10nVi extends LbL10n {
   String get locSourceFused => 'Hợp nhất';
 
   @override
-  String securityRef(String ref) {
-    return 'Mã tham chiếu: $ref';
-  }
-
-  @override
-  String get securityCopyRef => 'Chép mã';
-
-  @override
-  String get securityRefCopied => 'Đã chép mã tham chiếu';
-
-  @override
-  String get securityRestrictedTitle => 'Một số tính năng đang bị hạn chế';
-
-  @override
-  String get securityRestrictedBody =>
-      'Thiết bị này tạm thời không dùng được các tính năng trực tuyến. La bàn vẫn hoạt động bình thường.';
-
-  @override
-  String get securityLockedTitle => 'Ứng dụng tạm khoá trên thiết bị này';
-
-  @override
-  String get securityLockedBody =>
-      'Vì lý do an toàn, ứng dụng không thể tiếp tục trên thiết bị này. Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại kèm mã tham chiếu bên dưới.';
-
-  @override
-  String get securityAppeal => 'Gửi khiếu nại';
-
-  @override
-  String get securityAppealOpenFailed =>
-      'Không mở được trình duyệt. Hãy vào compass.tsumind.com/appeal để gửi khiếu nại.';
-
-  @override
   String get wpSaveHere => 'Lưu vị trí';
 
   @override
@@ -1059,59 +1027,22 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get noticeDevice =>
-      'Điểm mốc, cài đặt và vị trí gần nhất được lưu mã hoá trên máy, không gửi về máy chủ.';
+      'Điểm mốc được lưu mã hoá; cài đặt và vị trí gần nhất nằm trong vùng riêng của ứng dụng. Tất cả ở trên máy, không gửi về máy chủ.';
 
   @override
   String get noticeSensors =>
       'Vị trí, camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.';
 
   @override
-  String get noticeSecurity =>
-      'Nếu bạn đồng ý, ứng dụng gửi dữ liệu bảo mật kỹ thuật để chống gian lận và bản bị sửa đổi: mã cài đặt ngẫu nhiên, loại máy, phiên bản Android và ứng dụng, kết quả xác thực thiết bị của Google, tín hiệu môi trường (root, trình gỡ lỗi) và địa chỉ IP. Thư viện bảo mật freeRASP (Talsec) gửi thông tin môi trường tương tự.';
-
-  @override
-  String get noticeRetention =>
-      'Sự kiện bảo mật lưu 180 ngày, địa chỉ IP được rút gọn sau 90 ngày. Không bán dữ liệu, không quảng cáo theo dõi.';
+  String get noticeNetwork =>
+      'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ ở vùng bạn xem. Không có tài khoản, không theo dõi, không quảng cáo.';
 
   @override
   String get noticeRights =>
-      'Bạn có thể xem, xuất, xoá dữ liệu và rút lại đồng ý bất cứ lúc nào trong Cài đặt > Quyền riêng tư.';
+      'Bạn có thể xem, xuất và xoá dữ liệu bất cứ lúc nào trong Cài đặt > Quyền riêng tư.';
 
   @override
   String get noticePolicy => 'Đọc chính sách quyền riêng tư đầy đủ';
-
-  @override
-  String get consentAccept => 'Đồng ý và bắt đầu';
-
-  @override
-  String get consentOffline => 'Chỉ dùng ngoại tuyến';
-
-  @override
-  String get consentOfflineHint =>
-      'Ngoại tuyến: la bàn, bản đồ đã tải và điểm mốc vẫn dùng đủ, nhưng không nhận cấu hình và cảnh báo bảo mật từ máy chủ.';
-
-  @override
-  String get privacyOnline => 'Kết nối bảo mật trực tuyến';
-
-  @override
-  String get privacyOnlineHint =>
-      'Gửi dữ liệu bảo mật kỹ thuật và nhận cấu hình ký số. Tắt là rút lại đồng ý; thư viện bảo mật dừng hẳn từ lần mở ứng dụng sau.';
-
-  @override
-  String get privacyCrash => 'Gửi báo cáo sự cố';
-
-  @override
-  String get privacyCrashHint =>
-      'Khi ứng dụng gặp lỗi, gửi loại lỗi, dấu vết mã đã mã hoá, phiên bản ứng dụng và Android để chúng tôi sửa. Không gửi vị trí, điểm mốc hay nội dung bạn nhập; lưu 90 ngày.';
-
-  @override
-  String get privacyCrashNeedsOnline =>
-      'Cần bật Kết nối bảo mật trực tuyến trước.';
-
-  @override
-  String privacyChoiceAt(String date) {
-    return 'Lựa chọn ghi lúc $date';
-  }
 
   @override
   String get privacyOnDevice => 'Dữ liệu trên máy';
@@ -1137,6 +1068,13 @@ class LbL10nVi extends LbL10n {
   String get privacyExportFailed => 'Chưa lưu tệp dữ liệu';
 
   @override
+  String get privacyCrashExport => 'Xuất báo lỗi ra tệp';
+
+  @override
+  String get privacyCrashExportHint =>
+      'Loại lỗi, dấu vết mã và phiên bản ứng dụng, không có vị trí hay điểm mốc. Tệp chỉ rời máy khi bạn tự gửi.';
+
+  @override
   String get privacyDeleteAll => 'Xoá toàn bộ dữ liệu trên máy';
 
   @override
@@ -1144,44 +1082,10 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get privacyDeleteBody =>
-      'Điểm mốc, bản đồ offline, cài đặt và khoá thiết bị bị xoá vĩnh viễn, rồi ứng dụng đóng lại. Hãy xuất dữ liệu trước nếu cần giữ.';
+      'Điểm mốc, bản đồ offline và cài đặt bị xoá vĩnh viễn, rồi ứng dụng đóng lại. Hãy xuất dữ liệu trước nếu cần giữ.';
 
   @override
   String get privacyDeleteConfirm => 'Xoá vĩnh viễn';
-
-  @override
-  String get privacyOnServer => 'Dữ liệu trên máy chủ';
-
-  @override
-  String get privacyServerBody =>
-      'Máy chủ chỉ giữ dữ liệu bảo mật kỹ thuật gắn với mã thiết bị dưới đây, theo thời hạn trong chính sách.';
-
-  @override
-  String privacyDeviceId(String id) {
-    return 'Mã thiết bị: $id';
-  }
-
-  @override
-  String get privacyNoDeviceId => 'Thiết bị chưa đăng ký với máy chủ';
-
-  @override
-  String get privacyCopied => 'Đã chép mã thiết bị';
-
-  @override
-  String get privacyRequestDelete => 'Yêu cầu xoá dữ liệu trên máy chủ';
-
-  @override
-  String get privacyRequestSubject => 'Yêu cầu xoá dữ liệu La bàn';
-
-  @override
-  String privacyRequestBody(String id) {
-    return 'Mã thiết bị: $id\nTôi yêu cầu xoá dữ liệu gắn với thiết bị này.\n';
-  }
-
-  @override
-  String privacyMailFailed(String email) {
-    return 'Không mở được ứng dụng thư - hãy gửi tới $email';
-  }
 
   @override
   String get privacyPermissions => 'Quyền hệ thống';
@@ -1198,7 +1102,7 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get devModeBlockedBody =>
-      'Để bảo vệ dữ liệu và tài khoản của bạn, La bàn không chạy khi thiết bị đang bật Tùy chọn nhà phát triển hoặc gỡ lỗi USB / không dây. Hãy tắt chúng rồi quay lại ứng dụng.';
+      'Để bảo vệ dữ liệu của bạn, La bàn không chạy khi thiết bị đang bật Tùy chọn nhà phát triển hoặc gỡ lỗi USB / không dây. Hãy tắt chúng rồi quay lại ứng dụng.';
 
   @override
   String get devModeStatusTitle => 'Đang bật trên thiết bị';
@@ -1225,10 +1129,6 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get devModeRecheck => 'Kiểm tra lại';
-
-  @override
-  String get devModeServerOnly =>
-      'Máy chủ vẫn ghi nhận chế độ Nhà phát triển - hãy kết nối mạng rồi bấm Kiểm tra lại.';
 
   @override
   String get a9FieldNormal =>

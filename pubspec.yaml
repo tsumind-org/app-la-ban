@@ -16,7 +16,6 @@ workspace:
   - packages/ar_feature
   - packages/settings_feature
   - packages/security_sdk
-  - packages/network
   - packages/storage
   - packages/i18n
   - packages/test_kit
