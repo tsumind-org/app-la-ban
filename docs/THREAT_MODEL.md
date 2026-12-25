@@ -25,7 +25,7 @@ Phase NB1 đang chờ chốt phạm vi: gỡ phần máy chủ giám sát thiế
 | Bản cài giả hoặc cũ | Bản kê phiên bản có chữ ký; màn khoá chỉ có hai nút | `packages/app_shell/test/cong_cap_nhat_test.dart` |
 | Gọi API dồn dập, dữ liệu xấu | Giới hạn tốc độ theo IP và tuyến; kiểm dữ liệu bằng zod; lỗi trả về không lộ chi tiết | `workers/api/test` |
 | Chiếm trang quản trị | Cloudflare Access, vai trò, passkey, nhật ký chỉ thêm | `workers/api/test/admin*.test.ts` |
-| Chèn mã vào website | CSP chặt, chỉ nới cho Turnstile ở trang khiếu nại; không tải thư viện ngoài | `workers/api/test/tieu-de.test.ts`, `edge-web.test.ts` |
+| Chèn mã vào website | CSP chặt, chỉ nới cho Turnstile ở trang khiếu nại; không tải thư viện ngoài | `workers/api/test/edge-web.test.ts` |
 | Phụ thuộc bị cài mã độc | Lockfile, action ghim SHA, `npm audit`, Dependabot, quét lộ bí mật | `.github/workflows/ci.yml` |
 | Nút mở trang ngoài bị lợi dụng | Danh sách địa chỉ được mở; hộp xác nhận làm ở Phase MN1 | `packages/settings_feature` |
 
