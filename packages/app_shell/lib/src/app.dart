@@ -1,4 +1,4 @@
-import 'package:app_shell/src/cap_nhat.dart';
+import 'package:app_shell/src/cong_cap_nhat.dart';
 import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/flavor.dart';
 import 'package:app_shell/src/lam_cung.dart';
@@ -37,8 +37,8 @@ class LaBanApp extends ConsumerWidget {
       },
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
-      // Khoá / hạn chế theo Risk Level (S4) rồi cập nhật bắt buộc /
-      // khuyến nghị (S3) phủ trên mọi màn.
+      // Khoá / hạn chế theo Risk Level (S4) rồi khoá chờ cập nhật, phủ trên
+      // mọi màn.
       builder: (_, child) =>
           KhungRuiRo(child: KhungCapNhat(child: child ?? const SizedBox())),
       theme: LbTheme.light,

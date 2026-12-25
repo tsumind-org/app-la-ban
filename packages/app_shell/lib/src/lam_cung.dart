@@ -218,7 +218,7 @@ class KhungRuiRo extends ConsumerWidget {
 /// Trang khiếu nại theo ngôn ngữ giao diện; [ref] điền sẵn mã REF vào form
 /// (S7c1, Q44).
 Uri trangKhieuNai(Locale l, {String? ref}) => Uri.https(
-  'compass.tsudev.com',
+  'compass.tsumind.com',
   l.languageCode == 'vi' ? '/khieu-nai/' : '/en/appeal/',
   ref == null || ref.isEmpty ? null : {'ref': ref},
 );

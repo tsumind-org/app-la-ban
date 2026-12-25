@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "product": "compass",
+  "channels": [
+    "github",
+    "play"
+  ],
+  "platforms": [
+    "android"
+  ],
+  "update_gate": {
+    "since": "26.12.2501",
+    "test": "packages/app_shell/test/cong_cap_nhat_test.dart",
+    "no_skip_test": {
+      "test": "packages/app_shell/test/cong_cap_nhat_test.dart",
+      "case": "có bản mới, chưa dưới mức tối thiểu: vẫn khoá, đúng hai nút"
+    }
+  },
+  "install_scope": "sandbox",
+  "silent_update": {
+    "na": "Nút Cập nhật ngay mở trang tải; cập nhật một chạm làm ở phase CN2 (docs/ke-hoach/KE_HOACH_TONG_THE_LA_BAN.md)"
+  },
+  "version_raise": {
+    "repo": "tsumind-org/app-la-ban"
+  }
+}

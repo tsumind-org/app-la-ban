@@ -24,9 +24,20 @@ dependencies:
   security_sdk:
   settings_feature:
   storage:
+  # Cổng bắt buộc cập nhật dùng chung (APP_INTEGRITY 2.2), ghim commit.
+  tsumind_ui:
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
+  tsumind_update_gate:
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
+      path: packages/tsumind_update_gate
   waypoint_feature:
 
 dev_dependencies:
+  cryptography: ^2.7.0
   flutter_test:
     sdk: flutter
   test_kit:

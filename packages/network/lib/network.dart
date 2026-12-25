@@ -3,7 +3,6 @@ library;
 
 export 'src/api.dart';
 export 'src/dich_vu_cau_hinh.dart';
-export 'src/domain/cap_nhat.dart';
 export 'src/domain/cau_hinh_tu_xa.dart';
 export 'src/domain/chung_chi.dart' show pinCuaPem;
 export 'src/domain/ed25519.dart' show kiemEd25519;

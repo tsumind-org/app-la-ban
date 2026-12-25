@@ -14,10 +14,10 @@ Rà theo HD-0261 (chủ dự án yêu cầu 24/12/2026): có bản mới thì ap
 
 ## 2. Việc cần làm
 
-- [ ] `packages/app_shell/lib/src/cap_nhat.dart`: bỏ `BangCapNhat`, `boQuaCapNhatProvider`; mức `khuyenNghi` cũng hiện màn khoá.
-- [ ] Màn khoá có đúng hai nút **Cập nhật ngay** và **Xuất dữ liệu**. Hiện màn này chỉ có một nút, khoá mà không cho xuất là trái I6. Dùng lại `xuatDuLieu` ở `rieng_tu.dart`.
+- [x] `packages/app_shell/lib/src/cap_nhat.dart`: bỏ `BangCapNhat`, `boQuaCapNhatProvider`; mức `khuyenNghi` cũng hiện màn khoá.
+- [x] Màn khoá có đúng hai nút **Cập nhật ngay** và **Xuất dữ liệu**. Hiện màn này chỉ có một nút, khoá mà không cho xuất là trái I6. Dùng lại `xuatDuLieu` ở `rieng_tu.dart`.
 - [ ] Đọc bản kê có chữ ký ở `tsumind.com` thay `/v1/status` (mục 2.1); cập nhật một chạm thay việc mở trang tải (mục 2.7). Trang tải còn trỏ `compass.tsudev.com`.
-- [ ] Thêm `app-integrity.json`, gồm `update_gate.no_skip_test`.
+- [x] Thêm `app-integrity.json`, gồm `update_gate.no_skip_test`.
 
 Làm cả bốn việc trong một Phase. `MUST NOT` chỉ xoá nút rồi phát hành: người dùng sẽ bị khoá mà không lấy được dữ liệu ra.
 
@@ -31,6 +31,6 @@ Làm cả bốn việc trong một Phase. `MUST NOT` chỉ xoá nút rồi phát
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: có bản mới thì khoá, đúng hai nút, đọc bản kê có chữ ký qua gói chung `tsumind_update_gate`; khi khoá thì gỡ app bên dưới nên cảm biến, camera, vị trí đều nhả.
+- **Ngày**: 25/12/2026
+- **Ghi chú cho phiên gửi**: còn cập nhật một chạm (mục 2.7), huy hiệu, đăng ký `compass` vào bản kê ở `tsumind`, thử trên máy thật. Phiếu giữ MỞ tới khi xong.
