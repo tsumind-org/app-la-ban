@@ -109,9 +109,9 @@ export function tokenTuDuongDan(p: string): string | null {
   return m?.[1] ?? null;
 }
 
-/** Link Intent (Chrome Android) mở thẳng app; chưa cài app -> về trang tải. */
-export function linkMoApp(token: string, maGoiCu = false): string {
-  const [may, goi] = maGoiCu ? ['compass.tsudev.com', 'com.tsudev.laban'] : ['compass.tsumind.com', 'com.tsumind.laban']; // TMNC-EXCEPTION
+/** Link Intent (Chrome Android) mở thẳng app; chưa cài app -> về trang tải. [maGoiCu]: thuộc tính `data-ma-goi-cu` của trang. */
+export function linkMoApp(token: string, maGoiCu?: string): string {
+  const [may, goi] = maGoiCu === 'true' ? ['compass.tsudev.com', 'com.tsudev.laban'] : ['compass.tsumind.com', 'com.tsumind.laban']; // TMNC-EXCEPTION
   const veTai = encodeURIComponent('https://compass.tsumind.com/download/');
   return `intent://${may}/w/${token}#Intent;scheme=https;package=${goi};S.browser_fallback_url=${veTai};end`;
 }

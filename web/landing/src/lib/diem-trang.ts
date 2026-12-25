@@ -34,7 +34,7 @@ function hien(goc: HTMLElement): void {
   const h = chon<HTMLElement>(goc, 'het-han');
   const gio = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short' });
   h.textContent = (h.dataset.mau ?? '').replace('{gio}', gio.format(new Date(d.hetHan * 1000)));
-  if (/Android/i.test(navigator.userAgent)) chon<HTMLAnchorElement>(goc, 'mo-app').href = linkMoApp(token, goc.hasAttribute('data-ma-goi-cu'));
+  if (/Android/i.test(navigator.userAgent)) chon<HTMLAnchorElement>(goc, 'mo-app').href = linkMoApp(token, goc.dataset.maGoiCu);
   else chon<HTMLElement>(goc, 'mo-app').hidden = true;
   chon<HTMLAnchorElement>(goc, 'ban-do').href = linkBanDo(d);
   chon<HTMLElement>(goc, 'noi-dung').hidden = false;
