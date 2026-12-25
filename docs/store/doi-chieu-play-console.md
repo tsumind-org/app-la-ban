@@ -71,7 +71,7 @@ Mỗi lần đổi một mục trong Play Console: bấm **Lưu** ở góc dư�
 | Tính năng tài chính | "Ứng dụng của tôi không cung cấp tính năng tài chính" | |  |
 | Sức khoẻ | Không có tính năng sức khoẻ | | |
 | Danh mục + liên hệ (Cài đặt cửa hàng) | Ứng dụng > Công cụ; email `contact@tsumind.com`; web `https://compass.tsudev.com` | `play-listing.md` | dùng website khác domain app (trang "Tài khoản nhà phát triển" đang để website khác - KHÔNG sao, nhưng ô Website của app phải là compass.tsudev.com) |
-| Trang thông tin chính | dán `play-listing.md` (vi-VN mặc định + bản dịch en-US), ảnh `design/store/play/<vi|en>/light-*.png` (6 ảnh), biểu tượng `design/store/play-icon-512.png`, ảnh nổi bật `design/store/play-feature-1024x500.png` | `play-listing.md` | dán ảnh của app Pro (`design/store/pro/`) vào app miễn phí |
+| Trang thông tin chính | dán `play-listing.md` (chỉ vi-VN), ảnh `design/store/play/vi/light-*.png` (6 ảnh), biểu tượng `design/store/play-icon-512.png`, ảnh nổi bật `design/store/play-feature-1024x500.png` | `play-listing.md` | dán ảnh của app Pro (`design/store/pro/`) vào app miễn phí |
 
 ### 2.3 Ghi chú cho người duyệt
 Dán đúng bản en ở `ghi-chu-reviewer.md`. Nhãn nút trong ghi chú khớp app: "Agree and start" / "Use offline only".
@@ -91,7 +91,7 @@ Chặn cài bản tải ngoài của các bản Play phân phối. KHÔNG ảnh 
 2. Kênh thử kín: Chọn quốc gia và khu vực = **Việt Nam** (thêm nước khác tuỳ ý); Người thử nghiệm = tick danh sách ở bước 1;
    **URL phản hồi** = `contact@tsumind.com`.
 3. **Tạo bản phát hành mới** -> "Thêm từ thư viện" chọn bản ĐÃ có ở nội bộ (beta.17, mã phiên bản 17) hoặc bản mới hơn
-   agent build -> Ghi chú phát hành vi + en (`play-listing.md` cuối tệp) -> Tiếp -> Lưu.
+   agent build -> Ghi chú phát hành tiếng Việt (`play-listing.md` cuối tệp) -> Tiếp -> Lưu.
 4. Trước khi bấm **Gửi để xem xét**: làm **E0** (danh sách kiểm) + **E1** (tắt chặn chế độ Nhà phát triển cho kỳ duyệt) ở
    `huong-dan-play-console.md` Phần E. Báo agent để agent kiểm Worker prod `CHAN_DEV_MODE = "0"` + Remote Config.
 5. Gửi link tham gia (trang kênh > "Tham gia trên web") cho người thử; mỗi người phải **chọn tham gia** + **cài** app.

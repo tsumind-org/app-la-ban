@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { laTrangKhieuNai, maLoiTuPhanHoi, NGUON_TURNSTILE, refTuQuery, themTurnstile } from '../src/lib/khieu-nai';
 
 describe('S7c1: form khiếu nại', () => {
-  it('chỉ 2 trang khiếu nại (có / không gạch cuối)', () => {
-    expect(['/appeal/', '/appeal', '/en/appeal/', '/en/appeal'].every(laTrangKhieuNai)).toBe(true);
-    expect(['/', '/privacy/', '/appeal/x/', '/en/'].some(laTrangKhieuNai)).toBe(false);
+  it('chỉ trang khiếu nại (có / không gạch cuối)', () => {
+    expect(['/appeal/', '/appeal'].every(laTrangKhieuNai)).toBe(true);
+    expect(['/', '/privacy/', '/appeal/x/', '/en/appeal/'].some(laTrangKhieuNai)).toBe(false);
   });
 
   it('mã lỗi Worker -> thông báo', () => {

@@ -2,24 +2,20 @@
 import DienThoai from '../components/DienThoai.astro';
 import Icon from '../components/Icon.astro';
 import Trang from '../layouts/Trang.astro';
-import { DUONG_DAN, NOI_DUNG, type NgonNgu } from '../i18n/noi-dung';
+import { DUONG_DAN, NOI_DUNG } from '../i18n/noi-dung';
 import { napBanApk } from '../lib/apk';
 import { svgVongDongTam } from '../../../../tools/build/vong-dong-tam.mjs';
 
-interface Props {
-  lang: NgonNgu;
-}
-const { lang } = Astro.props;
-const t = NOI_DUNG[lang];
+const t = NOI_DUNG;
 const c = t.chu;
-const tai = DUONG_DAN.tai[lang];
+const tai = DUONG_DAN.tai;
 const ban = await napBanApk();
 // STD50 PR2: bố cục do-luong - mặt la bàn lớn ở giữa, số liệu phụ xếp hai bên; hoạ tiết vong-dong-tam tĩnh phía sau.
 const hoaTiet = svgVongDongTam('currentColor');
 const soTrai = c.soLieu.slice(0, 2);
 const soPhai = c.soLieu.slice(2);
 ---
-<Trang lang={lang} trang="chu">
+<Trang trang="chu">
   <section class="hero khung">
     <div class="hero-chu">
       <span class="nhan-nho"><span class="cham" aria-hidden="true"></span>{c.nhan}{ban && ` · v${ban.phienBan}`}</span>
@@ -37,7 +33,7 @@ const soPhai = c.soLieu.slice(2);
         {soTrai.map((s) => (<li><strong>{s.so}</strong><span>{s.nhan}</span></li>))}
       </ul>
       <div class="mat-chinh">
-        <DienThoai lang={lang} />
+        <DienThoai />
       </div>
       <ul class="so-phu so-phai">
         {soPhai.map((s) => (<li><strong>{s.so}</strong><span>{s.nhan}</span></li>))}

@@ -16,7 +16,7 @@ void main() {
     await kiemTroNang(tester, dung);
   });
 
-  testWidgets('ma trận 12 kích thước x theme x ngôn ngữ x cỡ chữ: không tràn', (
+  testWidgets('ma trận 12 kích thước x theme x cỡ chữ: không tràn', (
     tester,
   ) async {
     await kiemMaTran(tester, dung);
@@ -26,7 +26,7 @@ void main() {
     await chupGolden(tester, 'man_cai_dat', dung);
   });
 
-  testWidgets('chọn ngôn ngữ / giao diện cập nhật provider', (tester) async {
+  testWidgets('chọn giao diện cập nhật provider', (tester) async {
     final c = ProviderContainer();
     addTearDown(c.dispose);
     await tester.pumpWidget(
@@ -35,9 +35,6 @@ void main() {
         child: khungThu(const ManCaiDat(phienBan: '1.0.0'), o: oChup.first),
       ),
     );
-    await tester.tap(find.byKey(const ValueKey('ngon-ngu-en')));
-    await tester.pump();
-    expect(c.read(caiDatProvider).ngonNgu, LuaChonNgonNgu.en);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('che-do-toi')),
       100,

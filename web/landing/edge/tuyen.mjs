@@ -1,5 +1,5 @@
 // Hàm thuần: danh sách mục ở gốc dist -> `_routes.json` (Pages). Mọi đường dẫn gọi worker TRỪ tài sản tĩnh: thư mục không
-// chứa trang HTML và tệp không phải HTML ở gốc. Thư mục trang (`/download/`, `/en/`...) vẫn qua worker để gắn nonce.
+// chứa trang HTML và tệp không phải HTML ở gốc. Thư mục trang (`/download/`, `/docs/`...) vẫn qua worker để gắn nonce.
 const THU_MUC_TINH = new Set(['_astro', 'fonts', 'js', '.well-known']);
 
 /** @param {{ten: string, thuMuc: boolean}[]} muc @returns {{version: 1, include: string[], exclude: string[]}} */

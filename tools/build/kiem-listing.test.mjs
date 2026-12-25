@@ -13,24 +13,12 @@ ${ngan}
 ### Mô tả đầy đủ
 ${day}
 <!-- /listing:vi -->
-<!-- listing:en -->
-### Title
-La bàn - TsuDev Compass
-
-### Short description
-True-north compass
-
-### Full description
-Line one.
-
-Line two.
-<!-- /listing:en -->
 `;
 
-test('đọc đúng 3 mục mỗi ngôn ngữ, mô tả nhiều đoạn', () => {
-  const ds = phanTichListing(md());
+test('đọc đúng 3 mục, mô tả nhiều đoạn', () => {
+  const ds = phanTichListing(md({ day: 'Dòng 1.\n\nDòng 2.' }));
   assert.equal(ds.vi.ten, 'La bàn - TsuDev Compass');
-  assert.equal(ds.en.day, 'Line one.\n\nLine two.');
+  assert.equal(ds.vi.day, 'Dòng 1.\n\nDòng 2.');
   assert.deepEqual(kiemListing(ds), []);
 });
 
@@ -47,6 +35,6 @@ test('từ xếp hạng / khuyến mãi / emoji trong tên hoặc mô tả ngắ
 });
 
 test('thiếu ngôn ngữ / mục trống', () => {
-  assert.deepEqual(kiemListing({ en: { ten: 'a', ngan: 'b', day: 'c' } }), ['vi: thiếu khối listing']);
+  assert.deepEqual(kiemListing({}), ['vi: thiếu khối listing']);
   assert.match(kiemListing(phanTichListing(md({ ngan: '' })))[0], /vi\.ngan: trống/);
 });

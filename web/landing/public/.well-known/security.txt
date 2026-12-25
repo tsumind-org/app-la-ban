@@ -2,5 +2,4 @@ Contact: mailto:security@tsumind.com
 Expires: 2027-10-27T17:00:00.000Z
 Preferred-Languages: vi, en
 Canonical: https://compass.tsumind.com/.well-known/security.txt
-Policy: https://compass.tsumind.com/en/security/
 Policy: https://compass.tsumind.com/security/

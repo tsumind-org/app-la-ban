@@ -49,9 +49,5 @@ Map<String, Object?> goiBaoLoiXuat({
 String tenTepBaoLoi(DateTime luc) =>
     tenTepXuat(luc).replaceFirst('du-lieu', 'bao-loi');
 
-/// Trang Chính sách quyền riêng tư đầy đủ theo ngôn ngữ đang hiển thị.
-Uri urlChinhSach(String maNgonNgu) => Uri.parse(
-  maNgonNgu == 'vi'
-      ? 'https://compass.tsumind.com/privacy/'
-      : 'https://compass.tsumind.com/en/privacy/',
-);
+/// Trang Chính sách quyền riêng tư đầy đủ.
+final urlChinhSach = Uri.https('compass.tsumind.com', '/privacy/');

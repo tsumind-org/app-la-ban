@@ -17,17 +17,16 @@ export function phanTichListing(md) {
   const ra = {};
   for (const m of md.matchAll(/<!-- listing:([a-z-]+) -->([\s\S]*?)<!-- \/listing:\1 -->/g)) {
     const [, ma, khoi] = m;
-    const tieuDe = ma === 'vi' ? ['Tên', 'Mô tả ngắn', 'Mô tả đầy đủ'] : ['Title', 'Short description', 'Full description'];
-    const [ten, ngan, day] = tieuDe.map((t) => muc(khoi, t));
+    const [ten, ngan, day] = ['Tên', 'Mô tả ngắn', 'Mô tả đầy đủ'].map((t) => muc(khoi, t));
     ra[ma] = { ten, ngan, day };
   }
   return ra;
 }
 
-/** Danh sách lỗi (rỗng = đạt). Cần đủ vi + en. */
+/** Danh sách lỗi (rỗng = đạt). Chỉ tiếng Việt. */
 export function kiemListing(ds) {
   const loi = [];
-  for (const ma of ['vi', 'en']) {
+  for (const ma of ['vi']) {
     const l = ds[ma];
     if (!l) {
       loi.push(`${ma}: thiếu khối listing`);

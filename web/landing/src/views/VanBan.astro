@@ -1,17 +1,16 @@
 ---
 // Trang văn bản pháp lý (quyền riêng tư / điều khoản).
 import Trang from '../layouts/Trang.astro';
-import { NOI_DUNG, type NgonNgu } from '../i18n/noi-dung';
+import { NOI_DUNG } from '../i18n/noi-dung';
 
 interface Props {
-  lang: NgonNgu;
   loai: 'rieng' | 'khoan' | 'loHong';
 }
-const { lang, loai } = Astro.props;
-const t = NOI_DUNG[lang];
+const { loai } = Astro.props;
+const t = NOI_DUNG;
 const vb = t[loai];
 ---
-<Trang lang={lang} trang={loai}>
+<Trang trang={loai}>
   <section class="dau-trang khung">
     <h1>{t.trang[loai].tieuDe.split(' - ')[0]}</h1>
     <p>{vb.moTa}</p>

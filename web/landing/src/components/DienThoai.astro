@@ -1,12 +1,7 @@
 ---
 // Minh hoạ điện thoại chạy La bàn (SVG thuần, màu theo token): mặt la bàn + thẻ telemetry. Kim lắc nhẹ bằng CSS
 // (tắt khi prefers-reduced-motion). Không ảnh chụp để trang nhẹ và sắc nét mọi độ phân giải.
-import type { NgonNgu } from '../i18n/noi-dung';
-interface Props {
-  lang: NgonNgu;
-}
-const { lang } = Astro.props;
-const huong = lang === 'vi' ? { b: 'B', d: 'Đ', n: 'N', t: 'T', ten: 'Đông Bắc', thuc: 'Bắc thực', toaDo: 'Toạ độ', doCao: 'Độ cao' } : { b: 'N', d: 'E', n: 'S', t: 'W', ten: 'Northeast', thuc: 'True north', toaDo: 'Coordinates', doCao: 'Altitude' };
+const huong = { b: 'B', d: 'Đ', n: 'N', t: 'T', ten: 'Đông Bắc', thuc: 'Bắc thực', toaDo: 'Toạ độ', doCao: 'Độ cao' };
 const vach = Array.from({ length: 72 }, (_, i) => i * 5);
 const so = [30, 60, 120, 150, 210, 240, 300, 330];
 const diem = (goc: number, r: number) => {
@@ -14,7 +9,7 @@ const diem = (goc: number, r: number) => {
   return { x: 160 + r * Math.cos(a), y: 230 + r * Math.sin(a) };
 };
 ---
-<div class="dt" role="img" aria-label={lang === 'vi' ? 'Màn hình ứng dụng La bàn hướng 42 độ Đông Bắc' : 'La bàn app screen heading 42 degrees northeast'}>
+<div class="dt" role="img" aria-label="Màn hình ứng dụng La bàn hướng 42 độ Đông Bắc">
   <svg viewBox="0 0 320 640" aria-hidden="true">
     <defs>
       <linearGradient id="dt-vong" x1="0" y1="0" x2="1" y2="1">

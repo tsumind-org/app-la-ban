@@ -23,11 +23,11 @@ class CaiDatDaXem extends CaiDatNotifier {
       const CaiDat(daXemGioiThieu: true, cheDo: CheDoGiaoDien.heThong);
 }
 
-/// Đặt ngôn ngữ / sáng tối / cỡ chữ của HỆ THỐNG theo ô [o] (app để "Theo
-/// hệ thống" nên đi đúng đường thật).
+/// Đặt sáng tối / cỡ chữ của HỆ THỐNG theo ô [o] (app để "Theo hệ thống" nên
+/// đi đúng đường thật). Máy để tiếng Anh: app vẫn phải hiện tiếng Việt.
 void datHeThong(WidgetTester tester, OMaTran o) {
   tester.platformDispatcher
-    ..localesTestValue = [o.ngonNgu]
+    ..localesTestValue = const [Locale('en', 'US')]
     ..platformBrightnessTestValue = o.sang
     ..textScaleFactorTestValue = o.coChu;
   addTearDown(tester.platformDispatcher.clearAllTestValues);

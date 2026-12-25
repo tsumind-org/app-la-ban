@@ -105,16 +105,16 @@ void main() {
     ))!;
     await tester.pumpWidget(app);
     await tester.pump();
-    expect(find.text('Compass'), findsWidgets);
+    expect(find.text('La bàn'), findsWidgets);
     final trangThai = '${tm.path}/trang_thai.json';
     expect(TepJson.mo(trangThai).duLieu['soLanChuaOnDinh'], 1);
     await tester.pump(const Duration(seconds: 5));
     expect(TepJson.mo(trangThai).duLieu['soLanChuaOnDinh'], 0);
     final vungChua = ProviderScope.containerOf(
-      tester.element(find.text('Compass').first),
+      tester.element(find.text('La bàn').first),
     );
     expect(vungChua.read(tuyChonLaBanProvider).bacThuc, isFalse);
-    expect(find.text('Magnetic north'), findsOneWidget);
+    expect(find.text('Theo bắc từ'), findsOneWidget);
     final kho = vungChua.read(khoLuuTruProvider)!;
     expect(kho.csdl, isNotNull);
     await tester.pumpWidget(const SizedBox.shrink());

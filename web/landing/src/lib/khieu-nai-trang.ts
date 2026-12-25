@@ -16,7 +16,6 @@ if (form) {
   const nut = o<HTMLButtonElement>('gui');
   const oTs = o<HTMLDivElement>('turnstile');
   const ref = form.elements.namedItem('ref') as HTMLInputElement | null;
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
   let token = '';
   let idTs: string | undefined;
 
@@ -37,7 +36,7 @@ if (form) {
     idTs = ts.render(oTs, {
       sitekey: form.dataset.siteKey,
       action: 'khieu-nai',
-      language: lang,
+      language: 'vi',
       theme: 'auto',
       size: 'flexible',
       callback: (t: string) => {
@@ -63,7 +62,7 @@ if (form) {
         ref: String(f.get('ref') ?? '').trim(),
         noiDung: String(f.get('noiDung') ?? '').trim(),
         lienHe: String(f.get('lienHe') ?? '').trim(),
-        ngonNgu: lang,
+        ngonNgu: 'vi',
         turnstile: token,
       };
       // A9c: nút giữ nguyên chữ (đổi chữ làm nút đổi bề rộng) - trạng thái "đang gửi" nằm ở dòng trạng thái dành sẵn.

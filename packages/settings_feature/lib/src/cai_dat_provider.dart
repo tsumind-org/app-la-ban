@@ -15,8 +15,6 @@ class CaiDatNotifier extends Notifier<CaiDat> {
   @override
   CaiDat build() => ref.read(khoCaiDatProvider).doc();
 
-  void datNgonNgu(LuaChonNgonNgu v) => _dat(state.copyWith(ngonNgu: v));
-
   void datCheDo(CheDoGiaoDien v) => _dat(state.copyWith(cheDo: v));
 
   void xongGioiThieu() => _dat(state.copyWith(daXemGioiThieu: true));

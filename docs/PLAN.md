@@ -28,9 +28,10 @@
 
 **Nghiệm thu**: một tệp chuỗi `vi`; `/en/*` chuyển hướng 301; không còn mục chọn ngôn ngữ.
 
-- [ ] Gỡ `app_en.arb`, `app_en_XA.arb`, mục Ngôn ngữ trong Cài đặt; lựa chọn đã lưu `en` coi như `vi`.
-- [ ] Website: gỡ trang `/en`, `hreflang`, bộ chuyển ngôn ngữ; 301 về trang tiếng Việt.
-- [ ] Hồ sơ cửa hàng chỉ tiếng Việt.
+- [x] Gỡ `app_en.arb`, `app_en_XA.arb`, mục Ngôn ngữ trong Cài đặt; lựa chọn đã lưu `en` coi như `vi`.
+- [x] Website: gỡ trang `/en`, `hreflang`, bộ chuyển ngôn ngữ; 301 về trang tiếng Việt.
+- [x] Hồ sơ cửa hàng chỉ tiếng Việt.
+- [ ] Trang quản trị giám sát còn vi + en: bỏ cùng lúc dừng máy chủ giám sát (Phase NB1), không sửa riêng.
 
 ## Phase TM7 - Tên TsuMIND và tên miền mới (TM7, HD-0007, HD-0217)
 

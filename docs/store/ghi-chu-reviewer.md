@@ -29,6 +29,6 @@ Không cần tài khoản / đăng nhập.
 
 ## Kiểm trước khi gửi duyệt
 - [ ] Đã chốt cách xử lý màn chặn Nhà phát triển khi Google duyệt (Phase Play Console, `docs/PLAN.md`).
-- [ ] Data Safety điền theo `docs/store/data-safety.md`; Privacy policy URL mở được (vi + en).
+- [ ] Data Safety điền theo `docs/store/data-safety.md`; Privacy policy URL mở được.
 - [ ] Nhãn nút ở mục 1 khớp chuỗi ARB hiện hành (`onboardingStart`).
 

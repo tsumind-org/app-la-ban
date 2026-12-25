@@ -1,21 +1,19 @@
 ---
-// Khung mọi trang: meta SEO + OG + hreflang vi/en, header (menu di động bằng <details>, không JS), footer.
+// Khung mọi trang: meta SEO + OG, header (menu di động bằng <details>, không JS), footer.
 import '../../../../.standards/tokens/tokens.css';
 import '../../../../.standards/tokens/products.css';
 import '../../../../design/gen/tokens.css';
 import '../styles/global.css';
 import '@laban/web-shield/khien.css';
 import Logo from '../components/Logo.astro';
-import { DUONG_DAN, NOI_DUNG, type NgonNgu, type TrangId } from '../i18n/noi-dung';
+import { DUONG_DAN, NOI_DUNG, type TrangId } from '../i18n/noi-dung';
 
 interface Props {
-  lang: NgonNgu;
-  // '404' / 'diem' (link chia sẻ điểm /w/<token>): trang phụ, noindex, không canonical / hreflang.
+  // '404' / 'diem' (link chia sẻ điểm /w/<token>): trang phụ, noindex, không canonical.
   trang: TrangId | '404' | 'diem';
 }
-const { lang, trang } = Astro.props;
-const t = NOI_DUNG[lang];
-const khac: NgonNgu = lang === 'vi' ? 'en' : 'vi';
+const { trang } = Astro.props;
+const t = NOI_DUNG;
 const meta =
   trang === '404'
     ? { tieuDe: `${t.loi404.tieuDe} - La bàn`, moTa: t.loi404.moTa }
@@ -24,7 +22,7 @@ const meta =
       : t.trang[trang];
 const site = Astro.site ?? new URL('https://compass.tsumind.com');
 const url = (p: string) => new URL(p, site).href;
-const duong = (id: TrangId, l: NgonNgu = lang) => DUONG_DAN[id][l];
+const duong = (id: TrangId) => DUONG_DAN[id];
 const chu = duong('chu');
 const nav = [
   { href: `${chu}#tinh-nang`, nhan: t.nav.tinhNang },
@@ -40,7 +38,6 @@ const cheDo = [
   { ma: 'dark', ten: t.chan.toi, icon: '<path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/>' },
   { ma: 'system', ten: t.chan.heThong, icon: '<rect x="2.8" y="4.4" width="18.4" height="12.2" rx="1.6"/><path d="M8.6 20.2h6.8M12 16.6v3.6"/>' },
 ];
-const linkKhac = trang === '404' || trang === 'diem' ? DUONG_DAN.chu[khac] : DUONG_DAN[trang][khac];
 const jsonLd =
   trang === 'chu'
     ? JSON.stringify({
@@ -52,12 +49,12 @@ const jsonLd =
         applicationCategory: 'UtilitiesApplication',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
         publisher: { '@type': 'Organization', name: 'TsuMIND', url: site.href },
-        inLanguage: ['vi', 'en'],
+        inLanguage: 'vi',
       })
     : null;
 ---
 <!doctype html>
-<html lang={t.lang} data-theme="dark" data-product="compass">
+<html lang="vi" data-theme="dark" data-product="compass">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,16 +62,7 @@ const jsonLd =
     <meta name="description" content={meta.moTa} />
     <meta name="theme-color" content="#0a0a0a" />
     <script is:inline src="/js/theme.js"></script>
-    {trang === '404' || trang === 'diem' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url(DUONG_DAN[trang][lang])} />}
-    {
-      trang !== '404' && trang !== 'diem' && (
-        <>
-          <link rel="alternate" hreflang="vi" href={url(DUONG_DAN[trang].vi)} />
-          <link rel="alternate" hreflang="en" href={url(DUONG_DAN[trang].en)} />
-          <link rel="alternate" hreflang="x-default" href={url(DUONG_DAN[trang].vi)} />
-        </>
-      )
-    }
+    {trang === '404' || trang === 'diem' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url(DUONG_DAN[trang])} />}
     <link rel="preload" href="/fonts/be-vietnam-pro-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/be-vietnam-pro-bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -83,10 +71,10 @@ const jsonLd =
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="La bàn" />
-    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+    <meta property="og:locale" content="vi_VN" />
     <meta property="og:title" content={meta.tieuDe} />
     <meta property="og:description" content={meta.moTa} />
-    <meta property="og:url" content={trang === '404' || trang === 'diem' ? site.href : url(DUONG_DAN[trang][lang])} />
+    <meta property="og:url" content={trang === '404' || trang === 'diem' ? site.href : url(DUONG_DAN[trang])} />
     <meta property="og:image" content={url('/og-image.png')} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -100,7 +88,6 @@ const jsonLd =
       <a class="thuong-hieu" href={chu} aria-label="La bàn"><Logo /></a>
       <nav class="nav-rong" aria-label="Chính">
         {nav.map((n) => <a href={n.href}>{n.nhan}</a>)}
-        <a class="doi-ngu" href={linkKhac} hreflang={khac} lang={khac}>{t.doiNgonNgu}</a>
         <a class="nut nut-chinh nut-nho" href={duong('tai')}>{t.nav.taiVe}</a>
       </nav>
       <details class="menu">
@@ -110,7 +97,6 @@ const jsonLd =
         <nav class="nav-hep" aria-label="Menu">
           {nav.map((n) => <a href={n.href}>{n.nhan}</a>)}
           <a href={duong('tai')}>{t.nav.taiVe}</a>
-          <a href={linkKhac} hreflang={khac} lang={khac}>{t.doiNgonNgu}</a>
         </nav>
       </details>
     </header>
@@ -197,11 +183,6 @@ const jsonLd =
   }
   .nav-rong a:not(.nut):hover {
     color: var(--lb-color-primary-deep);
-  }
-  .doi-ngu {
-    padding: 6px 10px;
-    border: 1px solid var(--lb-color-outline);
-    border-radius: var(--lb-radius-sm);
   }
   .nut-nho {
     min-height: 40px;

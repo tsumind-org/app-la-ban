@@ -13,7 +13,7 @@ void main() {
       'baoLoi': true,
     });
     expect(c.daXemGioiThieu, isTrue);
-    expect(c.toJson().keys, ['ngonNgu', 'cheDo', 'daXemGioiThieu']);
+    expect(c.toJson().keys, ['cheDo', 'daXemGioiThieu']);
   });
 
   group('xuất dữ liệu', () {
@@ -71,16 +71,8 @@ void main() {
       );
     });
 
-    test('chính sách theo ngôn ngữ', () {
-      expect(
-        urlChinhSach('vi').toString(),
-        'https://compass.tsumind.com/privacy/',
-      );
-      expect(
-        urlChinhSach('en').toString(),
-        'https://compass.tsumind.com/en/privacy/',
-      );
-      expect(urlChinhSach('en_XA').path, '/en/privacy/');
+    test('chính sách ở website', () {
+      expect(urlChinhSach.toString(), 'https://compass.tsumind.com/privacy/');
     });
   });
 }

@@ -11,10 +11,8 @@ export const API_KHIEU_NAI = 'https://compass-api.tsudev.com/v1/khieu-nai';
 /** Nguồn của Turnstile - chỉ trang khiếu nại được nạp script / khung từ đây (edge thêm vào CSP). */
 export const NGUON_TURNSTILE = 'https://challenges.cloudflare.com';
 
-export const DUONG_KHIEU_NAI: readonly string[] = Object.freeze(['/appeal/', '/en/appeal/']);
-
 export function laTrangKhieuNai(duongDan: string): boolean {
-  return DUONG_KHIEU_NAI.includes(duongDan.endsWith('/') ? duongDan : `${duongDan}/`);
+  return duongDan === '/appeal' || duongDan === '/appeal/';
 }
 
 export type MaLoi = 'ref-loi' | 'ref-khong-thay' | 'da-co-khieu-nai' | 'turnstile' | 'qua-nhieu' | 'du-lieu' | 'chung';

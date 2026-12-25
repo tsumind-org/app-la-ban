@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
-import 'lb_l10n_en.dart';
 import 'lb_l10n_vi.dart';
 
 // ignore_for_file: type=lint
@@ -89,11 +88,7 @@ abstract class LbL10n {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('en', 'XA'),
-    Locale('vi'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('vi')];
 
   /// Tên ứng dụng hiển thị trong app
   ///
@@ -149,12 +144,6 @@ abstract class LbL10n {
   /// **'Lưu vị trí hiện tại để tìm đường quay lại sau.'**
   String get waypointsEmptyBody;
 
-  /// Mục cài đặt ngôn ngữ
-  ///
-  /// In vi, this message translates to:
-  /// **'Ngôn ngữ'**
-  String get settingsLanguage;
-
   /// Mục cài đặt sáng / tối
   ///
   /// In vi, this message translates to:
@@ -166,18 +155,6 @@ abstract class LbL10n {
   /// In vi, this message translates to:
   /// **'Hệ thống'**
   String get optionSystem;
-
-  /// Tên tiếng Việt - luôn viết bằng chính ngôn ngữ đó
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếng Việt'**
-  String get languageVietnamese;
-
-  /// Tên tiếng Anh - luôn viết bằng chính ngôn ngữ đó
-  ///
-  /// In vi, this message translates to:
-  /// **'English'**
-  String get languageEnglish;
 
   /// Giao diện sáng
   ///
@@ -2110,29 +2087,15 @@ class _LbL10nDelegate extends LocalizationsDelegate<LbL10n> {
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'vi'].contains(locale.languageCode);
+      <String>['vi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_LbL10nDelegate old) => false;
 }
 
 LbL10n lookupLbL10n(Locale locale) {
-  // Lookup logic when language+country codes are specified.
-  switch (locale.languageCode) {
-    case 'en':
-      {
-        switch (locale.countryCode) {
-          case 'XA':
-            return LbL10nEnXa();
-        }
-        break;
-      }
-  }
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return LbL10nEn();
     case 'vi':
       return LbL10nVi();
   }
