@@ -1,10 +1,11 @@
 # Runbook - triển khai Cloudflare (N2)
 
-Token: `~/.config/tsumind/cloudflare-tsumind-workers.env` (tầng 1; `cf.env` cũ đã hết hiệu lực) (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_ZONE_ID`), không bao giờ commit.
+Token: bó `cloudflare-tsumind-workers` trong kho Bitwarden, dùng qua `tsu-kv` (hoặc tệp cùng tên trong `~/.config/tsumind/` tới khi kho
+được cập nhật - phiếu HD-0286). `~/.config/la-ban/cf.env` đã hết hiệu lực (đo 26/12/2026); script nào còn đọc tệp này sẽ báo lỗi xác thực.
 
 ## Worker `la-ban-api`
 ```bash
-cd workers/api && set -a && . ~/.config/la-ban/cf.env && set +a
+cd workers/api && set -a && . ~/.config/tsumind/cloudflare-tsumind-workers.env && set +a
 npx wrangler d1 migrations apply la-ban-staging --env staging --remote && npm run deploy:staging   # staging trước
 npx wrangler d1 migrations apply la-ban-prod --env= --remote && npm run deploy                         # production
 curl -s https://compass-api.tsudev.com/v1/health    # build = mã commit vừa deploy
