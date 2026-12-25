@@ -87,6 +87,8 @@ describe('phanTichBaoCaoCsp', () => {
     expect(laLoaiBaoCao(undefined)).toBe(false);
   });
   it('CORS báo cáo chỉ cho landing + admin', () => {
+    expect(nguonChoPhep('https://compass.tsumind.com', NGUON_WEB)).toBe('https://compass.tsumind.com');
+    expect(nguonChoPhep('https://compass-status.tsumind.com')).toBe('https://compass-status.tsumind.com');
     expect(nguonChoPhep('https://compass.tsudev.com', NGUON_WEB)).toBe('https://compass.tsudev.com');
     expect(nguonChoPhep('https://compass.tsudev.com.evil.io', NGUON_WEB)).toBeNull();
   });

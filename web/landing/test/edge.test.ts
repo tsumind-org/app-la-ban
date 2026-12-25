@@ -103,7 +103,7 @@ describe('_worker', () => {
   it('HTML: nonce cùng giá trị ở 2 header + thẻ script; bỏ ETag / ACAO / header điều kiện', async () => {
     GiaHTMLRewriter.the = [];
     const k = kho('text/html; charset=utf-8');
-    const res = await worker.fetch(new Request('https://compass.tsudev.com/', { headers: { 'if-none-match': '"x"' } }), k.env);
+    const res = await worker.fetch(new Request('https://compass.tsumind.com/', { headers: { 'if-none-match': '"x"' } }), k.env);
     const n = /'nonce-([^']+)'/.exec(res.headers.get('content-security-policy') ?? '')?.[1];
     expect(n).toMatch(/^[A-Za-z0-9+/]{22}==$/);
     expect(res.headers.get('content-security-policy-report-only')).toBe(`${RO} 'nonce-${n}'`);
@@ -115,15 +115,15 @@ describe('_worker', () => {
   });
   it('/w/<token> -> trang tĩnh /w/, noindex; đường dẫn /w/ lạ giữ nguyên', async () => {
     const k = kho('text/html; charset=utf-8');
-    const res = await worker.fetch(new Request('https://compass.tsudev.com/w/AQ_-x9/'), k.env);
-    expect(k.da[0]?.url).toBe('https://compass.tsudev.com/w/');
+    const res = await worker.fetch(new Request('https://compass.tsumind.com/w/AQ_-x9/'), k.env);
+    expect(k.da[0]?.url).toBe('https://compass.tsumind.com/w/');
     expect(res.headers.get('x-robots-tag')).toBe('noindex');
-    await worker.fetch(new Request('https://compass.tsudev.com/w/a/b'), k.env);
-    expect(k.da[1]?.url).toBe('https://compass.tsudev.com/w/a/b');
+    await worker.fetch(new Request('https://compass.tsumind.com/w/a/b'), k.env);
+    expect(k.da[1]?.url).toBe('https://compass.tsumind.com/w/a/b');
   });
   it('không phải HTML -> trả nguyên', async () => {
     const k = kho('image/png');
-    const res = await worker.fetch(new Request('https://compass.tsudev.com/og.png'), k.env);
+    const res = await worker.fetch(new Request('https://compass.tsumind.com/og.png'), k.env);
     expect(res.headers.get('content-security-policy')).toBe(CSP);
     expect(res.headers.get('etag')).toBe('"x"');
   });

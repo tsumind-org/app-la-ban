@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://compass.tsudev.com',
+  site: 'https://compass.tsumind.com',
   compressHTML: true,
   build: { inlineStylesheets: 'never' },
   vite: {

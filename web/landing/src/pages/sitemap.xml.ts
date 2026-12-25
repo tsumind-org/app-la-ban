@@ -3,7 +3,7 @@ import { DUONG_DAN } from '../i18n/noi-dung';
 
 // Sitemap sinh từ DUONG_DAN (nguồn duy nhất) kèm hreflang vi / en.
 export const GET: APIRoute = ({ site }) => {
-  const goc = site ?? new URL('https://compass.tsudev.com');
+  const goc = site ?? new URL('https://compass.tsumind.com');
   const u = (p: string) => new URL(p, goc).href;
   const dong = Object.values(DUONG_DAN).flatMap((d) =>
     (['vi', 'en'] as const).map(
