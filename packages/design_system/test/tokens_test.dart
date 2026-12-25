@@ -38,7 +38,8 @@ void main() {
   }
 
   test('bản sắc compass (STD50): cam kim la bàn, nền đen tuyền chung', () {
-    expect(LbColors.light.primary, const Color(0xFFB14C03));
+    expect(LbColors.light.primary, const Color(0xFFAE4C05));
+    expect(LbColors.light.bg, const Color(0xFFEEF1F5));
     expect(LbColors.dark.primary, const Color(0xFFFF843F));
     expect(LbColors.dark.bg, const Color(0xFF0A0A0A));
   });

@@ -6,7 +6,7 @@ Ngày: 2026-12-26 · Trạng thái: Chấp nhận (chủ dự án duyệt 26/12/
 
 1. **Bản đồ**: app chỉ tải ô bản đồ từ `compass-map.tsumind.com`, theo ngoại lệ ADR-0057 của bộ quy ước. Máy chủ này là Worker riêng
    (`workers/ban-do`): chỉ đọc kho ô bản đồ, không cơ sở dữ liệu, không bí mật, không lưu nhật ký yêu cầu. App chỉ gửi địa chỉ ô cần xem;
-   máy chủ thấy địa chỉ IP và vùng bản đồ, không nhận vị trí hay điểm mốc. Cloudflare có thể giữ dữ liệu vận hành và sự kiện bảo mật theo thời hạn của họ. Trang Quyền riêng tư nói rõ điều này.
+   máy chủ thấy địa chỉ IP và vùng bản đồ, không nhận toạ độ chính xác hay điểm mốc. Cloudflare có thể giữ dữ liệu vận hành và sự kiện bảo mật theo thời hạn của họ. Trang Quyền riêng tư nói rõ điều này.
 2. **Đường mạng**: khai ở `network-egress.json`, CI chạy `check-network-egress.sh`. Ngoài bản đồ, app chỉ kiểm bản kê phiên bản ở `tsumind.com`.
    `scan_exclude` chỉ gồm thứ không nằm trong app: máy chủ và trang của hệ giám sát cũ (gỡ khi dừng máy chủ đó) và công cụ dựng.
    `www.openstreetmap.org` ở `allow_open_in_browser` chỉ dành cho nút xem bản đồ trên website (`/w/`), app không mở.
