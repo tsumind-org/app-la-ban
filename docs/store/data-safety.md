@@ -23,15 +23,17 @@ Kiểm lại mỗi bản: `./tools/build/build-aab.sh` đọc quyền từ AAB (
 
 | Câu hỏi | Trả lời | Lý do |
 |---|---|---|
-| Ứng dụng có thu thập hoặc chia sẻ loại dữ liệu bắt buộc khai báo? | **Không** | không gửi dữ liệu người dùng (mục 3) |
+| Ứng dụng có thu thập hoặc chia sẻ loại dữ liệu bắt buộc khai báo? | **Có** - chỉ `Vị trí gần đúng`, xử lý tạm thời | tải ô bản đồ quanh chỗ đang xem (mục 3) |
+| Mã hoá khi truyền | **Có** | mọi kết nối là https |
+| Người dùng yêu cầu xoá dữ liệu | **Không** | máy chủ không giữ gì để xoá; dữ liệu trên máy xoá trong app |
 | Tài khoản | Không có tài khoản -> không cần URL xoá tài khoản | |
 | Phương thức tạo tài khoản | **Ứng dụng của tôi không cho phép người dùng tạo tài khoản**; câu phụ "Người dùng có thể đăng nhập bằng tài khoản tạo bên ngoài ứng dụng?" = **Không** | app không có màn đăng nhập nào |
 | Tuân thủ Chính sách gia đình | Không nhắm trẻ em (13+) | |
 | Đánh giá bảo mật độc lập (MASA) | Không (chưa) | |
 
-Trả lời "Không" ở câu đầu thì Play ẩn các câu về mã hoá khi truyền, yêu cầu xoá và loại dữ liệu.
+Khai `Vị trí gần đúng`: thu thập, xử lý tạm thời, không bắt buộc, mục đích "Chức năng của ứng dụng", không chia sẻ. Google không hiện dữ liệu xử lý tạm thời ở trang cửa hàng.
 
-## 3. Vì sao không khai loại dữ liệu nào
+## 3. Từng luồng dữ liệu
 
 - **Vị trí chính xác**: xử lý trên máy (bắc thực, toạ độ, dẫn đường) - "on-device processing" không phải thu thập.
 - **Điểm mốc, ảnh điểm mốc**: SQLCipher trên máy; cài đặt và vị trí gần nhất ở vùng riêng của app; `allowBackup=false`.
@@ -41,7 +43,8 @@ Trả lời "Không" ở câu đầu thì Play ẩn các câu về mã hoá khi 
 - **Xuất JSON / GPX / KML**: người dùng chọn nơi lưu qua SAF.
 - **Kiểm bản mới**: `GET` một tệp chung ở `tsumind.com`, không kèm tham số hay mã thiết bị.
 - **Tải ô bản đồ** (`compass-map.tsumind.com/ban-do/...`): yêu cầu HTTP thông thường, không kèm mã thiết bị, chỉ có địa chỉ ô cần xem. Máy chủ của ta tắt nhật ký
-  và không có nơi lưu, nên là "xử lý tạm thời", không phải thu thập (ADR-0005). `workers/ban-do/test/cau-hinh.test.ts` chặn việc bật lại nhật ký.
+  và không có nơi lưu (ADR-0005). Bấm "Vị trí của tôi" thì ô được hỏi nằm quanh chỗ người dùng đứng, ô nhỏ nhất khoảng 5 km2, nên đây là **Vị trí gần đúng,
+  xử lý tạm thời**. Google đòi khai loại này trong biểu mẫu (`answer/10787469`, đọc 26/12/2026); bản trước của tệp này ghi "không phải thu thập" là sai. `workers/ban-do/test/cau-hinh.test.ts` chặn việc bật lại nhật ký.
 - **Khiếu nại** (email, mô tả): gửi ở WEBSITE, không qua app.
 
 ## 4. Bên thứ ba

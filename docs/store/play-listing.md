@@ -9,10 +9,10 @@ Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", 
 | Gói | `com.tsumind.laban` (flavor prod) |
 | Tên nhà phát triển | TsuMIND |
 | Danh mục | Ứng dụng > Công cụ (Tools) |
-| Thẻ | Compass, Navigation, Outdoor |
+| Thẻ | Bản đồ và chỉ đường, Công cụ, Đo lường |
 | Email liên hệ | contact@tsumind.com |
 | Website | https://compass.tsumind.com |
-| Chính sách quyền riêng tư | https://compass.tsumind.com/privacy/ |
+| Chính sách quyền riêng tư | https://tsumind.com/privacy/compass |
 | Quảng cáo | **Không** - vĩnh viễn (Q69: sản phẩm TsuMIND không quảng cáo) |
 | Mua trong ứng dụng | Không (ADR-0003) |
 | Biểu tượng 512 x 512 | `design/store/play-icon-512.png` |

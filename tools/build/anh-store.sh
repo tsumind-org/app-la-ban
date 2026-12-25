@@ -6,7 +6,5 @@ cd "$(dirname "$0")/../../packages/app_shell"
 export PATH="$HOME/tools/flutter/bin:$PATH"
 flutter test test_store --update-goldens "$@"
 # Play nhận PNG 24-bit (không alpha) -> bỏ kênh alpha (nền app luôn đặc).
-for f in ../../design/store/play/*/*.png; do
-  "$HOME/tools/ffmpeg" -loglevel error -y -i "$f" -pix_fmt rgb24 "$f.rgb.png" && mv "$f.rgb.png" "$f"
-done
+node ../../tools/build/bo-alpha.mjs ../../design/store/play/*/*.png
 ls -1 ../../design/store/play/*/

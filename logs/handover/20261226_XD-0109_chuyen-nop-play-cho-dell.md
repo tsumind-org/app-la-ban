@@ -21,10 +21,10 @@ Phiếu `BG-0037` viết cho máy `vp`; phần việc giữ nguyên, chỉ đổ
 
 **Việc nhờ máy `dell`**
 
-- [ ] `git fetch` rồi gộp `main` mới nhất: `vp` đã đổi mã gói, bản đồ, màn chặn và hồ sơ ở #163 tới #166. Nhánh đang dở ở `dell` thì gộp `main` vào trước khi làm tiếp.
-- [ ] Đồng bộ bộ quy ước lên `v13.162.0` để có `STORE_SUBMISSION.md` mục 2.1 (hai tài khoản, agent tự chọn).
+- [x] `git fetch` rồi gộp `main` mới nhất: `vp` đã đổi mã gói, bản đồ, màn chặn và hồ sơ ở #163 tới #166. Nhánh đang dở ở `dell` thì gộp `main` vào trước khi làm tiếp.
+- [x] Đồng bộ bộ quy ước lên `v13.162.0` để có `STORE_SUBMISSION.md` mục 2.1 (hai tài khoản, agent tự chọn).
 - [ ] Xong hoặc chốt việc đang làm rồi làm `BG-0037` mục 2.1, sau đó 2.2. Chỉ một phiên trên máy `dell` làm việc này.
-- [ ] Kiểm máy `dell` có khoá tải lên của La bàn không (chỉ xem tệp có tồn tại, không đọc nội dung). Có thì dựng AAB tại đây.
+- [x] Kiểm máy `dell` có khoá tải lên của La bàn không (chỉ xem tệp có tồn tại, không đọc nội dung). Có thì dựng AAB tại đây.
 
 **Khác biệt máy cần kiểm trước khi mở trình duyệt**
 
@@ -63,6 +63,11 @@ Phiếu này không mang uỷ quyền: tạo app, gửi duyệt, khoá ký và c
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: nhận trọn phần nộp Google Play; gộp `main`, đồng bộ bộ quy ước `v13.162.0`, làm xong phần hồ sơ và ảnh của `BG-0037` mục 2.1.
+- **Ngày**: 26/12/2026
+- **Trả lời ba câu hỏi**:
+  1. Việc trước đó ở `dell` là xoay khoá sao lưu (XK3), đã xong, không sửa tệp nào thuộc `BG-0037`. Hiện chỉ một phiên làm phiếu này.
+  2. Có khoá tải lên (kiểm tệp có tồn tại, không đọc nội dung). Dựng AAB tại `dell`.
+  3. Không vướng việc đang làm. Có một điểm phải sửa: theo trang An toàn dữ liệu của Google, dữ liệu xử lý tạm thời vẫn phải khai trong biểu mẫu. Hồ sơ đổi từ "Không thu thập" sang
+     "Vị trí gần đúng, xử lý tạm thời" cho phần tải ô bản đồ.
+- **Ghi chú cho phiên gửi**: trang `https://tsumind.com/privacy/compass` vẫn 404, là điều kiện chặn của tờ An toàn dữ liệu và việc gửi duyệt; cần phiên repo `tsumind` xử lý `XD-0105`.

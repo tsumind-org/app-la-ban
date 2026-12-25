@@ -25,7 +25,8 @@ DOI=$(tep_doi)
 
 buoc "Luật chung"
 ./agents.sh check-agents-md
-dash=$(printf '%s\n' "$DOI" | grep -vE '^2026.*\.md$' | grep -E '\.(md|ts|tsx|mjs|js|dart|kt|swift|astro|json|yaml|yml|sh|toml|css|html|arb)$' \
+# .standards/ là bản sao chỉ đọc của bộ quy ước, có cổng toàn vẹn riêng (sync-standards.sh --check).
+dash=$(printf '%s\n' "$DOI" | grep -vE '^2026.*\.md$|^\.standards/' | grep -E '\.(md|ts|tsx|mjs|js|dart|kt|swift|astro|json|yaml|yml|sh|toml|css|html|arb)$' \
   | while read -r f; do [ -f "$f" ] && grep -lP '[\x{2013}\x{2014}]' "$f" || true; done)
 [ -z "$dash" ] || loi "Có em/en dash (chỉ dùng '-'):\n$dash"
 
