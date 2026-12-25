@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build AAB prod cho Google Play (R2): ./tools/build/build-aab.sh [--khong-build]
+# Build AAB prod cho Google Play (R2): ./tools/build/build-aab.sh [--khong-build] [--goi-dau]
+#   --goi-dau: gói đầu tiên của mục app mới, chỉ để Google sinh khoá ký (kênh thử nội bộ, không mở cho người thử)
 #   Mọi AAB đều kiểm KHÔNG có quảng cáo (Q69), không quyền thanh toán (ADR-0003).
 #   1. flutter build appbundle prod release --obfuscate --split-debug-info (3 ABI - Play tự tách theo máy)
 #   2. jarsigner verify + so chứng chỉ với khoá upload ngoài repo (QUYET_DINH Q34: Play App Signing dùng CHÍNH khoá này)
@@ -9,11 +10,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 GOC="$PWD"
-BUILD=1
+BUILD=1; GOI_DAU=0
 APP=app
 TEN_TEP=la-ban
 for a in "$@"; do
-  case "$a" in --khong-build) BUILD=0 ;; *) echo "tham số lạ: $a" >&2; exit 2 ;; esac
+  case "$a" in --khong-build) BUILD=0 ;; --goi-dau) GOI_DAU=1 ;; *) echo "tham số lạ: $a" >&2; exit 2 ;; esac
 done
 
 KHOA_DIR="$HOME/.config/la-ban/android"
@@ -59,12 +60,20 @@ CO=$(keytool -printcert -jarfile "$AAB" | sed -n 's/.*SHA256: //p' | head -1 | t
 PLAY=$(sed -n "/chungChiPlay =/,/;/s/.*'\([0-9a-f]\{64\}\)'.*/\1/p" packages/app_shell/lib/src/flavor.dart)
 [ -n "$PLAY" ] || { echo "Không đọc được chungChiPlay ở flavor.dart" >&2; exit 1; }
 LINKS=$(curl -fsS --proto =https --max-time 20 https://compass.tsumind.com/.well-known/assetlinks.json)
+DA_KHAI=1
 python3 -I -c 'import json, sys
 goi, van = sys.argv[1:]
 ds = [t["target"] for t in json.load(sys.stdin)]
 co = {v.replace(":", "").lower() for t in ds if t.get("package_name") == goi for v in t["sha256_cert_fingerprints"]}
-sys.exit(van not in co)' com.tsumind.laban "$PLAY" <<<"$LINKS" ||
-  { echo "chungChiPlay ($PLAY) chưa khai cho com.tsumind.laban trong assetlinks.json đang chạy" >&2; exit 1; }
+sys.exit(van not in co)' com.tsumind.laban "$PLAY" <<<"$LINKS" || DA_KHAI=0
+if [ "$GOI_DAU$DA_KHAI" = 00 ]; then
+  echo "chungChiPlay ($PLAY) chưa khai cho com.tsumind.laban trong assetlinks.json đang chạy" >&2; exit 1
+elif [ "$GOI_DAU$DA_KHAI" = 11 ]; then
+  echo "Đã có khoá Play của com.tsumind.laban, không dùng --goi-dau nữa" >&2; exit 1
+elif [ "$GOI_DAU" = 1 ]; then
+  mv "$AAB" "${AAB%.aab}_CHI-DE-LAY-KHOA.aab"; AAB="${AAB%.aab}_CHI-DE-LAY-KHOA.aab"
+  echo "LƯU Ý: gói này chưa biết khoá Play, KHÔNG phát cho người thử" >&2
+fi
 
 # bundletool + phụ thuộc từ cache Gradle (bản mới nhất có sẵn).
 C="$GRADLE_USER_HOME/caches/modules-2/files-2.1"

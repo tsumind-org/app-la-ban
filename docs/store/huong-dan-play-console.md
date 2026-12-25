@@ -140,33 +140,29 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
 4. Kéo xuống "Cách người thử nghiệm tham gia" -> **Sao chép đường liên kết** (dạng
    `https://play.google.com/apps/internaltest/...`) - mở trên M32 sau B3.
 
-### B2. Khoá ký ứng dụng - ĐÃ CHỐT: Google Play tạo khoá (04/11/2026, Q63)
-Bản AAB đầu (beta.16) đã tải lên mà không qua PEPK -> Play **tự tạo khoá ký ứng dụng**. Khoá này cố định cho
-`com.tsumind.laban`, KHÔNG làm lại PEPK (Play chỉ cho "nâng cấp khoá" một lần, không cần).
-- Đã đo trên M32 (bản cài từ Play, `apksigner`): chứng chỉ ký ứng dụng SHA-256
-  `B8:4D:41:91:96:14:1B:48:C7:46:09:82:4B:3F:F4:1E:BC:C3:F5:1F:86:C9:4B:56:1F:BB:D2:04:40:F1:8B:7B`.
-  Khoá upload (ký AAB agent tải lên + APK tải trực tiếp) vẫn là `CF:09:E7:...:F6:BD`.
-- Agent đã thêm chứng chỉ Play vào: Worker prod `PI_CHUNG_CHI`, app (`Flavor.chungChiHopLe` - kiểm chữ ký native +
-  freeRASP) từ bản beta.17, `assetlinks.json` (App Links). Bản beta.16 cài từ Play bị app tự báo `APP_REPACKAGED` ->
-  dùng beta.17 trở đi cho mọi kênh Play.
-- Hệ quả: bản APK tải trực tiếp và bản Play **không cập nhật đè lên nhau** (khác chữ ký) - người đang dùng APK muốn
-  chuyển sang Play phải gỡ APK trước (dữ liệu trong máy mất; xuất JSON ở Cài đặt > Quyền riêng tư trước khi gỡ).
-- Muốn tự xem trên Console: trang **Được bảo vệ bằng Play** (biểu tượng khiên ở menu trái) -> khối "Dịch vụ bảo vệ của
-  Cửa hàng Play" -> mũi tên mở rộng -> **Ký ứng dụng Play** -> **Quản lý** (Console mới không còn tab "Ký ứng dụng"
-  dưới "Tính toàn vẹn của ứng dụng").
+### B2. Khoá ký ứng dụng của mục app mới (ADR-0005)
+Google sinh khoá ký riêng cho `com.tsumind.laban` sau khi nhận gói đầu tiên, khác khoá của mục app cũ. App tự kiểm chữ ký nên phải biết khoá này trước
+khi tới tay người thử. Làm đúng thứ tự:
+1. Agent dựng gói đầu trên máy có khoá upload: `./tools/build/build-aab.sh --goi-dau` (tệp có đuôi `_CHI-DE-LAY-KHOA`).
+2. Chủ dự án tải tệp đó lên ở **Thử nghiệm nội bộ > Tạo bản phát hành mới**, bấm **Lưu dưới dạng bản nháp**. KHÔNG bấm phát hành.
+3. Mở **Được bảo vệ bằng Play** -> **Dịch vụ bảo vệ của Cửa hàng Play** -> **Ký ứng dụng Play** -> **Quản lý**, chép **vân tay chứng chỉ SHA-256** của
+   **khoá ký ứng dụng** (không phải khoá tải lên) gửi agent. Đây là thông tin công khai, gửi qua chat được.
+4. Agent thay `chungChiPlay` ở `packages/app_shell/lib/src/flavor.dart`, thêm vào `assetlinks.json`, triển khai website, tăng số bản rồi dựng gói thật
+   bằng `./tools/build/build-aab.sh`.
+5. Chủ dự án bỏ bản nháp, tải gói thật lên theo B3.
+
+Bản APK tải trực tiếp và bản Play không cập nhật đè lên nhau (khác chữ ký): chuyển kênh thì xuất tệp điểm mốc trước rồi mới gỡ.
 
 ### B2b. Trang "Được bảo vệ bằng Play" (biểu tượng khiên, URL `.../app/<id>/protect-with-play`)
 | Khối | Trạng thái 04/11 | Làm gì |
 |---|---|---|
 | Tự động bảo vệ (1/1) | Đang bật | **Giữ bật.** Play chèn kiểm tra nguồn cài vào bản phân phối qua Play; không ảnh hưởng APK tải trực tiếp. |
-| API Tính toàn vẹn của Play (0/7) | Chưa liên kết | **Bắt đầu** -> **Liên kết dự án trên Cloud** -> chọn `app-la-ban` (930761930572) -> **Liên kết**. Các mục "Phản hồi" / "Phân loại" khác để mặc định (Worker tự đọc phán quyết, không dùng tính năng thiết bị lặp lại / mã cảnh báo). Sau đó chờ ~10 phút rồi mở app trên M32 -> agent kiểm SOC `PLAY_RECOGNIZED`. |
+| API Tính toàn vẹn của Play | Không dùng | Bỏ qua: app không còn kiểm thiết bị (ADR-0004). |
 | Dịch vụ bảo vệ của Cửa hàng Play (6/7) | Gần đủ | Mục còn thiếu thường là "Gói giải mã mã nguồn bị làm rối / ký hiệu gỡ lỗi" - không bắt buộc (cảnh báo vàng). |
 
 ### B3. Tạo bản phát hành nội bộ
-1. **Tạo bản phát hành mới** -> **Tải lên** -> chọn AAB
-   `\\wsl.localhost\Ubuntu\home\devtsuitstmy\projects\app-la-ban\build\phat-hanh\0.1.0-beta.16\la-ban-0.1.0-beta.16.aab`
-   (hoặc bản agent chép sẵn ở `C:\Users\devng\Downloads\laban\`).
-2. Tên bản phát hành: để mặc định `16 (0.1.0-beta.16)`.
+1. **Tạo bản phát hành mới** -> **Tải lên** -> chọn tệp AAB agent gửi (không có đuôi `_CHI-DE-LAY-KHOA`).
+2. Tên bản phát hành: để mặc định.
 3. Ghi chú phát hành - dán nguyên khối:
    ```
    <vi-VN>

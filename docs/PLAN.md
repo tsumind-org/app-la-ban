@@ -41,7 +41,7 @@
 - [x] Mã đọc và ghi `compass-cdn.tsumind.com` (đang chạy).
 - [ ] Thử trên máy thật: chạm và trình đọc màn hình ở góc dưới trái bản đồ không mở trình duyệt.
 - [x] Mã gói `com.tsumind.laban` (ADR-0005).
-- [ ] 👤 Tạo mục app mới trên Google Play với mã gói mới; agent thay vân tay khoá ký ở `flavor.dart` và `assetlinks.json`.
+- [ ] 👤 Tạo mục app mới trên Google Play với mã gói mới, rồi làm theo `docs/store/huong-dan-play-console.md` mục B2 (gói đầu, lấy khoá, gói thật). Khoá upload không có ở máy `vp`: dựng gói trên máy đang giữ khoá.
 - [x] App Links và liên kết chia sẻ sang `compass.tsumind.com`, vẫn mở được liên kết cũ.
 - [x] `allowlist-legacy.txt` cho lịch sử và máy chủ sắp dừng; cổng tên bật trong CI.
 - [ ] Khi dừng máy chủ giám sát: gỡ `workers/api`, `web/admin`, `web/shield`, `web/status`, `tools/cloudflare`, `tools/thu` rồi bỏ các dòng tương ứng ở `allowlist-legacy.txt`.
