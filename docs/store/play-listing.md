@@ -54,7 +54,7 @@ DỄ DÙNG CHO MỌI NGƯỜI
 RIÊNG TƯ VÀ AN TOÀN
 • Không cần tài khoản. Điểm mốc lưu trong cơ sở dữ liệu mã hoá trên máy, không đi theo bản sao lưu đám mây.
 • Không đọc IMEI, số sê-ri, địa chỉ MAC. Không bán dữ liệu, không quảng cáo.
-• Ứng dụng không gửi dữ liệu của bạn đi đâu; mạng chỉ dùng để kiểm bản mới và tải bản đồ.
+• Điểm mốc và vị trí của bạn không gửi về máy chủ; mạng chỉ dùng để kiểm bản mới và tải bản đồ.
 • Cài đặt > Quyền riêng tư: xuất dữ liệu ra JSON, xoá toàn bộ dữ liệu trên máy.
 
 Lưu ý: la bàn điện thoại có thể sai do nhiễu từ hoặc cảm biến. Không dùng làm công cụ định hướng duy nhất trong tình huống nguy hiểm đến tính mạng, hàng hải hay hàng không.
@@ -97,7 +97,7 @@ EASY FOR EVERYONE
 PRIVATE AND SECURE
 • No account needed. Waypoints live in an encrypted database on your device and are excluded from cloud backup.
 • Never reads IMEI, serial number or MAC address. No data selling, no ads.
-• The app never sends your data anywhere; the network is used only to check for updates and load maps.
+• Your waypoints and location are never sent to a server; the network is used only to check for updates and load maps.
 • Settings > Privacy: export your data to JSON, erase all data on the device.
 
 Note: phone compasses can be wrong because of magnetic interference or sensor faults. Do not rely on it as your only means of navigation in life-threatening situations, at sea or in aviation.
