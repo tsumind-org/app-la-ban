@@ -12,8 +12,8 @@ Thứ tự làm đề xuất: Phần A (9 mục còn lại) -> Phần B (thử n
 -> Phần D (đăng ký + phát hành công khai).
 
 > **Đọc trước:**
-> - Mã gói mới là `com.tsumind.laban` (ADR-0005): **tạo mục app mới**, không dùng lại mục `com.tsudev.laban`. Google sinh khoá ký mới: gửi vân tay SHA-256
->   cho agent để thay `chungChiPlay` và `assetlinks.json` trước khi dựng gói.
+> - Mã gói mới là `com.tsumind.laban` (ADR-0005): **tạo mục app mới**, không dùng lại mục `com.tsudev.laban`. Google sinh ba khoá ký mới: làm theo
+>   mục B2 trước khi dựng gói thật.
 > - App không còn chặn chế độ Nhà phát triển và không còn giám sát thiết bị, nên máy duyệt của Google vào app bình thường, không cần bước tắt chặn.
 > - **Khai báo phải khớp bản AAB.** Mục nào khai "Không" (quảng cáo, mã quảng cáo...) thì AAB không được có SDK / quyền
 >    tương ứng (`build-aab.sh` đã kiểm quyền + lớp quảng cáo). Không bao giờ có quảng cáo (Q69).
@@ -147,7 +147,7 @@ khi tới tay người thử. Làm đúng thứ tự:
 2. Chủ dự án tải tệp đó lên ở **Thử nghiệm nội bộ > Tạo bản phát hành mới**, bấm **Lưu dưới dạng bản nháp**. KHÔNG bấm phát hành.
 3. Mở **Được bảo vệ bằng Play** -> **Dịch vụ bảo vệ của Cửa hàng Play** -> **Ký ứng dụng Play** -> **Quản lý**, tới khối **Khoá ký ứng dụng**, chép
    **mọi** vân tay **SHA-256** ở khối đó gửi agent. App mới có **ba** khoá: hai cho máy Android 17 trở lên, một cho máy đời cũ. Không lấy vân tay của khoá
-   tải lên. Vân tay là thông tin công khai, gửi qua chat được. Chưa thấy vân tay thì dừng và báo agent, KHÔNG bấm phát hành.
+   tải lên. Vân tay là thông tin công khai, gửi qua chat được. Số vân tay khác ba thì chụp màn hình gửi agent. Chưa thấy vân tay thì dừng và báo agent, KHÔNG bấm phát hành.
 4. Agent điền đủ ba khoá vào `chungChiPlay` ở `packages/app_shell/lib/src/flavor.dart` và `assetlinks.json`, triển khai website, tăng số bản rồi dựng gói
    thật bằng `./tools/build/build-aab.sh`.
 5. Chủ dự án bỏ bản nháp, tải gói thật lên theo B3.
