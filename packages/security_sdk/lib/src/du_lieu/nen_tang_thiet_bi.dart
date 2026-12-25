@@ -102,7 +102,7 @@ final class NenTangThietBiKenh implements NenTangThietBi {
 }
 
 /// Mở trang của La bàn (`https://compass.tsumind.com/...`) bằng trình duyệt
-/// (trang tải bản mới, chính sách) hoặc thư tới `privacy@tsudev.com`. false
+/// (trang tải bản mới, chính sách) hoặc thư tới `privacy@tsumind.com`. false
 /// khi máy không có ứng dụng phù hợp / URL ngoài danh sách.
 Future<bool> moTrangLaBan(Uri url) async {
   try {

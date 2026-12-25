@@ -50,7 +50,7 @@ TalsecConfig cauHinhFreeRasp({
       for (final h in chungChi) base64.encode(_hexSangByte(h)),
     ],
   ),
-  watcherMail: 'security@tsudev.com',
+  watcherMail: 'security@tsumind.com',
   isProd: banThat,
 );
 

@@ -44,7 +44,7 @@ class LbL10nVi extends LbL10n {
   String get settingsTheme => 'Giao diện';
 
   @override
-  String get optionSystem => 'Theo hệ thống';
+  String get optionSystem => 'Hệ thống';
 
   @override
   String get languageVietnamese => 'Tiếng Việt';

@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0060
 - **Từ**: tsumind-standards (phiên kiểm kê CL4) - **Đến**: tsumind-tsudev/app-la-ban
 - **Thời điểm**: 21:37 17/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. `ruleset-mau.py --kiem`: khớp mẫu, 0 lệch.
 - **Ưu tiên / hạn**: vừa
 - **AKB**: không
 

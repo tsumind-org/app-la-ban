@@ -25,7 +25,7 @@ No account or login is required. All features work without credentials.
 4. Offline maps: Settings or the Map tab > download a region of Vietnam; the map then works in airplane mode.
 5. Privacy controls: Settings > Privacy (withdraw consent, export data as JSON, erase all data on the device).
 
-Contact during review: contact@tsudev.com
+Contact during review: contact@tsumind.com
 
 ## vi (đối chiếu)
 

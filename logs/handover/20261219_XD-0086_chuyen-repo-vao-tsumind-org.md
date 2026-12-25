@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0086
 - **Từ**: tsumind-standards (phiên điều phối, BG-0024) - **Đến**: app-la-ban
 - **Thời điểm**: 19/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Đủ các mục; trang chủ, mô tả, nhãn repo và địa chỉ Release đã đổi. Phiếu HD-0241 theo dõi riêng.
 - **Ưu tiên / hạn**: cao - làm ngay phiên kế sau khi repo đã nằm ở `tsumind-org/app-la-ban`
 - **AKB**: không
 

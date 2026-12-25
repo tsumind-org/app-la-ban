@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HH1-app-la-ban (`HD` + yêu cầu chủ dự án; Phase HH1 ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `tsumind-tsudev/app-la-ban` (`~/projects/app-la-ban`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Mục Kế hoạch huy hiệu ở `docs/PLAN.md`.
 - **Ưu tiên / hạn**: trung bình - lập kế hoạch trong 7 ngày (10/12/2026); hồ sơ theo hạn trong kế hoạch
 - **Chuẩn**: bộ quy ước `13.2.0` - ADR-0012, `docs/CERTIFICATION.md` (PR tsumind-standards #204; trước khi gộp đọc trên nhánh `hh1-chuong-trinh-huy-hieu`)
 

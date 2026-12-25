@@ -1,0 +1,86 @@
+# KẾ HOẠCH - La bàn, việc còn lại
+
+> Gom từ các phiếu cũ, đối chiếu với mã ngày 25/12/2026. Lịch sử và thẻ phase đã làm: `docs/ke-hoach/KE_HOACH_TONG_THE_LA_BAN.md`.
+> Làm từ trên xuống, xong Phase thì làm tiếp (`.standards/docs/AGENT_PROTOCOL.md` mục 4.5).
+
+- **Mục tiêu**: bản Android đầu tiên có cổng cập nhật, dữ liệu chỉ ở thiết bị, lên Google Play.
+
+## Phase NB1 - Dữ liệu chỉ ở thiết bị (ADR-0008, phiếu NB1R)
+
+**Nghiệm thu**: `check-network-egress.sh` đạt; chế độ máy bay dùng đủ tính năng; đo proxy không có yêu cầu ngoài kiểm và tải bản cập nhật.
+
+- [ ] 👤 Chốt phạm vi: gỡ máy chủ giám sát thiết bị (SOC, chứng thực, sự kiện, báo lỗi) hay xin ngoại lệ.
+- [ ] Gỡ các lệnh gọi `/v1/device/*`, `/v1/session/*`, `/v1/events`, `/v1/app/su-co`, `/v1/status`, `/v1/config` ở app.
+- [ ] Bản đồ: nêu rõ nguồn ô bản đồ, quyết định đi kèm app hay khai ngoại lệ bằng ADR.
+- [ ] Thêm `network-egress.json` và cổng vào CI; sửa trang quyền riêng tư, tờ khai An toàn dữ liệu.
+
+## Phase CN2 - Cập nhật một chạm (LO-0072, DP-0003)
+
+**Nghiệm thu**: test năm ca ở `APP_INTEGRITY.md` mục 2.7 đạt; thử trên máy thật.
+
+- [ ] Đăng ký `compass` (kênh `github`, `play`) vào bản kê ở repo `tsumind`, chỉ khi bản đầu tiên có cổng đã xuất bản.
+- [ ] Tải, kiểm chữ ký, cài APK trong app; tự mở lại sau cập nhật; `silent_update: true`.
+- [x] `version_raise`: `environment: versions` và `kenh-phat-hanh.yml` (25/12/2026). Workflow chờ biến repo `PHAT_HANH_SAN_SANG=true`, bật khi bản đầu có cổng đã xuất bản.
+
+## Phase VI1 - Chỉ tiếng Việt (ADR-0021, HD-0018)
+
+**Nghiệm thu**: một tệp chuỗi `vi`; `/en/*` chuyển hướng 301; không còn mục chọn ngôn ngữ.
+
+- [ ] Gỡ `app_en.arb`, `app_en_XA.arb`, mục Ngôn ngữ trong Cài đặt; lựa chọn đã lưu `en` coi như `vi`.
+- [ ] Website: gỡ trang `/en`, `hreflang`, bộ chuyển ngôn ngữ; 301 về trang tiếng Việt.
+- [ ] Hồ sơ cửa hàng chỉ tiếng Việt.
+
+## Phase TM7 - Tên TsuMIND và tên miền mới (TM7, HD-0007, HD-0217)
+
+**Nghiệm thu**: `NAMING_LEGACY=full NAMING_STRICT=1 check-naming.sh` đạt và bật trong CI. Đo 25/12/2026: 925 dòng.
+
+- [ ] Nếu Phase NB1 gỡ máy chủ thì không dựng `compass-api.tsumind.com`; nếu giữ thì dựng trước khi đổi nơi gọi.
+- [ ] Chuyển `latest.json` và tệp APK khỏi `compass-cdn.tsudev.com`.
+- [ ] Mã gói `com.tsudev.laban`: chưa lên Google Play nên đổi trước lần nộp đầu; sau khi nộp thì không đổi được.
+- [ ] App Links và liên kết chia sẻ sang `compass.tsumind.com`, vẫn mở được liên kết cũ.
+- [ ] Allowlist cho lịch sử; đổi phần còn lại.
+
+## Phase GD1 - Logo và biểu tượng (HD-0117, HD-0154)
+
+**Nghiệm thu**: `check-logo-nen.py` đạt trong CI; ảnh chụp thật ở 390 và 1280 px, Sáng và Tối.
+
+- [ ] Nguồn logo SVG hoặc PNG từ 512 px, nền trong suốt; đo vùng an toàn của icon maskable và adaptive.
+- [ ] Test tương phản thanh điều hướng ở hai chế độ (HD-0209).
+
+## Phase MN1 - Hộp xác nhận trước khi ra ngoài app (HD-0096 phần C)
+
+**Nghiệm thu**: ca test ở `.standards/docs/templates/MO_NGOAI_APP.md` mục 3 điểm 9 đạt.
+
+- [ ] Chính sách, yêu cầu xoá dữ liệu, khiếu nại đi qua hộp xác nhận của gói `tsumind_ui`; chỉ mở địa chỉ trong danh sách cho phép.
+
+## Phase RQ1 - Lý do cho cảnh báo còn mở
+
+**Nghiệm thu**: mỗi cảnh báo Scorecard còn mở có một dòng lý do.
+
+- [ ] Lập `docs/THREAT_MODEL.md`: đường tấn công chính, rào chắn, lý do cho BranchProtection, CodeReview, Maintained, Fuzzing, CIIBestPractices.
+
+## Phase HT1 - Triển khai qua CI (TK1)
+
+- [ ] Workflow deploy website bằng Environment `production` và token tối thiểu, thay việc chạy tay từ máy.
+
+## Phase ⏰ Play Console (sau 25/12/2026)
+
+⏰ 26/12/2026 - điều kiện: NB1, VI1 và đổi mã gói ở TM7 xong - lý do: chủ dự án ấn định ngày (DP-0010).
+
+- [ ] Sửa `docs/store/data-safety.md`, `play-listing.md` cho khớp bản sẽ gửi; chủ dự án bấm gửi.
+
+## Kế hoạch huy hiệu
+
+Theo `CERTIFICATION.md` mục 3. Repo công khai, giấy phép riêng (mọi quyền được bảo lưu).
+
+| Mã | Huy hiệu | Trạng thái |
+| --- | --- | --- |
+| C1 | OpenSSF Best Practices | Chưa làm: cần xét điều kiện giấy phép vì repo không phải nguồn mở |
+| C2 | OpenSSF Scorecard | Có `scorecard.yml` |
+| C8 | Google Play Console | Chưa nộp, xem Phase Play Console |
+| C9 | Search Console, Bing (Domain `tsumind.com`) | Dùng chung cả hệ, phiên website làm |
+| C10, C11 | Chứng nhận trả phí | Không làm (chi phí 0) |
+
+## Việc cần chủ dự án
+
+- [ ] Chốt phạm vi ở Phase NB1.

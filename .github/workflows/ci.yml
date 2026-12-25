@@ -4,6 +4,7 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
+  workflow_dispatch:
 permissions: { contents: read }
 concurrency:
   group: ci-${{ github.ref }}
@@ -17,11 +18,17 @@ jobs:
     name: Quy ước TsuMIND
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions: { contents: read, pull-requests: read }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 0 }
       - run: bash .standards/scripts/sync-standards.sh --check
       - run: bash scripts/check-standards.sh
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Nhãn giao diện Sáng / Tối / Hệ thống (DESIGN_SYSTEM.md 1.1)
+        run: python3 -I .standards/scripts/check-giao-dien-app.py packages packages/i18n/lib/src/arb/app_vi.arb
+      - name: Không hiện nền tảng đã dừng (PRODUCT_POLICY.md 5.1)
+        run: python3 -I .standards/scripts/check-nen-tang-dung.py web/landing/src packages/i18n/lib/src/arb README.md
 
   gitleaks:
     name: Quét lộ bí mật (gitleaks)

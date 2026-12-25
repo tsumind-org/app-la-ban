@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261118-AN1C
 - **Từ**: phiên điều phối `~/projects` (projects-25), 18/11/2026
 - **Đến**: phiên kế tiếp của repo này
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. `ci.yml` có cổng quy ước, gitleaks, lint, test, build, audit, Flutter (PR #114); Dependabot bật.
 - **Nối tiếp**: `~/projects/logs/handover/20261118-AN1_yeu-cau-ra-quet-va-va-lo-hong-toan-he.md` ("Lượt rà 3")
 
 ## 1. Phát hiện (đo 18/11/2026 qua API trên nhánh mặc định)

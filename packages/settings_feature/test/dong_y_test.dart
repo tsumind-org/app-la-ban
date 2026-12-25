@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -165,7 +166,7 @@ void main() {
       expect(u.scheme, 'mailto');
       expect(u.path, thuRiengTu);
       final s = u.toString();
-      expect(s, startsWith('mailto:privacy@tsudev.com?subject='));
+      expect(s, startsWith('mailto:privacy@tsumind.com?subject='));
       expect(s, isNot(contains('+')));
       expect(s, contains('%0A'));
       expect(u.queryParameters['subject'], 'Yêu cầu xoá');
@@ -183,5 +184,13 @@ void main() {
       );
       expect(urlChinhSach('en_XA').path, '/en/privacy/');
     });
+  });
+
+  test('lớp Android cho phép mở đúng hộp thư riêng tư của app', () {
+    // Hai nơi lệch nhau thì nút gửi thư báo lỗi dù máy có ứng dụng thư.
+    final kt = File(
+      '../security_sdk/android/src/main/kotlin/com/tsudev/laban/security/ThietBiPlugin.kt',
+    ).readAsStringSync();
+    expect(kt, contains('THU_CHO_PHEP = "mailto:$thuRiengTu?"'));
   });
 }

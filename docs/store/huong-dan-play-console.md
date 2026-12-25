@@ -43,7 +43,7 @@ Kiểm lại URL đã nhập là `https://compass.tsudev.com/quyen-rieng-tu` (đ
 ### A4. Mức phân loại nội dung - bảng câu hỏi IARC (ảnh 04)
 Bấm **Bắt đầu trả lời bộ câu hỏi**.
 1. **Danh mục / Category**
-   - Địa chỉ email: `contact@tsudev.com` (IARC gửi chứng nhận phân loại về đây).
+   - Địa chỉ email: `contact@tsumind.com` (IARC gửi chứng nhận phân loại về đây).
    - Chọn loại: **"Tất cả các loại ứng dụng khác"** (All Other App Types - tiện ích, công cụ). KHÔNG chọn Trò chơi /
      Mạng xã hội / Tham chiếu-Tin tức.
    - Tích đồng ý Điều khoản IARC -> **Tiếp theo**.
@@ -79,7 +79,7 @@ Bấm **Tiếp theo** ở bước 1 "Tổng quan".
 | Ứng dụng có thu thập hoặc chia sẻ loại dữ liệu người dùng bắt buộc nào không? | **Có** |
 | Mọi dữ liệu người dùng mà ứng dụng thu thập có được mã hoá khi truyền không? | **Có** |
 | Ứng dụng cho phép người dùng tạo tài khoản theo cách nào? | **Ứng dụng của tôi không cho phép người dùng tạo tài khoản** |
-| (nếu hỏi) Đường liên kết yêu cầu xoá dữ liệu | `https://compass.tsudev.com/quyen-rieng-tu` (mục quyền của bạn: email privacy@tsudev.com + mã thiết bị) |
+| (nếu hỏi) Đường liên kết yêu cầu xoá dữ liệu | `https://compass.tsudev.com/quyen-rieng-tu` (mục quyền của bạn: email privacy@tsumind.com + mã thiết bị) |
 | (nếu hỏi) Người dùng có thể yêu cầu xoá dữ liệu? | **Có** |
 
 **Bước 3 - Loại dữ liệu**: tích ĐÚNG 5 loại, không tích gì khác:
@@ -125,7 +125,7 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
    - Thẻ -> **Quản lý thẻ**: chọn tối đa 5 thẻ gần nhất trong danh sách Google đưa (ưu tiên: La bàn / Compass,
      Điều hướng / Navigation, Ngoài trời / Outdoor, Bản đồ / Maps, Đi bộ đường dài / Hiking) -> **Áp dụng** -> **Lưu**.
 2. Khối **Thông tin liên hệ** -> **Chỉnh sửa**:
-   - Địa chỉ email: `contact@tsudev.com` (bắt buộc, hiển thị công khai - phải nhận được thư).
+   - Địa chỉ email: `contact@tsumind.com` (bắt buộc, hiển thị công khai - phải nhận được thư).
    - Số điện thoại: để trống (không bắt buộc, tránh lộ số cá nhân).
    - Trang web: `https://compass.tsudev.com`
    - **Lưu**.
@@ -168,7 +168,7 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
 1. Tab **Nhân viên kiểm thử** -> **Tạo danh sách email**.
 2. Tên danh sách: `TsuDev noi bo`. Thêm email (Gmail đăng nhập Play trên M32 + email của bạn), mỗi dòng một email hoặc
    cách dấu phẩy -> **Lưu thay đổi**.
-3. Tích chọn danh sách vừa tạo. **Phản hồi**: URL hoặc email -> `contact@tsudev.com`. -> **Lưu** (góc dưới phải).
+3. Tích chọn danh sách vừa tạo. **Phản hồi**: URL hoặc email -> `contact@tsumind.com`. -> **Lưu** (góc dưới phải).
 4. Kéo xuống "Cách người thử nghiệm tham gia" -> **Sao chép đường liên kết** (dạng
    `https://play.google.com/apps/internaltest/...`) - mở trên M32 sau B3.
 
@@ -233,7 +233,7 @@ khu vực** -> **Việt Nam** (thêm nước khác nếu người thử ở nư�
 ### C2. Chọn người thử nghiệm
 - Tab **Người kiểm thử** -> **Tạo danh sách email** `TsuDev thu kin` -> dán >= 12 Gmail (người dùng gom) -> **Lưu**; hoặc dùng
   một Google Group (`...@googlegroups.com`) để người thử tự vào.
-- Email phản hồi: `contact@tsudev.com` -> **Lưu** -> sao chép link tham gia gửi cho từng người.
+- Email phản hồi: `contact@tsumind.com` -> **Lưu** -> sao chép link tham gia gửi cho từng người.
 - Mỗi người PHẢI: mở link bằng đúng Gmail đó -> **Trở thành người thử nghiệm** -> cài từ Play -> giữ app cài suốt 14 ngày,
   mở vài lần / tuần (Play đếm "người đã chọn tham gia"; số này hiện ở mục C trên Trang tổng quan).
 

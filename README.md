@@ -1,18 +1,18 @@
 # La bàn (Smart Compass)
 
-App la bàn đa nền tảng (Flutter, Android + iOS, vi/en) kèm nền tảng chống can thiệp và Admin SOC trên Cloudflare.
-Một sản phẩm của [tsudev](https://tsudev.com).
+App la bàn cho Android (Flutter) kèm nền tảng chống can thiệp và Admin SOC trên Cloudflare.
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
-**Hạng sản phẩm: B - app có kết nối** (tsudev `AUTH_AND_ACCOUNT.md` mục 1): người dùng không cần tài khoản, nhưng
-xác minh thiết bị, quyền lợi Pro và báo cáo sự cố cần máy chủ `compass-api.tsudev.com`. Admin SOC sau Cloudflare Access.
+**Hạng sản phẩm: B - app có kết nối** (bộ quy ước, `AUTH_AND_ACCOUNT.md` mục 1): người dùng không cần tài khoản, nhưng
+xác minh thiết bị và báo cáo sự cố cần máy chủ `compass-api.tsudev.com`. Admin SOC sau Cloudflare Access.
 
 Mã nguồn độc quyền - xem `LICENSE`.
 
 | Thành phần | Thư mục | Tên miền |
 |---|---|---|
-| App | `app/`, `packages/` | Google Play, App Store |
+| App | `app/`, `packages/` | Google Play |
 | API | `workers/api` | `compass-api.tsudev.com` |
-| Landing | `web/landing` | `compass.tsudev.com` |
+| Landing | `web/landing` | `compass.tsumind.com` |
 | Admin SOC | `web/admin` | `compass-admin.tsudev.com` |
 
 ## Bắt đầu
