@@ -52,3 +52,7 @@ nét trên mọi hệ điều hành và thiết bị**. Bộ quy ước `13.78.0
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+
+## Kết quả (25/12/2026)
+
+Xong phần logo website, vùng an toàn icon Android và cổng CI. Còn mở: ảnh chụp icon trên máy Android thật ở bản phát hành kế.

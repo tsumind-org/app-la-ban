@@ -5,7 +5,7 @@
 - **Mã phiếu**: (tsu-phieu điền)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, 10/12/2026) - **Đến**: repo sản phẩm này
 - **Thời điểm**: 12:50 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (25/12/2026)
 - **Ưu tiên / hạn**: vừa - lần phát hành kế (hoặc trước khi đổi logo/website)
 - **AKB**: không
 
@@ -48,3 +48,7 @@ và chữ không cần thiết trong ảnh, vẫn sắc nét, đồng bộ toàn
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+
+## Kết quả (25/12/2026)
+
+Làm ở Phase GD1 của `docs/PLAN.md`: logo nguồn SVG nền trong suốt, tên là chữ giao diện, cổng `check-logo-nen.py` trong CI, logo trong app khớp bản thiết kế, test tương phản thanh dưới và rail ở Sáng và Tối. Ảnh chụp thật ở 390 và 1280 px đạt cả hai chế độ.
