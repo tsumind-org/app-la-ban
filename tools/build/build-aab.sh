@@ -31,10 +31,11 @@ SYM="$KHOA_DIR/symbols/$TEN/aab"
 AAB="$GOC/$APP/build/app/outputs/bundle/prodRelease/app-prod-release.aab"
 mkdir -p "$RA" "$SYM"
 
+# Chưa có cổng cập nhật hoặc bản kê chưa có mục sản phẩm thì không ra gói cho cửa hàng (APP_INTEGRITY 8.1), kể cả với --khong-build.
+.standards/scripts/check-install-update.sh --phat-hanh
+python3 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "$TEN"
+
 if [ "$BUILD" = 1 ]; then
-  # Chưa có cổng cập nhật hoặc bản kê chưa có mục sản phẩm thì không dựng gói cho cửa hàng (APP_INTEGRITY 8.1).
-  .standards/scripts/check-install-update.sh --phat-hanh
-  python3 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "$TEN"
   (cd "$APP" && flutter build appbundle --flavor prod -t lib/main_prod.dart --dart-define=LABAN_KENH=play --release --obfuscate --split-debug-info="$SYM")
   # Gradle daemon JDK 21 giữ ~1,5 GB - máy 8 GB cần trả lại cho cổng / test.
   (cd "$APP/android" && ./gradlew --stop >/dev/null)
@@ -54,6 +55,11 @@ CERT=$(keytool -exportcert -keystore "$STORE" -alias "$ALIAS" -storepass:env LA_
 jarsigner -verify "$AAB" >/dev/null || { echo "AAB chưa ký / chữ ký hỏng" >&2; exit 1; }
 CO=$(keytool -printcert -jarfile "$AAB" | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
 [ "$CO" = "$CERT" ] || { echo "Chứng chỉ AAB ($CO) khác khoá upload ($CERT)" >&2; exit 1; }
+# Máy người dùng thấy chữ ký do Play ký lại. Vân tay ghim trong app phải là khoá đang khai ở assetlinks.json, lệch là khoá mọi người dùng Play.
+PLAY=$(sed -n "/chungChiPlay =/,/;/s/.*'\([0-9a-f]\{64\}\)'.*/\1/p" packages/app_shell/lib/src/flavor.dart)
+[ -n "$PLAY" ] || { echo "Không đọc được chungChiPlay ở flavor.dart" >&2; exit 1; }
+LINKS=$(curl -fsS --proto =https --max-time 20 https://compass.tsumind.com/.well-known/assetlinks.json | tr -d ':' | tr 'A-F' 'a-f')
+grep -q "$PLAY" <<<"$LINKS" || { echo "chungChiPlay ($PLAY) không có trong assetlinks.json đang chạy" >&2; exit 1; }
 
 # bundletool + phụ thuộc từ cache Gradle (bản mới nhất có sẵn).
 C="$GRADLE_USER_HOME/caches/modules-2/files-2.1"
