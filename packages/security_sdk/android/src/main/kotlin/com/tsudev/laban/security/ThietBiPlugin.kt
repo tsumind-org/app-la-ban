@@ -121,7 +121,8 @@ class ThietBiPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAw
             // kênh này không phải trình mở URL chung.
             "moTrang" -> {
                 val url = call.argument<String>("url")
-                if (url == null || !(url.startsWith(TRANG_CHO_PHEP) || url.startsWith(THU_CHO_PHEP) || url.startsWith(PLAY_GOI_CHO_PHEP))) {
+                if (url == null || !(url.startsWith(TRANG_CHO_PHEP) || url.startsWith(THU_CHO_PHEP) || url.startsWith(PLAY_GOI_CHO_PHEP) ||
+                        url == PLAY_TRANG_APP + ngucanh.packageName)) {
                     result.error("moTrang.url", null, null)
                 } else {
                     try {
@@ -317,5 +318,6 @@ class ThietBiPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAw
         const val TRANG_CHO_PHEP = "https://compass.tsumind.com/"
         const val THU_CHO_PHEP = "mailto:privacy@tsudev.com?"
         const val PLAY_GOI_CHO_PHEP = "https://play.google.com/store/account/subscriptions?"
+        const val PLAY_TRANG_APP = "https://play.google.com/store/apps/details?id="
     }
 }

@@ -1953,7 +1953,7 @@ class LbL10nEnXa extends LbL10nEn {
 
   @override
   String get securityAppealOpenFailed =>
-      '[Çởữłđñ\'ť ởpẽñ ťhẽ břởŵšẽř. Vỉšỉť çởmpảšš.ťšữđẽv.çởm/ẽñ/ảppẽảł ťở šẽñđ ảñ ảppẽảł. ································]';
+      '[Çởữłđñ\'ť ởpẽñ ťhẽ břởŵšẽř. Vỉšỉť çởmpảšš.ťšữmỉñđ.çởm/ẽñ/ảppẽảł ťở šẽñđ ảñ ảppẽảł. ·································]';
 
   @override
   String get wpSaveHere => '[Šảvẽ łởçảťỉởñ ······]';

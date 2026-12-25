@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/dinh_danh.dart';
+import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,8 +21,14 @@ const kenhPhatHanh = String.fromEnvironment(
   defaultValue: 'github',
 );
 
-/// Trang tải bản mới.
+/// Trang tải bản mới trên website.
 const trangTai = 'https://compass.tsumind.com/tai-ve/';
+
+/// Mã app bản phát hành (`applicationId` ở `app/android/app/build.gradle.kts`).
+const maApp = 'com.tsudev.laban';
+
+/// Trang của app trên Google Play.
+const trangPlay = 'https://play.google.com/store/apps/details?id=$maApp';
 
 /// Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2). null: chế độ an toàn hoặc test.
 final congCapNhatProvider = Provider<TsuUpdateGate?>((_) => null);
@@ -62,12 +69,14 @@ final class NguonTheoDongY implements TsuManifestSource {
   }
 }
 
-/// Cổng thật của app: đồng ý trực tuyến muộn thì kiểm ngay lúc đó.
+/// Cổng thật của app: đồng ý trực tuyến muộn thì kiểm ngay lúc đó. Gói ký ngoài
+/// [chungChi] thì khoá kể cả khi chưa đồng ý, vì chỉ đọc tại máy.
 TsuUpdateGate taoCongCapNhat(
   String thuMuc,
   String phienBan,
-  CongTrucTuyen cong,
-) {
+  CongTrucTuyen cong, {
+  List<String> chungChi = const [],
+}) {
   final gate = TsuUpdateGate(
     product: 'compass',
     channel: kenhPhatHanh,
@@ -75,6 +84,7 @@ TsuUpdateGate taoCongCapNhat(
     version: tachPhienBan(phienBan).ten,
     store: KhoBanKe(TepJson.mo('$thuMuc/ban_ke.json')),
     source: NguonTheoDongY(cong),
+    officialCerts: chungChi.join(','),
   );
   cong.khiMo(() => unawaited(gate.check()));
   return gate;
@@ -83,10 +93,19 @@ TsuUpdateGate taoCongCapNhat(
 /// Bọc toàn app (MaterialApp.builder): có bản mới thì chỉ còn màn cập nhật.
 /// Khi khoá, app bên dưới bị gỡ hẳn để nhả cảm biến, camera và vị trí.
 class KhungCapNhat extends ConsumerWidget {
-  const new({required this.child, this.moTrang = moTrangLaBan, super.key});
+  const new({
+    required this.child,
+    this.moTrang = moTrangLaBan,
+    this.kenh = kenhPhatHanh,
+    super.key,
+  });
 
   final Widget child;
   final Future<bool> Function(Uri) moTrang;
+
+  /// Bản cài từ Google Play phải cập nhật ở đó: gói tải từ website có thể mang
+  /// chữ ký khác nên không cài đè được.
+  final String kenh;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,12 +115,21 @@ class KhungCapNhat extends ConsumerWidget {
       gate: gate,
       onUpdate: (c) => showTsuOpenExternal(
         c,
+        kenh == 'play' ? trangPlay : trangTai,
+        ten: 'La bàn',
+        dich: kenh == 'play' ? 'Google Play' : 'trang tải bản mới',
+        policy: const TsuLinkPolicy(applicationId: maApp),
+        launcher: moTrang,
+      ),
+      onDownloadOfficial: (c) => showTsuOpenExternal(
+        c,
         trangTai,
         ten: 'La bàn',
-        dich: 'trang tải bản mới',
+        dich: 'trang tải bản chính thức',
         launcher: moTrang,
       ),
       onExport: (c) => _xuat(c, ref),
+      logo: const LbLogo(size: 56),
       child: ListenableBuilder(
         listenable: gate,
         builder: (_, con) => gate.isLocked ? const SizedBox() : con!,

@@ -32,6 +32,9 @@ AAB="$GOC/$APP/build/app/outputs/bundle/prodRelease/app-prod-release.aab"
 mkdir -p "$RA" "$SYM"
 
 if [ "$BUILD" = 1 ]; then
+  # Chưa có cổng cập nhật hoặc bản kê chưa có mục sản phẩm thì không dựng gói cho cửa hàng (APP_INTEGRITY 8.1).
+  .standards/scripts/check-install-update.sh --phat-hanh
+  python3 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "$TEN"
   (cd "$APP" && flutter build appbundle --flavor prod -t lib/main_prod.dart --dart-define=LABAN_KENH=play --release --obfuscate --split-debug-info="$SYM")
   # Gradle daemon JDK 21 giữ ~1,5 GB - máy 8 GB cần trả lại cho cổng / test.
   (cd "$APP/android" && ./gradlew --stop >/dev/null)
