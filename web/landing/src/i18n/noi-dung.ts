@@ -200,9 +200,9 @@ const vi: NoiDung = {
     hoiDapTieuDe: 'Câu hỏi thường gặp',
     hoiDap: [
       { tieuDe: 'Ứng dụng có miễn phí không?', noiDung: 'Có. La bàn miễn phí và không bao giờ có quảng cáo. Không có gói trả tiền.' },
-      { tieuDe: 'Vì sao chưa có trên Google Play?', noiDung: 'Ứng dụng đang ở giai đoạn thử nghiệm. Bạn có thể tải APK trực tiếp từ trang này; khi lên Google Play, bản trên Play dùng cùng chữ ký nên cập nhật đè lên được.' },
+      { tieuDe: 'Vì sao chưa có trên Google Play?', noiDung: 'Ứng dụng đang ở giai đoạn thử nghiệm. Bạn có thể tải APK trực tiếp từ trang này; bản trên Google Play sau này ký bằng khoá khác, nên khi chuyển sang bản đó bạn cần xuất dữ liệu rồi gỡ bản tải trực tiếp trước.' },
       { tieuDe: 'Cài APK ngoài Google Play có an toàn không?', noiDung: 'Chỉ tải từ compass.tsumind.com. Mỗi bản có mã SHA-256 và chữ ký số cố định để bạn tự kiểm.' },
-      { tieuDe: 'Ứng dụng có cần mạng không?', noiDung: 'Không. La bàn, bắc thực và toạ độ hoạt động ngoại tuyến. Mạng chỉ dùng cho tính năng chia sẻ và kiểm tra cập nhật.' },
+      { tieuDe: 'Ứng dụng có cần mạng không?', noiDung: 'Không. La bàn, bắc thực và toạ độ hoạt động ngoại tuyến. Mạng chỉ dùng để tải bản đồ và kiểm bản mới.' },
       { tieuDe: 'Vì sao la bàn đôi khi lệch?', noiDung: 'Do nhiễu từ (ốp lưng có nam châm, xe, dầm thép) hoặc cảm biến chưa hiệu chuẩn. Xem trang Hướng dẫn để hiệu chuẩn hình số 8.' },
     ],
     cuoiTieuDe: 'Sẵn sàng dùng thử?',
@@ -430,9 +430,9 @@ const en: NoiDung = {
     hoiDapTieuDe: 'Frequently asked questions',
     hoiDap: [
       { tieuDe: 'Is it free?', noiDung: 'Yes. Compass is free and will never show ads. There is no paid plan.' },
-      { tieuDe: 'Why is it not on Google Play yet?', noiDung: 'The app is in beta. You can download the APK here; the Play version will use the same signature, so it updates in place.' },
+      { tieuDe: 'Why is it not on Google Play yet?', noiDung: 'The app is in beta. You can download the APK here; the future Play version is signed with a different key, so export your data and uninstall the direct download before switching to it.' },
       { tieuDe: 'Is installing an APK outside Google Play safe?', noiDung: 'Only download from compass.tsumind.com. Every build has a SHA-256 checksum and a fixed signing certificate you can verify.' },
-      { tieuDe: 'Does it need internet?', noiDung: 'No. Compass, true north and coordinates work offline. Network is only used for sharing and update checks.' },
+      { tieuDe: 'Does it need internet?', noiDung: 'No. Compass, true north and coordinates work offline. The network is only used to load maps and check for updates.' },
       { tieuDe: 'Why is the compass sometimes off?', noiDung: 'Magnetic interference (magnetic cases, cars, steel beams) or an uncalibrated sensor. See the Guide for figure-8 calibration.' },
     ],
     cuoiTieuDe: 'Ready to try it?',

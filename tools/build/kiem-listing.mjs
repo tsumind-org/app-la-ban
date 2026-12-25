@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Kiểm docs/store/play-listing.md + play-listing-pro.md (M2b) (độ dài + từ cấm). node tools/build/kiem-listing.mjs
+// Kiểm docs/store/play-listing.md (độ dài + từ cấm). node tools/build/kiem-listing.mjs
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ import { kiemListing, phanTichListing } from './kiem-listing-luat.mjs';
 
 const goc = join(dirname(fileURLToPath(import.meta.url)), '../..');
 let sai = false;
-for (const tep of ['play-listing.md', 'play-listing-pro.md']) {
+for (const tep of ['play-listing.md']) {
   const ds = phanTichListing(readFileSync(join(goc, 'docs/store', tep), 'utf8'));
   const loi = kiemListing(ds);
   if (loi.length) {
