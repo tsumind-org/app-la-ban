@@ -15,7 +15,8 @@ Chốt 28/10/2026 (phase N1): người dùng chọn **phương án B - Vòng t�
 Cổng (`cong.sh`) kiểm: tệp token sinh khớp nguồn, mọi cặp màu trong `contrast` của tokens.json đạt WCAG AA cả light /
 dark (`node tools/kiem-tra/tuong-phan.mjs -v` để xem tỉ lệ), icon đúng quy ước. Đừng sửa tay tệp sinh hoặc PNG xuất ra -
 sửa nguồn rồi chạy lại lệnh. Logo trong Flutter (`LbLogo`, `packages/design_system`) vẽ cùng hình học - đổi hình B ở
-`logo-hinh.mjs` thì sửa `lb_logo.dart` theo và cập nhật golden.
+`logo-hinh.mjs` thì sửa `lb_logo.dart` theo và cập nhật golden; test so màu của hai nơi.
+Tên "La bàn" cạnh biểu tượng trên website và app là chữ giao diện, không nằm trong ảnh.
 
 ## 2. Logo
 

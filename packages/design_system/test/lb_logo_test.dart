@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,6 +76,19 @@ void main() {
     expect(tester.widget<LbLogo>(find.byType(LbLogo)).gocKim, 0);
     expect(soLan, 1);
     expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  test('màu trong mã trùng tệp thiết kế bieu-tuong.svg', () {
+    final hex = RegExp('#([0-9A-F]{6})');
+    final svg = File('../../design/logo/bieu-tuong.svg').readAsStringSync();
+    final ma = File('lib/src/widgets/lb_logo.dart').readAsStringSync();
+    final trongSvg = {for (final m in hex.allMatches(svg)) m[1]!};
+    final trongMa = {
+      for (final m in RegExp(r'Color\(0xFF([0-9A-F]{6})\)').allMatches(ma))
+        m[1]!,
+    };
+    expect(trongSvg, isNotEmpty);
+    expect(trongMa, trongSvg);
   });
 
   test('shouldRepaint theo góc kim', () {

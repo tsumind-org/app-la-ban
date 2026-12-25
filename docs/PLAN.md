@@ -44,8 +44,8 @@
 
 **Nghiệm thu**: `check-logo-nen.py` đạt trong CI; ảnh chụp thật ở 390 và 1280 px, Sáng và Tối.
 
-- [ ] Nguồn logo SVG hoặc PNG từ 512 px, nền trong suốt; đo vùng an toàn của icon maskable và adaptive.
-- [ ] Test tương phản thanh điều hướng ở hai chế độ (HD-0209).
+- [x] Nguồn logo SVG hoặc PNG từ 512 px, nền trong suốt; đo vùng an toàn của icon maskable và adaptive.
+- [x] Test tương phản thanh điều hướng ở hai chế độ (HD-0209).
 
 ## Phase MN1 - Hộp xác nhận trước khi ra ngoài app (HD-0096 phần C)
 

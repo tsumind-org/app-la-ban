@@ -5,12 +5,12 @@ import 'package:flutter/widgets.dart';
 // Màu riêng của logo (phương án B) - đồng bộ với MAU trong
 // tools/build/logo-hinh.mjs. STD50: logo KHÔNG đổi theo bản sắc sản phẩm nên
 // mọi màu của logo là hằng cục bộ (giữ đúng bản đã chốt), không đọc token.
+const _cyan = Color(0xFF00E5FF);
 const _cyanToi = Color(0xFF00B8D4);
 const _vienTam = Color(0xFF0B1220);
-const _vongDau = Color(0xFF6D28D9);
-const _vongCuoi = Color(0xFF7C3AED);
-const _cham = Color(0xFFC4A1FF);
-const _kimTay = Color(0xFFA970FF);
+const _vongDau = Color(0xFF2962FF);
+const _vongCuoi = Color(0xFF1A56DB);
+const _cham = Color(0xFF4C8DFF);
 const _coral = Color(0xFFFF6D00);
 const _coralSang = Color(0xFFFF8A3D);
 
@@ -56,6 +56,8 @@ class LbLogoPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 44
       ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
         colors: [_vongDau, _vongCuoi],
       ).createShader(const Rect.fromLTWH(56, 56, 400, 400));
     canvas.drawCircle(tam, 200, vong);
@@ -82,7 +84,7 @@ class LbLogoPainter extends CustomPainter {
     const dong = Offset(306, 256);
     const tay = Offset(206, 256);
     tamGiac(bac, dong, _cyanToi);
-    tamGiac(bac, tay, _kimTay);
+    tamGiac(bac, tay, _cyan);
     tamGiac(nam, dong, _coral);
     tamGiac(nam, tay, _coralSang);
 

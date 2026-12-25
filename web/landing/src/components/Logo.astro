@@ -1,28 +1,24 @@
 ---
-// Logo ngang (design/logo). Q68: bản sáng / tối theo data-theme của <html> (mặc định Tối, đổi bằng bộ chọn ở chân trang),
-// không theo prefers-color-scheme - CSS không hỏi hệ điều hành.
+// Biểu tượng (design/logo/bieu-tuong.svg, nền trong suốt) + tên bằng chữ giao diện: không đặt chữ trong ảnh (BRAND_ASSETS.md 15.1).
+// Vòng xanh đạt 3:1 trên cả nền Sáng và Tối nên dùng một tệp.
 interface Props {
-  rong?: number;
+  cao?: number;
 }
-const { rong = 132 } = Astro.props;
-const cao = Math.round((rong * 160) / 578);
+const { cao = 36 } = Astro.props;
 ---
 <span class="logo">
-  <img class="logo-toi" src="/logo-nen-toi.svg" alt="La bàn" width={rong} height={cao} />
-  <img class="logo-sang" src="/logo.svg" alt="La bàn" width={rong} height={cao} />
+  <img src="/favicon.svg" alt="" width={cao} height={cao} />
+  <span>La bàn</span>
 </span>
 
 <style>
   .logo {
-    display: inline-block;
-  }
-  .logo-sang {
-    display: none;
-  }
-  :global([data-theme='light']) .logo-sang {
-    display: block;
-  }
-  :global([data-theme='light']) .logo-toi {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--lb-color-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
 </style>
