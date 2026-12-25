@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -183,5 +185,13 @@ void main() {
       );
       expect(urlChinhSach('en_XA').path, '/en/privacy/');
     });
+  });
+
+  test('lớp Android cho phép mở đúng hộp thư riêng tư của app', () {
+    // Hai nơi lệch nhau thì nút gửi thư báo lỗi dù máy có ứng dụng thư.
+    final kt = File(
+      '../security_sdk/android/src/main/kotlin/com/tsudev/laban/security/ThietBiPlugin.kt',
+    ).readAsStringSync();
+    expect(kt, contains('THU_CHO_PHEP = "mailto:$thuRiengTu?"'));
   });
 }

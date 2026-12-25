@@ -272,7 +272,7 @@ function xuatOg() {
       `<g transform="translate(600 315) scale(1.15) translate(-300 -300)">${svgVongDongTam(tokens.color.light.accent)}</g>` +
       `<g transform="translate(${x0} 150) scale(${sc})">${ng.noiDung}</g>` +
       `<text x="600" y="460" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="44" fill="${MAU.chu}">La bàn thông minh - chính xác, riêng tư</text>` +
-      `<text x="600" y="516" text-anchor="middle" font-family="Be Vietnam Pro" font-size="30" fill="#475569">Smart Compass for Android &amp; iOS</text>`,
+      `<text x="600" y="516" text-anchor="middle" font-family="Be Vietnam Pro" font-size="30" fill="#475569">La bàn, vị trí và chỉ đường trên Android</text>`,
   );
   ghi('web/landing/public/og-image.png', png(og, 1200));
   ghi('web/landing/public/og.png', png(og, 1200)); // tên cũ, giữ cho liên kết đã chia sẻ
