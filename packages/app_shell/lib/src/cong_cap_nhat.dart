@@ -69,12 +69,14 @@ final class NguonTheoDongY implements TsuManifestSource {
   }
 }
 
-/// Cổng thật của app: đồng ý trực tuyến muộn thì kiểm ngay lúc đó.
+/// Cổng thật của app: đồng ý trực tuyến muộn thì kiểm ngay lúc đó. Gói ký ngoài
+/// [chungChi] thì khoá kể cả khi chưa đồng ý, vì chỉ đọc tại máy.
 TsuUpdateGate taoCongCapNhat(
   String thuMuc,
   String phienBan,
-  CongTrucTuyen cong,
-) {
+  CongTrucTuyen cong, {
+  List<String> chungChi = const [],
+}) {
   final gate = TsuUpdateGate(
     product: 'compass',
     channel: kenhPhatHanh,
@@ -82,6 +84,7 @@ TsuUpdateGate taoCongCapNhat(
     version: tachPhienBan(phienBan).ten,
     store: KhoBanKe(TepJson.mo('$thuMuc/ban_ke.json')),
     source: NguonTheoDongY(cong),
+    officialCerts: chungChi.join(','),
   );
   cong.khiMo(() => unawaited(gate.check()));
   return gate;
@@ -116,6 +119,13 @@ class KhungCapNhat extends ConsumerWidget {
         ten: 'La bàn',
         dich: kenh == 'play' ? 'Google Play' : 'trang tải bản mới',
         policy: const TsuLinkPolicy(applicationId: maApp),
+        launcher: moTrang,
+      ),
+      onDownloadOfficial: (c) => showTsuOpenExternal(
+        c,
+        trangTai,
+        ten: 'La bàn',
+        dich: 'trang tải bản chính thức',
         launcher: moTrang,
       ),
       onExport: (c) => _xuat(c, ref),

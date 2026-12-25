@@ -66,6 +66,8 @@ if [ -z "${LA_BAN_STORE_PASSWORD:-}" ] && [ -f "$ANDROID_ENV" ]; then set -a; . 
 [ -n "${LA_BAN_STORE_PASSWORD:-}" ] || { echo "Thiếu LA_BAN_STORE_PASSWORD ($ANDROID_ENV)" >&2; exit 1; }
 ALIAS=$(grep '^keyAlias=' "$KEY_PROPS" | cut -d= -f2-)
 CERT=$("$JAVA_HOME/bin/keytool" -exportcert -keystore "$STORE" -alias "$ALIAS" -storepass:env LA_BAN_STORE_PASSWORD | sha256sum | cut -d' ' -f1)
+# App tự khoá khi gói ký ngoài danh sách này (APP_INTEGRITY 2.3): lệch là khoá mọi người dùng.
+grep -q "$CERT" packages/app_shell/lib/src/flavor.dart || { echo "Khoá upload ($CERT) không có trong Flavor.chungChiHopLe" >&2; exit 1; }
 for f in "$RA"/*.apk; do
   "$BT/apksigner" verify --min-sdk-version 26 "$f"
   CO=$("$BT/apksigner" verify --print-certs "$f" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)

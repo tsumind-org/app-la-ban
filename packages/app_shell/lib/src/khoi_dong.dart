@@ -18,6 +18,7 @@ import 'package:app_shell/src/phien_ban.dart';
 import 'package:app_shell/src/rieng_tu.dart';
 import 'package:compass_feature/compass_feature.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -77,7 +78,14 @@ Future<Widget> dungApp(
       : CongTrucTuyen(mo: KhoCaiDatTep(kho!.caiDat).doc().trucTuyen);
   final capNhat = cong == null
       ? null
-      : taoCongCapNhat(kho!.thuMuc, phienBanApp, cong);
+      : taoCongCapNhat(
+          kho!.thuMuc,
+          phienBanApp,
+          cong,
+          chungChi: kReleaseMode && flavor == Flavor.prod
+              ? Flavor.chungChiHopLe
+              : const [],
+        );
   // Nút Quay lại khi đang khoá thuộc về màn cập nhật, không lọt xuống app.
   if (capNhat != null) TsuGateBackObserver(capNhat).attach();
   if (dv != null) batDauDinhDanh(dv, cong!);

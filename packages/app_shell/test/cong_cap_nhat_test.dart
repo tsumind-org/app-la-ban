@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:app_shell/src/cong_cap_nhat.dart';
 import 'package:app_shell/src/cong_truc_tuyen.dart';
+import 'package:app_shell/src/flavor.dart';
 import 'package:app_shell/src/kenh.dart';
 import 'package:app_shell/src/luu_tru.dart';
 import 'package:compass_feature/compass_feature.dart';
@@ -200,6 +201,36 @@ void main() {
       );
       await t.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('gói ký bằng khoá khác: khoá, mở trang tải trên website', (
+    t,
+  ) async {
+    datHeThong(t, oChup.first);
+    TsuUpdateGate goi(List<String> ky) => TsuUpdateGate(
+      product: 'compass',
+      channel: 'play',
+      platform: 'android',
+      version: '26.11.2101',
+      store: InMemoryKeyValueStore(),
+      source: _Nguon(() async => throw StateError('chưa đồng ý trực tuyến')),
+      officialCerts: Flavor.chungChiHopLe.join(','),
+      readSigners: () async => ky,
+    );
+    for (final c in Flavor.chungChiHopLe) {
+      final g = goi([c]);
+      await t.runAsync(g.check);
+      expect(g.isLocked, isFalse);
+    }
+    final g = goi(['cd' * 32]);
+    await t.runAsync(g.check);
+    await t.pumpWidget(app(g));
+    await t.pumpAndSettle();
+    expect(find.text('Phiên bản không chính thức'), findsOneWidget);
+    expect(find.byKey(theTab), findsNothing);
+    await t.tap(find.text('Tải bản chính thức'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('compass.tsumind.com'), findsWidgets);
   });
 
   testWidgets('đang dùng thì khoá: gỡ app bên dưới, nhả cảm biến', (t) async {
