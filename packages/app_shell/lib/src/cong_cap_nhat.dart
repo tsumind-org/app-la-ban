@@ -22,7 +22,7 @@ const kenhPhatHanh = String.fromEnvironment(
 );
 
 /// Trang tải bản mới trên website.
-const trangTai = 'https://compass.tsumind.com/tai-ve/';
+const trangTai = 'https://compass.tsumind.com/download/';
 
 /// Mã app bản phát hành (`applicationId` ở `app/android/app/build.gradle.kts`).
 const maApp = 'com.tsudev.laban';

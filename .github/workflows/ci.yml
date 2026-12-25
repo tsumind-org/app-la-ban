@@ -29,6 +29,8 @@ jobs:
         run: python3 -I .standards/scripts/check-giao-dien-app.py packages packages/i18n/lib/src/arb/app_vi.arb
       - name: Không hiện nền tảng đã dừng (PRODUCT_POLICY.md 5.1)
         run: python3 -I .standards/scripts/check-nen-tang-dung.py web/landing/src packages/i18n/lib/src/arb README.md
+      - name: Tên đường dẫn chuẩn (URL_AND_UI_TERMS.md, HD-0245)
+        run: python3 -I .standards/scripts/check-url-terms.py --trang web/landing/src/pages
 
   gitleaks:
     name: Quét lộ bí mật (gitleaks)

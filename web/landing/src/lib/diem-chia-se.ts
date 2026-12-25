@@ -111,7 +111,7 @@ export function tokenTuDuongDan(p: string): string | null {
 
 /** Link Intent (Chrome Android) mở thẳng app; chưa cài app -> về trang tải. */
 export function linkMoApp(token: string): string {
-  const veTai = encodeURIComponent('https://compass.tsumind.com/tai-ve/');
+  const veTai = encodeURIComponent('https://compass.tsumind.com/download/');
   return `intent://compass.tsudev.com/w/${token}#Intent;scheme=https;package=com.tsudev.laban;S.browser_fallback_url=${veTai};end`;
 }
 

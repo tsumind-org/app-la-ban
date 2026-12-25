@@ -49,7 +49,7 @@ describe('_routes.json', () => {
   it('trang HTML qua worker; tài sản tĩnh + tệp gốc không phải HTML thì không', () => {
     const r = tuyenWorker([
       { ten: '_astro', thuMuc: true },
-      { ten: 'tai-ve', thuMuc: true },
+      { ten: 'download', thuMuc: true },
       { ten: 'en', thuMuc: true },
       { ten: 'fonts', thuMuc: true },
       { ten: 'js', thuMuc: true },

@@ -7,7 +7,7 @@
 #   5. GitHub Release pre-release v<phiên bản> kèm SHA256SUMS
 #   (trước 4: tools/build/kiem-virustotal.sh - có cờ thì dừng, phiếu AV1)
 # --thu: chỉ build + kiểm (không tải lên, không cần main sạch). Phiên bản lấy từ app/pubspec.yaml (vd 0.1.0-beta.1+1).
-# Sau khi phát hành: ./tools/build/deploy-web.sh landing (trang /tai-ve đọc latest.json lúc build).
+# Sau khi phát hành: ./tools/build/deploy-web.sh landing (trang /download đọc latest.json lúc build).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 GOC="$PWD"
@@ -128,7 +128,7 @@ if [ "$GITHUB" = 1 ]; then
     echo "- \`la-ban_${TEN}_android-armv7.apk\`: máy Android 32-bit đời cũ (Android $MIN_SDK+) - chỉ dùng khi bản arm64 không cài được"
     echo
     echo "Kiểm toàn vẹn: \`sha256sum -c SHA256SUMS.txt\`. Chứng chỉ ký SHA-256: \`$CERT\`."
-    echo "Tải công khai + hướng dẫn cài: https://compass.tsumind.com/tai-ve/"
+    echo "Tải công khai + hướng dẫn cài: https://compass.tsumind.com/download/"
   } > "$TAM/ghi-chu.md"
   gh release create "$TAG" "$RA"/*.apk "$RA/SHA256SUMS.txt" --target main $PRE --title "La bàn $TEN" --notes-file "$TAM/ghi-chu.md"
   git fetch -q --tags

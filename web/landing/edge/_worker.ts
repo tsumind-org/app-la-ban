@@ -2,6 +2,7 @@
 // tài sản tĩnh (ảnh, font, _astro) không gọi worker - giữ hạn mức 100.000 lượt / ngày của gói Free.
 // Đóng gói bằng `edge/dong-goi.mjs` -> `dist/_worker.js` (minify, không comment - qua được ve-sinh-ban-build).
 import { tokenTuDuongDan } from '../src/lib/diem-chia-se';
+import { chuyenDuongCu } from '../src/lib/duong-cu';
 import { laTrangKhieuNai, themTurnstile, TURNSTILE_SITE_KEY } from '../src/lib/khieu-nai';
 import { HEADER_DIEU_KIEN, laHtml, taoNonce, themNonce } from './csp';
 
@@ -15,6 +16,8 @@ declare class HTMLRewriter {
 
 export default {
   async fetch(req: Request, env: Moi): Promise<Response> {
+    const moiHon = chuyenDuongCu(req.url);
+    if (moiHon !== null) return new Response(null, { status: 301, headers: { location: moiHon } });
     const h = new Headers(req.headers);
     for (const t of HEADER_DIEU_KIEN) h.delete(t);
     // Link chia sẻ điểm (A6): mọi /w/<token> dùng chung trang tĩnh /w/ - token đọc ở trình duyệt, server không lưu gì.

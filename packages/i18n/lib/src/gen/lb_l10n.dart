@@ -1028,7 +1028,7 @@ abstract class LbL10n {
   /// Lỗi khi không mở được trang khiếu nại
   ///
   /// In vi, this message translates to:
-  /// **'Không mở được trình duyệt. Hãy vào compass.tsumind.com/khieu-nai để gửi khiếu nại.'**
+  /// **'Không mở được trình duyệt. Hãy vào compass.tsumind.com/appeal để gửi khiếu nại.'**
   String get securityAppealOpenFailed;
 
   /// Nút nổi: lưu vị trí hiện tại thành điểm

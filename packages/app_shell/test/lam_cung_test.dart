@@ -138,7 +138,7 @@ void main() {
   test('trang khiếu nại theo ngôn ngữ', () {
     expect(
       trangKhieuNai(const Locale('vi')).toString(),
-      'https://compass.tsumind.com/khieu-nai/',
+      'https://compass.tsumind.com/appeal/',
     );
     expect(
       trangKhieuNai(const Locale('en'), ref: 'LB-7K2Q-9XWD').toString(),
@@ -264,7 +264,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('khieu-nai')));
     await tester.pumpAndSettle();
-    expect(mo, ['https://compass.tsumind.com/khieu-nai/?ref=$_ref']);
+    expect(mo, ['https://compass.tsumind.com/appeal/?ref=$_ref']);
   });
 
   testWidgets('HIGH: băng hạn chế + REF, la bàn vẫn dùng', (tester) async {
