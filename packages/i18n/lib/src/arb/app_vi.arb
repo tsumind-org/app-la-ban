@@ -310,7 +310,7 @@
   "@securityLockedBody": {"description": "Nội dung màn khoá"},
   "securityAppeal": "Gửi khiếu nại",
   "@securityAppeal": {"description": "Nút mở trang khiếu nại"},
-  "securityAppealOpenFailed": "Không mở được trình duyệt. Hãy vào compass.tsumind.com/khieu-nai để gửi khiếu nại.",
+  "securityAppealOpenFailed": "Không mở được trình duyệt. Hãy vào compass.tsumind.com/appeal để gửi khiếu nại.",
   "@securityAppealOpenFailed": {"description": "Lỗi khi không mở được trang khiếu nại"},
   "wpSaveHere": "Lưu vị trí",
   "@wpSaveHere": {"description": "Nút nổi: lưu vị trí hiện tại thành điểm"},

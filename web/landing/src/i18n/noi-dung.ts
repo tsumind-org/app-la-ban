@@ -7,12 +7,12 @@ export type TrangId = 'chu' | 'tai' | 'huong' | 'rieng' | 'khoan' | 'khieu' | 'l
 /** Đường dẫn từng trang theo ngôn ngữ - nguồn duy nhất cho nav, hreflang, sitemap. */
 export const DUONG_DAN: Record<TrangId, Record<NgonNgu, string>> = {
   chu: { vi: '/', en: '/en/' },
-  tai: { vi: '/tai-ve/', en: '/en/download/' },
-  huong: { vi: '/huong-dan/', en: '/en/guide/' },
-  rieng: { vi: '/quyen-rieng-tu/', en: '/en/privacy/' },
-  khoan: { vi: '/dieu-khoan/', en: '/en/terms/' },
-  khieu: { vi: '/khieu-nai/', en: '/en/appeal/' },
-  loHong: { vi: '/bao-cao-lo-hong/', en: '/en/security/' },
+  tai: { vi: '/download/', en: '/en/download/' },
+  huong: { vi: '/docs/', en: '/en/docs/' },
+  rieng: { vi: '/privacy/', en: '/en/privacy/' },
+  khoan: { vi: '/terms/', en: '/en/terms/' },
+  khieu: { vi: '/appeal/', en: '/en/appeal/' },
+  loHong: { vi: '/security/', en: '/en/security/' },
 };
 
 type Muc = { tieuDe: string; noiDung: string };

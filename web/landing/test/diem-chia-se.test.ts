@@ -52,7 +52,7 @@ describe('đường dẫn + link', () => {
   });
   it('link app + bản đồ', () => {
     expect(linkMoApp('AQ')).toBe(
-      'intent://compass.tsudev.com/w/AQ#Intent;scheme=https;package=com.tsudev.laban;S.browser_fallback_url=https%3A%2F%2Fcompass.tsumind.com%2Ftai-ve%2F;end',
+      'intent://compass.tsudev.com/w/AQ#Intent;scheme=https;package=com.tsudev.laban;S.browser_fallback_url=https%3A%2F%2Fcompass.tsumind.com%2Fdownload%2F;end',
     );
     expect(linkBanDo({ viDo: 21.0285111, kinhDo: 105.8521822 })).toBe(
       'https://www.openstreetmap.org/?mlat=21.028511&mlon=105.852182#map=16/21.028511/105.852182',

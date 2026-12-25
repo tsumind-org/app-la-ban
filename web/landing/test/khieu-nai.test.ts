@@ -3,8 +3,8 @@ import { laTrangKhieuNai, maLoiTuPhanHoi, NGUON_TURNSTILE, refTuQuery, themTurns
 
 describe('S7c1: form khiếu nại', () => {
   it('chỉ 2 trang khiếu nại (có / không gạch cuối)', () => {
-    expect(['/khieu-nai/', '/khieu-nai', '/en/appeal/', '/en/appeal'].every(laTrangKhieuNai)).toBe(true);
-    expect(['/', '/quyen-rieng-tu/', '/khieu-nai/x/', '/en/'].some(laTrangKhieuNai)).toBe(false);
+    expect(['/appeal/', '/appeal', '/en/appeal/', '/en/appeal'].every(laTrangKhieuNai)).toBe(true);
+    expect(['/', '/privacy/', '/appeal/x/', '/en/'].some(laTrangKhieuNai)).toBe(false);
   });
 
   it('mã lỗi Worker -> thông báo', () => {

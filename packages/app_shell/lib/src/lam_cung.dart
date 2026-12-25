@@ -219,7 +219,7 @@ class KhungRuiRo extends ConsumerWidget {
 /// (S7c1, Q44).
 Uri trangKhieuNai(Locale l, {String? ref}) => Uri.https(
   'compass.tsumind.com',
-  l.languageCode == 'vi' ? '/khieu-nai/' : '/en/appeal/',
+  l.languageCode == 'vi' ? '/appeal/' : '/en/appeal/',
   ref == null || ref.isEmpty ? null : {'ref': ref},
 );
 

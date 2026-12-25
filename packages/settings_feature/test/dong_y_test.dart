@@ -176,7 +176,7 @@ void main() {
     test('chính sách theo ngôn ngữ', () {
       expect(
         urlChinhSach('vi').toString(),
-        'https://compass.tsumind.com/quyen-rieng-tu/',
+        'https://compass.tsumind.com/privacy/',
       );
       expect(
         urlChinhSach('en').toString(),

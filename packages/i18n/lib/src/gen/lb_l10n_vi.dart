@@ -583,7 +583,7 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get securityAppealOpenFailed =>
-      'Không mở được trình duyệt. Hãy vào compass.tsumind.com/khieu-nai để gửi khiếu nại.';
+      'Không mở được trình duyệt. Hãy vào compass.tsumind.com/appeal để gửi khiếu nại.';
 
   @override
   String get wpSaveHere => 'Lưu vị trí';
