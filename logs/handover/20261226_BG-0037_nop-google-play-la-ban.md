@@ -31,13 +31,16 @@ Mẫu đã làm trọn ngày 25/12: repo `app-lich`, `docs/store/google-play.md`
 
 ### 2.2. Phiên trình duyệt
 
-- [ ] **Phân biệt hai tài khoản.** Tài khoản agent (tạo 25/12, `HD-0271`) lúc ghi nhận chỉ có quyền trên TsuLich, không tạo được app mới. Nếu "tài khoản mới" chính là tài khoản này thì
-      cần tài khoản chủ sở hữu làm hai việc trước, trong Edge thường của chủ dự án, không phải Edge của agent:
+- [ ] **Hai tài khoản, agent tự chọn** (chủ dự án chốt 26/12/2026, `STORE_SUBMISSION.md` mục 2.1 từ `v13.162.0`). Mở hai Edge riêng (mục 3), gửi chủ dự án địa chỉ và nút cần bấm,
+      chờ đăng nhập **tài khoản chủ sở hữu** vào cửa sổ thứ nhất và **tài khoản agent** vào cửa sổ thứ hai. Agent không hỏi, gõ, đọc hay chụp mật khẩu và mã xác minh.
+      Không chép email vào repo này (repo công khai).
+- [ ] **Bằng tài khoản chủ sở hữu**, sau khi nêu đủ giá trị và chủ dự án đồng ý một câu:
       1. Tạo app: tên `La bàn - TsuMIND Compass`, Tiếng Việt, Ứng dụng, Miễn phí, mã gói `com.tsumind.laban` (không đổi được về sau), **tắt "tự động bảo vệ"** vì app còn phát APK ngoài Play.
-      2. Người dùng và quyền: cấp cho tài khoản agent trên riêng app này, hết hạn tối đa 90 ngày: xem thông tin app, phát hành lên kênh thử, quản lý kênh thử và người thử, trang cửa
-         hàng, nội dung khai báo. Không cấp quản trị, tài chính, phát hành công khai.
-      Nếu tài khoản mới là một tài khoản nhà phát triển riêng thì dừng, hỏi chủ dự án: app của hệ đang nằm chung một tài khoản nhà phát triển.
-- [ ] Mở Edge riêng (mục 3), gửi chủ dự án địa chỉ và nút cần bấm, chờ đăng nhập. Agent không hỏi, gõ, đọc hay chụp mật khẩu và mã xác minh. Không chép email vào repo này (repo công khai).
+         Tạo trong đúng tài khoản nhà phát triển đang chứa TsuLich; thấy khác thì dừng, hỏi.
+      2. Người dùng và quyền: cấp cho tài khoản agent trên riêng app này, tối đa 90 ngày: xem thông tin app, phát hành lên kênh thử, quản lý kênh thử và người thử, trang cửa hàng, nội dung
+         khai báo. Không cấp quản trị, tài chính, phát hành công khai. TsuLich giữ nguyên quyền đang có.
+      3. Lấy vân tay khoá ký (dòng "Khoá ký" dưới). Xong thì đăng xuất và xoá hồ sơ Edge của chủ sở hữu.
+- [ ] **Bằng tài khoản agent**: mọi phần còn lại.
 - [ ] Điền 11 mục khai báo, trang cửa hàng, danh mục, liên hệ theo `docs/store/google-play.md`. Lưu xong tải lại trang, đọc lại từng giá trị.
 - [ ] **Khoá ký**: xem trang "Ký ứng dụng Play" ngay sau khi tạo app. Ở TsuLich, Google sinh khoá ngay lúc tạo app; nếu La bàn cũng vậy thì lấy đủ vân tay luôn và **bỏ qua gói
       `--goi-dau`**. App mới có ba khoá: khai đủ ở `flavor.dart` và `web/landing/public/.well-known/assetlinks.json`, triển khai website, rồi mới dựng gói thật (`huong-dan-play-console.md` mục B2).
@@ -57,10 +60,14 @@ Mẫu đã làm trọn ngày 25/12: repo `app-lich`, `docs/store/google-play.md`
 ```bash
 PS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
 F=$(wslpath -w tools/store/edge-nop-duyet.ps1)
-$PS -NoProfile -ExecutionPolicy Bypass -File "$F" -Viec mo -Url https://play.google.com/console   # chủ dự án đăng nhập ở cửa sổ này
+e() { $PS -NoProfile -ExecutionPolicy Bypass -File "$F" "$@"; }
+e -Viec mo -Ten edge-chu-so-huu -Cong 9333 -Url https://play.google.com/console   # đăng nhập tài khoản chủ sở hữu
+e -Viec mo -Ten edge-agent -Cong 9334 -Url https://play.google.com/console        # đăng nhập tài khoản agent
 python3 -I tools/store/cau_edge.py 9333     # chạy nền: cầu nối 127.0.0.1 của WSL tới 127.0.0.1 của Windows
-# Playwright: chromium.connectOverCDP('http://127.0.0.1:9333'); playwright-core có sẵn trong node_modules của repo dancu
-$PS -NoProfile -ExecutionPolicy Bypass -File "$F" -Viec xoa    # xong việc, sau khi chủ dự án đăng xuất
+python3 -I tools/store/cau_edge.py 9334     # chạy nền
+# Playwright: chromium.connectOverCDP('http://127.0.0.1:9333' hoặc 9334); playwright-core có sẵn trong node_modules của repo dancu
+e -Viec xoa -Ten edge-chu-so-huu    # ngay khi xong phần việc của chủ sở hữu, sau khi đăng xuất
+e -Viec xoa -Ten edge-agent         # cuối phiên, sau khi đăng xuất
 ```
 
 - WSL máy này không tới thẳng cổng của Windows nên phải có cầu nối. Không đổi `.wslconfig`, không `wsl --shutdown`, không mở tường lửa.
