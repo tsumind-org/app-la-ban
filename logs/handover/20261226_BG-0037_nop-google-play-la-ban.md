@@ -1,7 +1,7 @@
 # PHIẾU BÀN GIAO - nộp La bàn lên Google Play
 
 - **Mã phiếu**: BG-0037
-- **Từ**: phiên điều phối tsumind-standards (máy `vp`) - **Đến**: phiên kế tiếp, mở tại repo `app-la-ban` trên máy `vp`
+- **Từ**: phiên điều phối tsumind-standards (máy `vp`) - **Đến**: phiên app-la-ban trên máy `dell` (đổi 26/12/2026 theo `XD-0109`, đọc phiếu đó trước)
 - **Thời điểm**: 26/12/2026
 - **Trạng thái**: MỞ
 - **Nhánh git**: không có việc dở; tạo nhánh mới từ `origin/main`
