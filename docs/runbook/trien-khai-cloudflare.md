@@ -1,6 +1,6 @@
 # Runbook - triển khai Cloudflare (N2)
 
-Token: `~/.config/la-ban/cf.env` (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_ZONE_ID`), không bao giờ commit.
+Token: `~/.config/tsumind/cloudflare-tsumind-workers.env` (tầng 1; `cf.env` cũ đã hết hiệu lực) (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_ZONE_ID`), không bao giờ commit.
 
 ## Worker `la-ban-api`
 ```bash
