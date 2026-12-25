@@ -57,7 +57,7 @@
 
 **Nghiệm thu**: mỗi cảnh báo Scorecard còn mở có một dòng lý do.
 
-- [ ] Lập `docs/THREAT_MODEL.md`: đường tấn công chính, rào chắn, lý do cho BranchProtection, CodeReview, Maintained, Fuzzing, CIIBestPractices.
+- [x] Lập `docs/THREAT_MODEL.md`: đường tấn công chính, rào chắn, lý do cho BranchProtection, CodeReview, Maintained, Fuzzing, CIIBestPractices.
 
 ## Phase HT1 - Triển khai qua CI (TK1)
 
