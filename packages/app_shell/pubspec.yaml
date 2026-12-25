@@ -28,11 +28,11 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
+      ref: b86ba220df17c0a94deeac64709793d383aadd07  # v2.2.0 (commit của thẻ)
   tsumind_update_gate:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
+      ref: b86ba220df17c0a94deeac64709793d383aadd07  # v2.2.0 (commit của thẻ)
       path: packages/tsumind_update_gate
   waypoint_feature:
 

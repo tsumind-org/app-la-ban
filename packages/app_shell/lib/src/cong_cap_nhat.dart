@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:app_shell/src/cong_truc_tuyen.dart';
 import 'package:app_shell/src/dinh_danh.dart';
+import 'package:design_system/design_system.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -118,6 +119,7 @@ class KhungCapNhat extends ConsumerWidget {
         launcher: moTrang,
       ),
       onExport: (c) => _xuat(c, ref),
+      logo: const LbLogo(size: 56),
       child: ListenableBuilder(
         listenable: gate,
         builder: (_, con) => gate.isLocked ? const SizedBox() : con!,

@@ -176,6 +176,32 @@ void main() {
     expect(find.byKey(theTab), findsNothing);
   });
 
+  testWidgets('huy hiệu bản cũ: chậm một bản thì vàng, từ hai bản thì đỏ', (
+    t,
+  ) async {
+    datHeThong(t, oChup.first);
+    for (final (recent, k) in [
+      (['26.12.2501'], 1),
+      (['26.12.2502', '26.12.2501'], 2),
+    ]) {
+      final g = cong(
+        _Nguon(
+          () => banKe({
+            'github': {'latest': recent.first, 'recent': recent},
+          }),
+        ),
+      );
+      await t.runAsync(g.check);
+      await t.pumpWidget(app(g));
+      await t.pumpAndSettle();
+      expect(
+        t.widget<TsuUpdateBadge>(find.byType(TsuUpdateBadge)).soBanCham,
+        k,
+      );
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('đang dùng thì khoá: gỡ app bên dưới, nhả cảm biến', (t) async {
     datHeThong(t, oChup.first);
     var tra = (await t.runAsync(() => banKe(const {})))!;
@@ -298,6 +324,12 @@ void main() {
 
   testWidgets('golden: màn cập nhật', (t) async {
     final g = await congDaKhoa(t);
+    // Ảnh huy hiệu nạp bất đồng bộ: nạp trước để ảnh chụp nào cũng có.
+    datHeThong(t, oChup.first);
+    await t.pumpWidget(app(g));
+    for (final e in find.byType(Image).evaluate()) {
+      await t.runAsync(() => precacheImage((e.widget as Image).image, e));
+    }
     await chupGolden(t, 'man_cap_nhat', (o) {
       datHeThong(t, o);
       return app(g);
