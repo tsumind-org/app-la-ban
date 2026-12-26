@@ -99,4 +99,4 @@ và điền hồ sơ Google Play theo mục 2.2. Trả lời ngắn gọn, bằn
 - Không thêm ảnh tab Bản đồ: ảnh chụp bằng test không vẽ được bản đồ thật, máy không có giả lập. Bổ sung khi có ảnh từ máy thật.
 - Play Console: đã lưu mọi tờ khai, gồm Tư cách người bán và Quyền vị trí. Gói `26122601` đã phát hành ở kênh thử nội bộ; còn phải chọn danh sách người thử.
 - Website `compass.tsumind.com` đã triển khai, `assetlinks.json` đang chạy đủ ba khoá Play.
-- Trước khi gửi duyệt: chờ `tsumind.com/privacy/compass` chạy bản đã sửa câu về vị trí (`XD-0112`, PR #840 đã gộp), và chủ dự án đồng ý.
+- Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`). Gửi duyệt còn chờ chủ dự án đồng ý.

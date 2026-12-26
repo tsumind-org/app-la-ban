@@ -34,4 +34,4 @@ tải về 17,6 MB. `check-store-declarations.py --truoc-khi-gui` đạt trên m
 
 Trang Play ghi bản này phát hành lên kênh thử nội bộ lúc 15:04 ngày 26/12/2026, không phải do lệnh của agent; chủ dự án đã đồng ý việc phát hành. Chưa chọn danh sách người thử nên chưa ai cài được.
 
-Chưa gửi duyệt: 9 thay đổi đang chờ ở Tổng quan về việc xuất bản. Trước khi gửi: `tsumind.com/privacy/compass` phải chạy bản đã sửa câu về vị trí (`XD-0112`, PR #840 ở repo `tsumind` đã gộp).
+Chưa gửi duyệt: 9 thay đổi đang chờ ở Tổng quan về việc xuất bản. Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`), khớp tờ An toàn dữ liệu.
