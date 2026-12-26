@@ -97,6 +97,6 @@ và điền hồ sơ Google Play theo mục 2.2. Trả lời ngắn gọn, bằn
 - 26/12/2026, máy `dell`: tạo `docs/store/IDENTITY.md`, `docs/store/google-play.md`; chụp lại 12 ảnh cửa hàng từ mã hiện tại (bộ cũ còn mục giám sát và báo sự cố đã gỡ);
   số bản lên `26.12.2601`. Tờ An toàn dữ liệu khai "Vị trí gần đúng", không phải xử lý tạm thời.
 - Không thêm ảnh tab Bản đồ: ảnh chụp bằng test không vẽ được bản đồ thật, máy không có giả lập. Bổ sung khi có ảnh từ máy thật.
-- Play Console: xong 11/12 việc thiết lập, còn Tư cách người bán (chủ dự án quyết định). Gói `26122601` nằm ở bản nháp kênh thử nội bộ, chưa phát hành.
+- Play Console: đã lưu mọi tờ khai, gồm Tư cách người bán và Quyền vị trí. Gói `26122601` đã phát hành ở kênh thử nội bộ; còn phải chọn danh sách người thử.
 - Website `compass.tsumind.com` đã triển khai, `assetlinks.json` đang chạy đủ ba khoá Play.
-- Còn chặn việc gửi duyệt: trang quyền riêng tư ở `tsumind.com` còn câu "không nhận vị trí", trái tờ khai (`XD-0112` ở repo `tsumind`).
+- Trước khi gửi duyệt: chờ `tsumind.com/privacy/compass` chạy bản đã sửa câu về vị trí (`XD-0112`, PR #840 đã gộp), và chủ dự án đồng ý.

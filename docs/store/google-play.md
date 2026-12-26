@@ -70,14 +70,16 @@ Lý do khai "Có": `data-safety.md` mục 3. Trang cửa hàng sẽ hiện "Vị
 | Đối tượng mục tiêu | Nhóm tuổi | 13-15, 16-17, 18 trở lên | IDENTITY.md | không chọn dưới 13 | 26/12/2026 |
 | Đối tượng mục tiêu | Có thể vô tình thu hút trẻ em | `Không` | giao diện công cụ, xem 6 ảnh | - | 26/12/2026 |
 | Trang cửa hàng | Khai báo các thành phần do AI tạo (17262077) | `Không gắn nhãn cho các thành phần` | biểu tượng, ảnh nổi bật: script `tools/build/thuong-hieu.mjs` vẽ từ hình vector; 6 ảnh màn hình: `tools/build/anh-store.sh` chụp app thật | - | 26/12/2026 |
-| Nội dung ứng dụng | Tư cách người bán và Điều khoản dịch vụ ở cấp ứng dụng | chủ dự án quyết định trong phiên; điều khoản `https://tsumind.com/terms` | IDENTITY.md; `STORE_SUBMISSION.md` mục 2.1 | pháp lý | 26/12/2026 |
+| Nội dung ứng dụng | Tư cách người bán và Điều khoản dịch vụ ở cấp ứng dụng | `Có, tư cách người bán của tôi áp dụng cho ứng dụng này`; điều khoản `https://tsumind.com/terms` | IDENTITY.md; `STORE_SUBMISSION.md` mục 2.1 | pháp lý | 26/12/2026 |
+| Quyền vị trí | Tính năng cần `ACCESS_FINE_LOCATION` | `Gắn thẻ vị trí (do người dùng thực hiện)`, `Chỉ đường`, `Khác` (toạ độ và độ cao nơi đang đứng, kèm sai số) | `packages/location_feature`, `packages/waypoint_feature` | chỉ hiện sau khi tải gói lên | 26/12/2026 |
+| Quyền vị trí | Lý do cần vị trí chính xác | vị trí gần đúng lệch khoảng 1 đến 3 km nên toạ độ, điểm mốc và dẫn đường không dùng được; app vẫn chạy khi chỉ cho vị trí gần đúng; không xin vị trí nền | `ViTriPlugin.kt`, manifest đã gộp | 4000 ký tự | 26/12/2026 |
 | Nội dung ứng dụng | Ứng dụng của chính phủ | `Không` | sản phẩm của TsuMIND | - | 26/12/2026 |
 | Nội dung ứng dụng | Tính năng tài chính | `Ứng dụng của tôi không cung cấp bất kỳ tính năng tài chính nào` | app không có | - | 26/12/2026 |
 | Nội dung ứng dụng | Sức khoẻ | `Ứng dụng của tôi không có bất kỳ tính năng nào liên quan đến sức khoẻ` | app không có | - | 26/12/2026 |
 
 ## 5. Quyền trong gói
 
-App xin các quyền dưới đây, đo trên manifest đã gộp của gói (`tools/build/build-aab.sh`). Không có quyền nào cần biểu mẫu khai báo riêng.
+App xin các quyền dưới đây, đo trên manifest đã gộp của gói (`tools/build/build-aab.sh`). Riêng `ACCESS_FINE_LOCATION` cần tờ khai "Quyền vị trí" (mục 4); tờ này chỉ hiện sau khi tải gói lên.
 
 | Quyền | Dùng cho |
 | --- | --- |
@@ -92,7 +94,7 @@ App xin các quyền dưới đây, đo trên manifest đã gộp của gói (`t
 
 | Trường | Giá trị |
 | --- | --- |
-| Thử nghiệm nội bộ | danh sách `TsuMIND noi bo` do chủ dự án chọn |
+| Thử nghiệm nội bộ | danh sách do chủ dự án chọn; trên Play Console hiện chỉ có `TsuDev Compass noi bo` (6 người) |
 | Thử nghiệm khép kín | ít nhất 12 người tham gia liên tục 14 ngày trước khi xin phát hành công khai |
 | Quốc gia | Việt Nam |
 | Phản hồi | `contact@tsumind.com` |
