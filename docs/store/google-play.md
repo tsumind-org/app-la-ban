@@ -94,7 +94,7 @@ App xin các quyền dưới đây, đo trên manifest đã gộp của gói (`t
 
 | Trường | Giá trị |
 | --- | --- |
-| Thử nghiệm nội bộ | danh sách do chủ dự án chọn; trên Play Console hiện chỉ có `TsuDev Compass noi bo` (6 người) |
+| Thử nghiệm nội bộ | danh sách do chủ dự án chọn; trên Play Console hiện chỉ có danh sách 6 người của bản La bàn trước |
 | Thử nghiệm khép kín | ít nhất 12 người tham gia liên tục 14 ngày trước khi xin phát hành công khai |
 | Quốc gia | Việt Nam |
 | Phản hồi | `contact@tsumind.com` |
