@@ -97,6 +97,10 @@ và điền hồ sơ Google Play theo mục 2.2. Trả lời ngắn gọn, bằn
 - 26/12/2026, máy `dell`: tạo `docs/store/IDENTITY.md`, `docs/store/google-play.md`; chụp lại 12 ảnh cửa hàng từ mã hiện tại (bộ cũ còn mục giám sát và báo sự cố đã gỡ);
   số bản lên `26.12.2601`. Tờ An toàn dữ liệu khai "Vị trí gần đúng", không phải xử lý tạm thời.
 - Không thêm ảnh tab Bản đồ: ảnh chụp bằng test không vẽ được bản đồ thật, máy không có giả lập. Bổ sung khi có ảnh từ máy thật.
-- Play Console: đã lưu mọi tờ khai, gồm Tư cách người bán và Quyền vị trí. Gói `26122601` đã phát hành ở kênh thử nội bộ; còn phải chọn danh sách người thử.
+- Play Console: đã lưu mọi tờ khai, gồm Tư cách người bán và Quyền vị trí. Gói `26122601` đã phát hành ở kênh thử nội bộ, đã gắn danh sách người thử.
 - Website `compass.tsumind.com` đã triển khai, `assetlinks.json` đang chạy đủ ba khoá Play.
-- Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`). Gửi duyệt còn chờ chủ dự án đồng ý.
+- Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`). Đã gửi 9 thay đổi cho Google xem xét ngày 26/12/2026.
+- Còn lại, theo thứ tự: (1) chờ Google trả kết quả; (2) quảng bá đúng gói `26122601` sang thử khép kín, không dựng gói khác; (3) ít nhất 12 người tham gia liên tục 14 ngày
+  (chủ dự án thêm địa chỉ trên Play Console); (4) xin phát hành công khai bằng tài khoản chủ sở hữu, chủ dự án đồng ý.
+- Lỗi chờ bản sau, thấy khi đọc mã, chưa thử trên máy: `docViTriProvider` chỉ dừng khi không còn màn nghe; ngoài tab La bàn, app vào nền không ngừng nghe vị trí.
+  Android 10 trở lên tự chặn, Android 8 và 9 thì có thể còn nhận. Hướng sửa: dừng luồng theo `AppLifecycleListener` như `man_la_ban.dart`.

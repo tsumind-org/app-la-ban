@@ -32,6 +32,6 @@ Chủ dự án đồng ý trong phiên trước khi tạo app và cấp quyền.
 **Kênh thử nội bộ**: đã tải gói `26.12.2601` (`26122601`, SHA-256 `86bb678e118cf8f33d4ebdae5e6d2f4d495fea7d450c289dc620168f4c35a60b`), Play báo
 tải về 17,6 MB. `check-store-declarations.py --truoc-khi-gui` đạt trên manifest đã gộp.
 
-Trang Play ghi bản này phát hành lên kênh thử nội bộ lúc 15:04 ngày 26/12/2026, không phải do lệnh của agent; chủ dự án đã đồng ý việc phát hành. Chưa chọn danh sách người thử nên chưa ai cài được.
+Trang Play ghi bản này phát hành lên kênh thử nội bộ lúc 15:04 ngày 26/12/2026, không phải do lệnh của agent; chủ dự án đã đồng ý việc phát hành. Đã gắn danh sách 6 người của bản La bàn trước, kênh "Đang hoạt động".
 
-Chưa gửi duyệt: 9 thay đổi đang chờ ở Tổng quan về việc xuất bản. Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`), khớp tờ An toàn dữ liệu.
+**Đã gửi 9 thay đổi cho Google xem xét ngày 26/12/2026** (chủ dự án đồng ý trong phiên); bước kiểm tra nhanh đã qua, trạng thái "Đang xem xét", Google ghi thường trong 7 ngày. App có đúng một gói, một bản, một kênh; chưa có gì trên kênh thử khép kín hay phát hành công khai. Không tải gói mới và không sửa hồ sơ khi đang xem xét. Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`), khớp tờ An toàn dữ liệu.
