@@ -24,11 +24,14 @@ Chủ dự án đồng ý trong phiên trước khi tạo app và cấp quyền.
 | Đối tượng mục tiêu | 13-15, 16-17, 18 trở lên | Đã lưu |
 | An toàn dữ liệu | Vị trí ước chừng, không phải xử lý tạm thời, không chia sẻ | Đã lưu |
 | Chính sách quyền riêng tư | `https://tsumind.com/privacy/compass` | Đã lưu |
-| Tư cách người bán | - | Chưa điền, chờ chủ dự án |
+| Tư cách người bán | Có, điều khoản `https://tsumind.com/terms` (chủ dự án đồng ý trong phiên) | Đã lưu, đã đọc lại |
+| Quyền vị trí (hiện ra sau khi tải gói) | theo hồ sơ mục 4 | Đã lưu |
 | Trang cửa hàng (chữ, biểu tượng, ảnh nổi bật, 6 ảnh) | theo `play-listing.md`; không gắn nhãn AI | Đã lưu, đã đọc lại |
 | Danh mục, thẻ, liên hệ | theo hồ sơ mục 2 | Đã lưu, đã đọc lại |
 
 **Kênh thử nội bộ**: đã tải gói `26.12.2601` (`26122601`, SHA-256 `86bb678e118cf8f33d4ebdae5e6d2f4d495fea7d450c289dc620168f4c35a60b`), Play báo
-tải về 17,6 MB. Lưu nháp, chưa bấm "Lưu và xuất bản". `check-store-declarations.py --truoc-khi-gui` đạt trên manifest đã gộp.
+tải về 17,6 MB. `check-store-declarations.py --truoc-khi-gui` đạt trên manifest đã gộp.
 
-Chưa gửi duyệt. Trước khi gửi: trang quyền riêng tư ở `tsumind.com` phải sửa xong câu về vị trí (`XD-0112` ở repo `tsumind`).
+Trang Play ghi bản này phát hành lên kênh thử nội bộ lúc 15:04 ngày 26/12/2026, không phải do lệnh của agent; chủ dự án đã đồng ý việc phát hành. Chưa chọn danh sách người thử nên chưa ai cài được.
+
+Chưa gửi duyệt: 9 thay đổi đang chờ ở Tổng quan về việc xuất bản. Trang `tsumind.com/privacy/compass` đã chạy bản sửa câu về vị trí (`XD-0112`), khớp tờ An toàn dữ liệu.
