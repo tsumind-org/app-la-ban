@@ -1,6 +1,6 @@
 # Khởi động phiên - repo app "La bàn"
 
-Luật kỹ thuật ở `CLAUDE.md` (= `AGENTS.md`). Tệp này chỉ nói BƯỚC KHỞI ĐỘNG, CÁCH ĐỌC KẾ HOẠCH và LUẬT PHỐI HỢP.
+Luật kỹ thuật ở `AGENTS.md` (`CLAUDE.md` chỉ nhập tệp này). Tệp này chỉ nói BƯỚC KHỞI ĐỘNG, CÁCH ĐỌC KẾ HOẠCH và LUẬT PHỐI HỢP.
 
 ## 1. Vai
 
