@@ -1,10 +1,10 @@
-# CLAUDE.md - app "La bàn" (Smart Compass) · `compass.tsumind.com`
+# AGENTS.md - app "La bàn" (Smart Compass) · `compass.tsumind.com`
 
 Repo ĐỘC LẬP `~/projects/app-la-ban` (GitHub private, tên chốt ở N0). Không dùng chung mã, dữ liệu, bí mật, Worker, D1, Pages
 project hay cổng dev với các repo khác trên máy (`ubnd`, `ban-do-3d`, `ttpvhcc`, `wedding-sumy`, ...). ĐỪNG sửa tệp ngoài thư mục này.
 
-> Tệp này là NGỮ CẢNH TĨNH, nạp đầu mọi phiên. Đừng sửa giữa phiên. `AGENTS.md` là BẢN SAO cho công cụ agent khác - sửa tệp
-> này rồi chạy `./agents.sh sync-agents-md` (cổng phát hành kiểm tra hai tệp trùng nhau).
+> Tệp này là NGỮ CẢNH TĨNH, nạp đầu mọi phiên. Đừng sửa giữa phiên. Đây là NGUỒN DUY NHẤT: `CLAUDE.md` chỉ nhập
+> tệp này bằng dòng `@AGENTS.md`, không chép nội dung (ADR-0061; cổng `./agents.sh check-agents-md` kiểm).
 
 ## Sản phẩm (tóm tắt - chi tiết ở kế hoạch)
 - App la bàn Flutter cho Android + iOS, chỉ tiếng Việt, giao diện đen tuyền + tím của hệ TsuMIND (Q68, mặc định Tối; logo kim cyan / coral riêng), bộ icon riêng.
@@ -43,7 +43,7 @@ docs/adr/  docs/runbook/  docs/BAY_DA_GAP.md
 ## Chạy và kiểm
 - `./tools/kiem-tra/cong.sh nhanh` = lint + test CHỈ gói đã đổi (so với `main`: package Dart, workspace npm). Dùng giữa phase.
 - `./tools/kiem-tra/cong.sh day-du` = toàn bộ: analyze 0 warning · test · golden · tsc · vitest · build web · vệ sinh bản build
-  (không comment / console / sourcemap / LICENSE.txt) · gitleaks · đồng bộ AGENTS.md. Bắt buộc trước merge.
+  (không comment / console / sourcemap / LICENSE.txt) · gitleaks · CLAUDE.md nhập AGENTS.md. Bắt buộc trước merge.
 - Golden test chạy trên Linux (font cố định trong `design/fonts`), cập nhật bằng `--update-goldens` CHỈ khi đổi UI có chủ ý.
 - Máy không card đồ hoạ, WSL2 thường không có KVM -> giả lập Android chậm/không chạy: thử cảm biến trên ĐIỆN THOẠI THẬT
   (`adb` qua Wi-Fi), đừng kết luận FPS từ giả lập.

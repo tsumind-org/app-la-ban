@@ -6,7 +6,7 @@ Quy trình phase / agent: `AGENTS_KICKOFF.md`. Luật kỹ thuật: `CLAUDE.md`.
 - Nhánh `phase/<mã>` (hoặc `fix/<việc>`), PR base `main`, squash merge. Không xếp chồng PR.
 - Conventional Commits, tiêu đề <= 95 ký tự. Chỉ dùng gạch nối ASCII `-`.
 - Trước merge: `./tools/kiem-tra/cong.sh day-du` xanh.
-- Hook pre-commit (`git config core.hooksPath tools/hooks`): đồng bộ AGENTS.md, chặn tài liệu gốc, chặn em/en dash, quét bí mật.
+- Hook pre-commit (`git config core.hooksPath tools/hooks`): kiểm CLAUDE.md nhập AGENTS.md, chặn tài liệu gốc, chặn em/en dash, quét bí mật.
 
 ## Quy định comment (từ hướng dẫn che comment production)
 Dev được comment thoải mái để giải thích mã. Bản build web production tự động xoá 100% comment, console, debugger, sourcemap

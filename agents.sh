@@ -59,17 +59,17 @@ case "${1:-help}" in
     if [ -z "$ds" ]; then echo "✓ Không có tiến trình nặng - được chạy test / build."
     else echo "⏳ ĐANG CHẠY (xếp hàng, đừng chạy chồng):"; printf '%s\n' "$ds" | cut -c1-200 | sed 's/^/  /'; fi
     for c in 3030 3031 8797; do ss -ltn 2>/dev/null | grep -q ":$c " && echo "ℹ️  Cổng :$c đang mở." || true; done ;;
-  sync-agents-md)
-    cp CLAUDE.md AGENTS.md && echo "AGENTS.md = CLAUDE.md" ;;
   check-agents-md)
-    cmp -s CLAUDE.md AGENTS.md && echo "✓ AGENTS.md đồng bộ" || { echo "✗ AGENTS.md lệch CLAUDE.md - chạy ./agents.sh sync-agents-md" >&2; exit 1; } ;;
+    # Mã 3 = chỉ lưu ý AGENTS.md dài hơn 200 dòng, không phải lỗi.
+    rc=0; ra=$(bash .standards/scripts/check-claude-md.sh 2>&1) || rc=$?
+    case "$rc" in 0|3) echo "✓ $ra" ;; *) echo "✗ $ra" >&2; exit 1 ;; esac ;;
   *)
     cat <<'EOT'
 ./agents.sh brief | status | runners
 ./agents.sh lock "agent-X · tệp · việc"     |  unlock "<mẫu hẹp>"
 ./agents.sh log '<nội dung>'                 |  note '<cảnh báo>'   |  find '<từ khoá>'
 ./agents.sh handoff <từ> <đến> "<vùng>" "<việc>"  |  inbox <agent>  |  handoff-done <mã>
-./agents.sh sync-agents-md | check-agents-md
+./agents.sh check-agents-md
 EOT
     ;;
 esac
