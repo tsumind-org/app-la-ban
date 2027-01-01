@@ -23,7 +23,7 @@ quản lý kênh thử và người thử, trang cửa hàng, nội dung khai b�
 | Trang / modal | Tên trường (đúng chữ trên trang) | Giá trị | Nguồn (IDENTITY.md / tệp mã / URL) | Giới hạn | Ngày đối chiếu chính sách |
 | --- | --- | --- | --- | --- | --- |
 | Trang thông tin mặc định | Tên ứng dụng | `La bàn - TsuMIND Compass` | IDENTITY.md | 30 | 26/12/2026 |
-| Trang thông tin mặc định | Mô tả ngắn | `Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến - không quảng cáo` | IDENTITY.md | 80 | 26/12/2026 |
+| Trang thông tin mặc định | Mô tả ngắn | `Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến` | IDENTITY.md | 80 | 26/12/2026 |
 | Trang thông tin mặc định | Mô tả đầy đủ | khối `listing:vi` ở `docs/store/play-listing.md` | `node tools/build/kiem-listing.mjs` | 4000 | 26/12/2026 |
 | Trang thông tin mặc định | Biểu tượng ứng dụng | `design/store/play-icon-512.png` | `tools/build/thuong-hieu.mjs` | 512 x 512 | 26/12/2026 |
 | Trang thông tin mặc định | Hình ảnh nổi bật | `design/store/play-feature-1024x500.png` | `tools/build/thuong-hieu.mjs` | 1024 x 500 | 26/12/2026 |

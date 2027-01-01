@@ -50,7 +50,7 @@ class LbL10nVi extends LbL10n {
   String get themeDark => 'Tối';
 
   @override
-  String get settingsLicenses => 'Giấy phép mã nguồn mở';
+  String get settingsLicenses => 'Giấy phép phần mềm';
 
   @override
   String settingsVersion(String version) {
@@ -1036,7 +1036,7 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get noticeNetwork =>
-      'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi, không quảng cáo.';
+      'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi.';
 
   @override
   String get noticeRights =>

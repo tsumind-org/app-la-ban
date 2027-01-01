@@ -26,7 +26,7 @@ Không dùng từ ngữ xếp hạng / khuyến mãi ("số 1", "tốt nhất", 
 La bàn - TsuMIND Compass
 
 ### Mô tả ngắn
-Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến - không quảng cáo
+Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến
 
 ### Mô tả đầy đủ
 La bàn của TsuMIND chỉ hướng chính xác, mượt và hoạt động hoàn toàn ngoại tuyến - cho đi rừng, đi biển, đo hướng nhà và làm việc ngoài trời.
@@ -52,7 +52,7 @@ DỄ DÙNG CHO MỌI NGƯỜI
 
 RIÊNG TƯ VÀ AN TOÀN
 • Không cần tài khoản. Điểm mốc lưu trong cơ sở dữ liệu mã hoá trên máy, không đi theo bản sao lưu đám mây.
-• Không đọc IMEI, số sê-ri, địa chỉ MAC. Không bán dữ liệu, không quảng cáo.
+• Không đọc IMEI, số sê-ri, địa chỉ MAC. Không bán dữ liệu.
 • Điểm mốc và toạ độ chính xác không gửi về máy chủ. Mạng chỉ dùng để kiểm bản mới và tải bản đồ; khi mở bản đồ, máy chủ thấy vùng bạn xem.
 • Cài đặt > Quyền riêng tư: xuất dữ liệu ra JSON, xoá toàn bộ dữ liệu trên máy.
 

@@ -171,7 +171,7 @@ abstract class LbL10n {
   /// Mở danh sách giấy phép phần mềm / font
   ///
   /// In vi, this message translates to:
-  /// **'Giấy phép mã nguồn mở'**
+  /// **'Giấy phép phần mềm'**
   String get settingsLicenses;
 
   /// Dòng phiên bản ứng dụng
@@ -1707,7 +1707,7 @@ abstract class LbL10n {
   /// No description provided for @noticeNetwork.
   ///
   /// In vi, this message translates to:
-  /// **'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi, không quảng cáo.'**
+  /// **'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi.'**
   String get noticeNetwork;
 
   /// Thông báo dữ liệu: quyền của người dùng
