@@ -11,7 +11,7 @@
     "deploy": "wrangler deploy --env= --var BAN_BUILD:$(git rev-parse --short HEAD)"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261223.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "esbuild": "0.28.2",
     "miniflare": "5.20261217.1",
     "typescript": "~6.0.0",
