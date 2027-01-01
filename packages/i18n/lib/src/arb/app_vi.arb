@@ -52,7 +52,7 @@
   "@themeDark": {
     "description": "Giao diện tối"
   },
-  "settingsLicenses": "Giấy phép mã nguồn mở",
+  "settingsLicenses": "Giấy phép phần mềm",
   "@settingsLicenses": {
     "description": "Mở danh sách giấy phép phần mềm / font"
   },
@@ -1464,7 +1464,7 @@
   "@noticeSensors": {
     "description": "Thông báo dữ liệu: cảm biến, quyền"
   },
-  "noticeNetwork": "Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi, không quảng cáo.",
+  "noticeNetwork": "Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi.",
   "noticeRights": "Bạn có thể xem, xuất và xoá dữ liệu bất cứ lúc nào trong Cài đặt > Quyền riêng tư.",
   "@noticeRights": {
     "description": "Thông báo dữ liệu: quyền của người dùng"

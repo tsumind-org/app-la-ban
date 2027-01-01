@@ -47,8 +47,8 @@ void main() {
 
   testWidgets('mở trang giấy phép', (tester) async {
     await tester.pumpWidget(dung(oChup.first));
-    await tester.scrollUntilVisible(find.text('Giấy phép mã nguồn mở'), 100);
-    await tester.tap(find.text('Giấy phép mã nguồn mở'));
+    await tester.scrollUntilVisible(find.text('Giấy phép phần mềm'), 100);
+    await tester.tap(find.text('Giấy phép phần mềm'));
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
   });

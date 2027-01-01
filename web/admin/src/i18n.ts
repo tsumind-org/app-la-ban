@@ -72,7 +72,7 @@ const VI = {
   locAsn: 'ASN',
   locPhienBan: 'Phiên bản',
   locUngDung: 'Ứng dụng',
-  ungDung: { 'mien-phi': 'La bàn (miễn phí)', pro: 'La bàn Pro' } as Record<string, string>,
+  ungDung: { 'mien-phi': 'La bàn', pro: 'La bàn Pro' } as Record<string, string>,
   ungDungTq: 'Ứng dụng (30 ngày)',
   goiCu: 'La bàn (đăng ký trước M2)',
   locSuKien: 'Loại sự kiện (30 ngày)',
@@ -611,7 +611,7 @@ const VI = {
   qlTong: 'Tổng',
   qlDoanhThuChua: (lyDo: string) => `Chưa đọc được doanh thu từ Analytics Engine (${lyDo}).`,
   qlDoanhThuGhiChu: (thu: number) =>
-    `Tính theo giá niêm yết x số giao dịch (Analytics Engine, lấy mẫu): chưa trừ phí Google Play, thuế, dùng thử miễn phí; số liệu thật xem ở Play Console. Đã bỏ ${thu} giao dịch của tài khoản thử.`,
+    `Tính theo giá niêm yết x số giao dịch (Analytics Engine, lấy mẫu): chưa trừ phí Google Play, thuế, dùng thử; số liệu thật xem ở Play Console. Đã bỏ ${thu} giao dịch của tài khoản thử.`,
   qlSuKienKy: 'Sự kiện trong kỳ',
   qlLoaiSuKien: {
     'xac-minh': 'Xác minh',
@@ -759,7 +759,7 @@ const EN: Chuoi = {
   locAsn: 'ASN',
   locPhienBan: 'Version',
   locUngDung: 'App',
-  ungDung: { 'mien-phi': 'Compass (free)', pro: 'Compass Pro' } as Record<string, string>,
+  ungDung: { 'mien-phi': 'Compass', pro: 'Compass Pro' } as Record<string, string>,
   ungDungTq: 'Apps (30 days)',
   goiCu: 'Compass (registered before M2)',
   locSuKien: 'Event type (30 days)',
@@ -1286,7 +1286,7 @@ const EN: Chuoi = {
   qlTong: 'Total',
   qlDoanhThuChua: (lyDo: string) => `Could not read revenue from Analytics Engine (${lyDo}).`,
   qlDoanhThuGhiChu: (thu: number) =>
-    `List price x transaction count (Analytics Engine, sampled): before Google Play fees, tax and free trials; see Play Console for real figures. Excluded ${thu} test-account transactions.`,
+    `List price x transaction count (Analytics Engine, sampled): before Google Play fees, tax and trials; see Play Console for real figures. Excluded ${thu} test-account transactions.`,
   qlSuKienKy: 'Events in period',
   qlLoaiSuKien: {
     'xac-minh': 'Verified',

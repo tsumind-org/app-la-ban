@@ -131,7 +131,7 @@ const vi: NoiDung = {
   nav: { tinhNang: 'Tính năng', baoMat: 'Bảo mật', huongDan: 'Hướng dẫn', taiVe: 'Tải về', menu: 'Mở menu' },
   chan: { banQuyen: '© 2026 TsuMIND. Bảo lưu mọi quyền.', lienHe: 'Liên hệ', giayPhepFont: 'Phông Be Vietnam Pro (OFL)', trangThai: 'Trạng thái dịch vụ', giaoDien: 'Giao diện', sang: 'Sáng', toi: 'Tối', heThong: 'Hệ thống' },
   trang: {
-    chu: { tieuDe: 'La bàn - La bàn thông minh, chính xác, riêng tư', moTa: 'La bàn thông minh cho Android: bắc thực theo mô hình từ trường WMM, hiệu chuẩn hướng dẫn, toạ độ, độ cao, thước thuỷ - không quảng cáo, dữ liệu mã hoá trên máy.' },
+    chu: { tieuDe: 'La bàn - La bàn thông minh, chính xác, riêng tư', moTa: 'La bàn thông minh cho Android: bắc thực theo mô hình từ trường WMM, hiệu chuẩn hướng dẫn, toạ độ, độ cao, thước thuỷ, dữ liệu mã hoá trên máy.' },
     tai: { tieuDe: 'Tải La bàn cho Android - bản thử nghiệm', moTa: 'Tải tệp APK La bàn bản thử nghiệm cho Android, kèm mã SHA-256 để kiểm toàn vẹn và hướng dẫn cài đặt từng bước.' },
     huong: { tieuDe: 'Hướng dẫn sử dụng và hiệu chuẩn - La bàn', moTa: 'Cách hiệu chuẩn la bàn hình số 8, phân biệt bắc từ và bắc thực, tránh nhiễu từ và cấp quyền vị trí đúng cách.' },
     rieng: { tieuDe: 'Chính sách quyền riêng tư - La bàn', moTa: 'La bàn thu thập gì, vì sao, lưu bao lâu và quyền của bạn theo Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15) và Nghị định 356/2025/NĐ-CP.' },
@@ -151,7 +151,7 @@ const vi: NoiDung = {
     soLieu: [
       { so: '±0,5°', nhan: 'mục tiêu sai số sau hiệu chuẩn' },
       { so: '60 FPS', nhan: 'mặt la bàn mượt, tiết kiệm pin' },
-      { so: '0', nhan: 'quảng cáo - không bao giờ' },
+      { so: '0', nhan: 'tài khoản phải tạo' },
       { so: '4', nhan: 'hệ toạ độ: DD, DMS, UTM, MGRS' },
     ],
     tinhNangTieuDe: 'Mọi thứ bạn cần để định hướng',
@@ -178,7 +178,7 @@ const vi: NoiDung = {
     baoMatMoTa: 'Ứng dụng không cần tài khoản. Dữ liệu nằm trên máy của bạn và được bảo vệ bằng nhiều lớp.',
     baoMat: [
       { icon: 'khien', tieuDe: 'Mã hoá trên máy', noiDung: 'Điểm mốc lưu trong cơ sở dữ liệu SQLCipher, khoá bọc bằng Android Keystore, không đi theo bản sao lưu đám mây.' },
-      { icon: 'cai-dat', tieuDe: 'Không định danh phần cứng', noiDung: 'Không đọc IMEI, số sê-ri hay địa chỉ MAC. Không bán dữ liệu, không quảng cáo.' },
+      { icon: 'cai-dat', tieuDe: 'Không định danh phần cứng', noiDung: 'Không đọc IMEI, số sê-ri hay địa chỉ MAC. Không bán dữ liệu.' },
       { icon: 'mat-la-ban-3d', tieuDe: 'Chống bản giả', noiDung: 'Ứng dụng tự kiểm chữ ký của chính nó ngay trên máy; bản bị đóng gói lại sẽ không chạy và dẫn về trang tải chính thức.' },
       { icon: 'chia-se-qr', tieuDe: 'Cập nhật an toàn', noiDung: 'Sao lưu trước mỗi lần nâng cấp dữ liệu, tự khôi phục khi lỗi, chế độ an toàn khi ứng dụng gặp sự cố.' },
     ],
@@ -191,7 +191,6 @@ const vi: NoiDung = {
     trangThaiLoTrinh: { xong: 'Hoàn thành', dang: 'Đang làm', sau: 'Kế hoạch' },
     hoiDapTieuDe: 'Câu hỏi thường gặp',
     hoiDap: [
-      { tieuDe: 'Ứng dụng có miễn phí không?', noiDung: 'Có. La bàn miễn phí và không bao giờ có quảng cáo. Không có gói trả tiền.' },
       { tieuDe: 'Vì sao chưa có trên Google Play?', noiDung: 'Ứng dụng đang ở giai đoạn thử nghiệm. Bạn có thể tải APK trực tiếp từ trang này; các bản sau 0.1.0-beta.17 được máy coi là ứng dụng mới, cài cạnh bản cũ. Để chuyển điểm mốc: xuất tệp GPX ở bản cũ, nhập tệp đó ở bản mới, kiểm đủ điểm rồi mới gỡ bản cũ.' },
       { tieuDe: 'Cài APK ngoài Google Play có an toàn không?', noiDung: 'Chỉ tải từ compass.tsumind.com. Mỗi bản có mã SHA-256 và chữ ký số cố định để bạn tự kiểm.' },
       { tieuDe: 'Ứng dụng có cần mạng không?', noiDung: 'Không. La bàn, bắc thực và toạ độ hoạt động ngoại tuyến. Mạng chỉ dùng để tải bản đồ và kiểm bản mới.' },
@@ -263,9 +262,9 @@ const vi: NoiDung = {
     muc: [
       { tieuDe: '1. Dữ liệu trên máy của bạn', noiDung: 'Điểm mốc được lưu trong cơ sở dữ liệu mã hoá trên máy, khoá bảo vệ bởi Android Keystore. Cài đặt và vị trí gần nhất nằm trong vùng riêng của ứng dụng. Dữ liệu này không gửi về máy chủ và không nằm trong bản sao lưu đám mây.' },
       { tieuDe: '2. Vị trí', noiDung: 'Toạ độ chính xác chỉ xử lý trên máy để tính bắc thực, toạ độ và dẫn đường; chỉ rời khỏi máy khi bạn chủ động chia sẻ một điểm mốc. Khi bạn mở bản đồ, ứng dụng tải các ô bản đồ quanh vùng đang xem, có thể là nơi bạn đang đứng, nên máy chủ bản đồ biết vị trí gần đúng của vùng đó (ô nhỏ nhất khoảng 5 km²). Không mở bản đồ thì không có yêu cầu này.' },
-      { tieuDe: '3. Dữ liệu bảo mật kỹ thuật', noiDung: 'Các bản phát hành sau 0.1.0-beta.17 không gửi dữ liệu bảo mật kỹ thuật hay báo cáo sự cố. Ứng dụng chỉ dùng mạng để kiểm bản mới tại tsumind.com và tải ô bản đồ của vùng bạn xem từ máy chủ của chúng tôi; máy chủ bản đồ thấy địa chỉ IP, vùng bản đồ được yêu cầu và thông tin kỹ thuật mà thư viện bản đồ gửi kèm (như phiên bản thư viện, hệ điều hành), không nhận toạ độ chính xác hay điểm mốc của bạn, và chúng tôi không lưu nhật ký các yêu cầu này. Cloudflare, nhà cung cấp hạ tầng, chuyển các yêu cầu đó và có thể giữ dữ liệu vận hành, sự kiện bảo mật (gồm địa chỉ IP và ô bản đồ) theo thời hạn của họ. Khi có lỗi, bạn tự xuất tệp báo lỗi và tự gửi nếu muốn. Riêng các bản từ 0.1.0-beta.5 đến 0.1.0-beta.17 có gửi: mã cài đặt ngẫu nhiên (không phải định danh phần cứng), loại máy, phiên bản Android và ứng dụng, ngôn ngữ của máy, kết quả xác thực thiết bị của Google, địa chỉ IP; từ 0.1.0-beta.7 thêm tín hiệu môi trường (ví dụ máy đã root, trình gỡ lỗi, công cụ can thiệp, nguồn cài đặt). Từ 0.1.0-beta.10, ứng dụng chỉ gửi khi bạn bấm "Đồng ý và bắt đầu", và chỉ gửi báo cáo sự cố nếu bạn bật riêng; các bản từ 0.1.0-beta.5 đến 0.1.0-beta.9 chưa có bước hỏi này. Ứng dụng miễn phí, không bán gì và không có giao dịch mua.' },
+      { tieuDe: '3. Dữ liệu bảo mật kỹ thuật', noiDung: 'Các bản phát hành sau 0.1.0-beta.17 không gửi dữ liệu bảo mật kỹ thuật hay báo cáo sự cố. Ứng dụng chỉ dùng mạng để kiểm bản mới tại tsumind.com và tải ô bản đồ của vùng bạn xem từ máy chủ của chúng tôi; máy chủ bản đồ thấy địa chỉ IP, vùng bản đồ được yêu cầu và thông tin kỹ thuật mà thư viện bản đồ gửi kèm (như phiên bản thư viện, hệ điều hành), không nhận toạ độ chính xác hay điểm mốc của bạn, và chúng tôi không lưu nhật ký các yêu cầu này. Cloudflare, nhà cung cấp hạ tầng, chuyển các yêu cầu đó và có thể giữ dữ liệu vận hành, sự kiện bảo mật (gồm địa chỉ IP và ô bản đồ) theo thời hạn của họ. Khi có lỗi, bạn tự xuất tệp báo lỗi và tự gửi nếu muốn. Riêng các bản từ 0.1.0-beta.5 đến 0.1.0-beta.17 có gửi: mã cài đặt ngẫu nhiên (không phải định danh phần cứng), loại máy, phiên bản Android và ứng dụng, ngôn ngữ của máy, kết quả xác thực thiết bị của Google, địa chỉ IP; từ 0.1.0-beta.7 thêm tín hiệu môi trường (ví dụ máy đã root, trình gỡ lỗi, công cụ can thiệp, nguồn cài đặt). Từ 0.1.0-beta.10, ứng dụng chỉ gửi khi bạn bấm "Đồng ý và bắt đầu", và chỉ gửi báo cáo sự cố nếu bạn bật riêng; các bản từ 0.1.0-beta.5 đến 0.1.0-beta.9 chưa có bước hỏi này. Ứng dụng không bán gì và không có giao dịch mua.' },
       { tieuDe: '4. Thời hạn lưu', noiDung: 'Dữ liệu các bản cũ đã gửi: sự kiện bảo mật chi tiết lưu 180 ngày; địa chỉ IP chi tiết được rút gọn sau 90 ngày nếu không liên quan vi phạm; báo cáo sự cố lưu 90 ngày. Nhật ký kiểm toán lưu 24 tháng.' },
-      { tieuDe: '5. Không bán, không quảng cáo theo dõi', noiDung: 'Chúng tôi không bán dữ liệu và không dùng dữ liệu để quảng cáo theo dõi. Nhà cung cấp hạ tầng: Cloudflare (máy chủ, lưu trữ, xác minh chống bot Turnstile ở biểu mẫu khiếu nại). Các bản sau 0.1.0-beta.17 không còn thư viện bảo mật của bên thứ ba. Ở các bản cũ nêu tại mục 3, Google xác thực thiết bị (từ 0.1.0-beta.5) và thư viện freeRASP (từ 0.1.0-beta.7) của Talsec (Cộng hoà Séc) gửi về Talsec thông tin kỹ thuật về môi trường (loại máy, phiên bản hệ điều hành và ứng dụng, tên gói, kết quả kiểm tra bảo mật); không gồm vị trí, điểm mốc hay nội dung của bạn.' },
+      { tieuDe: '5. Không bán dữ liệu', noiDung: 'Chúng tôi không bán dữ liệu và không dùng dữ liệu để quảng cáo theo dõi. Nhà cung cấp hạ tầng: Cloudflare (máy chủ, lưu trữ, xác minh chống bot Turnstile ở biểu mẫu khiếu nại). Các bản sau 0.1.0-beta.17 không còn thư viện bảo mật của bên thứ ba. Ở các bản cũ nêu tại mục 3, Google xác thực thiết bị (từ 0.1.0-beta.5) và thư viện freeRASP (từ 0.1.0-beta.7) của Talsec (Cộng hoà Séc) gửi về Talsec thông tin kỹ thuật về môi trường (loại máy, phiên bản hệ điều hành và ứng dụng, tên gói, kết quả kiểm tra bảo mật); không gồm vị trí, điểm mốc hay nội dung của bạn.' },
       { tieuDe: '6. Quyền của bạn', noiDung: 'Bạn có quyền được biết, truy cập, chỉnh sửa, xoá, hạn chế xử lý, rút lại đồng ý và khiếu nại. Trong ứng dụng, mục Cài đặt > Quyền riêng tư cho phép xuất dữ liệu của bạn ra tệp JSON và xoá toàn bộ dữ liệu trên máy; xoá ứng dụng cũng xoá toàn bộ dữ liệu trên máy. Dữ liệu bảo mật mà bản cũ đã gửi được xoá theo yêu cầu gửi tới privacy@tsumind.com (kèm mã thiết bị hiển thị ở màn Quyền riêng tư của bản cũ, nên chép mã này trước khi cập nhật) - chúng tôi phản hồi trong 72 giờ làm việc.' },
       { tieuDe: '7. Website', noiDung: 'compass.tsumind.com là trang tĩnh: không cookie theo dõi, không công cụ phân tích bên thứ ba. Cloudflare có thể ghi nhật ký kỹ thuật (IP, thời điểm) để chống tấn công. Trang có lớp chống sao chép nội dung; khi phát hiện công cụ nhà phát triển, trang gửi một tín hiệu bảo mật gồm địa chỉ IP, đường dẫn trang và thời điểm, lưu như sự kiện bảo mật ở mục 4. Biểu mẫu khiếu nại nhận mã REF, mô tả, email (nếu bạn điền) và địa chỉ IP người gửi để xử lý và chống lạm dụng; email và IP được xoá 90 ngày sau khi khiếu nại có kết quả.' },
       { tieuDe: '8. Trẻ em', noiDung: 'Ứng dụng dành cho người từ 13 tuổi trở lên.' },
@@ -280,7 +279,7 @@ const vi: NoiDung = {
       { tieuDe: '2. Không thay thế thiết bị chuyên dụng', noiDung: 'La bàn điện thoại có thể sai do nhiễu từ hoặc cảm biến. Không dùng làm công cụ định hướng duy nhất trong tình huống nguy hiểm đến tính mạng, hàng hải hay hàng không.' },
       { tieuDe: '3. Sử dụng hợp lệ', noiDung: 'Không dịch ngược, sửa đổi, đóng gói lại, phân phối lại ứng dụng, hoặc can thiệp vào máy chủ và cơ chế bảo mật.' },
       { tieuDe: '4. Hạn chế và khiếu nại', noiDung: 'Thiết bị vi phạm có thể bị hạn chế tính năng trực tuyến trong thời hạn nhất định. Bạn có thể khiếu nại kèm mã tham chiếu REF.' },
-      { tieuDe: '5. Sở hữu trí tuệ', noiDung: 'Tên, logo và mã nguồn La bàn thuộc TsuMIND. Phần mềm nguồn mở bên thứ ba tuân theo giấy phép riêng, liệt kê trong màn Giấy phép của ứng dụng.' },
+      { tieuDe: '5. Sở hữu trí tuệ', noiDung: 'Tên, logo và mã nguồn La bàn thuộc TsuMIND. Phần mềm bên thứ ba tuân theo giấy phép riêng, liệt kê trong màn Giấy phép của ứng dụng.' },
       { tieuDe: '6. Giới hạn trách nhiệm', noiDung: 'Trong phạm vi pháp luật cho phép, TsuMIND không chịu trách nhiệm cho thiệt hại gián tiếp phát sinh từ việc sử dụng ứng dụng.' },
       { tieuDe: '7. Luật áp dụng', noiDung: 'Điều khoản điều chỉnh bởi pháp luật Việt Nam. Liên hệ: contact@tsumind.com.' },
     ],

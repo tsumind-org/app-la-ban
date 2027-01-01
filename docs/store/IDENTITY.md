@@ -6,7 +6,7 @@ Một nguồn cho mọi biểu mẫu cửa hàng (`STORE_SUBMISSION.md` mục 1.
 | --- | --- | --- |
 | Tên hiển thị | `La bàn - TsuMIND Compass` | `docs/store/play-listing.md` khối `listing:vi` |
 | Tên dưới biểu tượng | `La bàn` | `app/android/app/build.gradle.kts` |
-| Mô tả ngắn | `Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến - không quảng cáo` | `docs/store/play-listing.md` |
+| Mô tả ngắn | `Bắc thực chính xác, điểm mốc, bản đồ ngoại tuyến` | `docs/store/play-listing.md` |
 | Android `applicationId` | `com.tsumind.laban` | `app/android/app/build.gradle.kts`; ADR-0005 |
 | Mã gói cũ | xem ADR-0005 (mục app riêng trên Play, không sửa, không gỡ) | ADR-0005 |
 | Nhà phát triển | `TsuMIND` | `docs/store/play-listing.md` |
@@ -18,5 +18,5 @@ Một nguồn cho mọi biểu mẫu cửa hàng (`STORE_SUBMISSION.md` mục 1.
 | Xếp hạng nội dung | mọi câu trả lời "Không", dự kiến 3+ | `docs/store/google-play.md` mục 4 |
 | Đối tượng | 13-15, 16-17, 18 trở lên | `docs/store/google-play.md` mục 4 |
 | Dữ liệu người dùng | theo `docs/store/data-safety.md` | mã app và `network-egress.json` |
-| Thanh toán | Miễn phí, không bán gì, không quảng cáo | ADR-0003, Q69 |
+| Thanh toán | Không bán gì | ADR-0003, Q69 |
 | Ngôn ngữ | `Tiếng Việt - vi` | ADR-0021 của bộ quy ước |
