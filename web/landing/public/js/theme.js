@@ -4,7 +4,7 @@
   var KHOA_CU = 'tsudev-theme';
   var LUA_CHON = ['light', 'dark', 'system'];
   var MAC_DINH = 'dark';
-  var NEN = { light: '#fafafa', dark: '#0a0a0a' };
+  var NEN = { light: '#eef1f5', dark: '#0a0a0a' };
   var goc = document.documentElement;
   var heThong = null;
   try { heThong = matchMedia('(prefers-color-scheme: dark)'); } catch { heThong = null; }

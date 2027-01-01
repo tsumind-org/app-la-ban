@@ -281,7 +281,7 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get locIntro =>
-      'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Vị trí chỉ dùng trên máy, không gửi đi.';
+      'Bật vị trí để dùng bắc thực, toạ độ, độ cao và giờ mặt trời mọc / lặn. Toạ độ chính xác chỉ xử lý trên máy; khi mở bản đồ, máy chủ thấy vùng bạn xem.';
 
   @override
   String get locAllow => 'Cho phép vị trí';
@@ -1032,11 +1032,11 @@ class LbL10nVi extends LbL10n {
 
   @override
   String get noticeSensors =>
-      'Vị trí, camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.';
+      'Toạ độ chính xác, hình camera và cảm biến chỉ xử lý trên máy. Quyền chỉ được hỏi khi bạn dùng tính năng cần đến.';
 
   @override
   String get noticeNetwork =>
-      'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ ở vùng bạn xem. Không có tài khoản, không theo dõi, không quảng cáo.';
+      'Ứng dụng chỉ dùng mạng để kiểm bản mới và tải ô bản đồ; máy chủ bản đồ thấy vùng bạn xem, có thể là nơi bạn đang đứng. Không có tài khoản, không theo dõi, không quảng cáo.';
 
   @override
   String get noticeRights =>

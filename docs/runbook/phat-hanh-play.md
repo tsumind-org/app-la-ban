@@ -9,7 +9,7 @@ Tài khoản nhà phát triển Play cá nhân "TsuDev" đã duyệt 04/11/2026;
 
 ```bash
 ./tools/build/build-aab.sh          # AAB prod ký khoá upload + kiểm quyền + đo download size -> build/phat-hanh/<pb>/
-./tools/build/anh-store.sh          # 6 ảnh x {light, dark} x {vi, en} 1080x1920 -> design/store/play/
+./tools/build/anh-store.sh          # 6 ảnh x {light, dark} (vi) 1080x1920 -> design/store/play/vi/
 node tools/build/thuong-hieu.mjs    # icon 512 + ảnh nổi bật 1024x500 -> design/store/
 node tools/build/kiem-listing.mjs   # độ dài tên / mô tả ngắn / mô tả đầy đủ của docs/store/play-listing.md
 ```

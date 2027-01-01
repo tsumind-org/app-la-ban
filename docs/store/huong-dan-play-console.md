@@ -12,6 +12,7 @@ Thứ tự làm đề xuất: Phần A (9 mục còn lại) -> Phần B (thử n
 -> Phần D (đăng ký + phát hành công khai).
 
 > **Đọc trước:**
+> - Giá trị từng trường: `docs/store/google-play.md`. Tệp này chỉ còn là hướng dẫn thao tác; khác nhau thì theo `google-play.md`.
 > - Mã gói mới là `com.tsumind.laban` (ADR-0005): **tạo mục app mới**, không dùng lại mục `com.tsudev.laban`. Google sinh ba khoá ký mới: làm theo
 >   mục B2 trước khi dựng gói thật.
 > - App không còn chặn chế độ Nhà phát triển và không còn giám sát thiết bị, nên máy duyệt của Google vào app bình thường, không cần bước tắt chặn.
@@ -25,8 +26,8 @@ Thứ tự làm đề xuất: Phần A (9 mục còn lại) -> Phần B (thử n
 Vào: menu trái **Trang tổng quan** -> khối "Hoàn tất bước thiết lập ứng dụng" -> bấm từng dòng. Mỗi trang xong bấm **Lưu**
 (góc dưới phải), rồi mũi tên "<- Trang tổng quan" để quay lại. Dòng xong sẽ bị gạch ngang.
 
-### A1. Chính sách quyền riêng tư - ĐÃ XONG
-Kiểm lại URL đã nhập là `https://compass.tsumind.com/quyen-rieng-tu` (đo 04/11: trả 200).
+### A1. Chính sách quyền riêng tư
+Nhập `https://tsumind.com/privacy/compass` (`IDENTITY.md`). Trang phải trả 200 trước khi lưu.
 
 ### A2. Thông tin đăng nhập (trước là "Quyền truy cập vào ứng dụng") - ĐÃ XONG, giữ nguyên
 - "Có phần nào trong ứng dụng của bạn bị hạn chế không?" -> **Không** (đúng: không tài khoản, không đăng nhập).
@@ -71,9 +72,10 @@ Chỉ mở được sau A3.
 
 Áp dụng khi bản đầu tiên sau `0.1.0-beta.17` thay bản cũ ở MỌI kênh (Play xét theo mọi bản còn hoạt động).
 
-1. "Ứng dụng có thu thập hoặc chia sẻ bất kỳ loại dữ liệu người dùng bắt buộc nào không?" -> **Không**.
+1. "Ứng dụng có thu thập hoặc chia sẻ bất kỳ loại dữ liệu người dùng bắt buộc nào không?" -> **Có**. Mã hoá khi truyền -> **Có**. Yêu cầu xoá -> **Không**.
+   Loại dữ liệu: chỉ **Vị trí gần đúng** - thu thập, không phải xử lý tạm thời, không bắt buộc, "Chức năng của ứng dụng", không chia sẻ (`google-play.md` mục 3).
 2. Phương thức tạo tài khoản -> **Ứng dụng của tôi không cho phép người dùng tạo tài khoản**; câu phụ -> **Không**.
-3. Xem trước phải ghi không thu thập, không chia sẻ dữ liệu -> **Lưu**.
+3. Xem trước phải ghi không chia sẻ dữ liệu với bên thứ ba -> **Lưu**.
 
 ### A7. Ứng dụng của chính phủ (ảnh 07)
 Chọn **Không** -> **Lưu**.
@@ -91,8 +93,7 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
 1. Khối **Danh mục ứng dụng** -> **Chỉnh sửa**:
    - Ứng dụng hay trò chơi: **Ứng dụng** (đã có).
    - Loại / danh mục: **Công cụ** (Tools) - khớp `play-listing.md`.
-   - Thẻ -> **Quản lý thẻ**: chọn tối đa 5 thẻ gần nhất trong danh sách Google đưa (ưu tiên: La bàn / Compass,
-     Điều hướng / Navigation, Ngoài trời / Outdoor, Bản đồ / Maps, Đi bộ đường dài / Hiking) -> **Áp dụng** -> **Lưu**.
+   - Thẻ -> **Quản lý thẻ**: **Bản đồ và chỉ đường**, **Công cụ**, **Đo lường** -> **Áp dụng** -> **Lưu**.
 2. Khối **Thông tin liên hệ** -> **Chỉnh sửa**:
    - Địa chỉ email: `contact@tsumind.com` (bắt buộc, hiển thị công khai - phải nhận được thư).
    - Số điện thoại: để trống (không bắt buộc, tránh lộ số cá nhân).
@@ -110,9 +111,9 @@ Menu **Tăng số lượng người dùng > Sự hiện diện trên Cửa hàng
 3. **Thành phần đồ hoạ**:
    - Biểu tượng ứng dụng 512 x 512: `design/store/play-icon-512.png`.
    - Hình ảnh nổi bật 1024 x 500: `design/store/play-feature-1024x500.png`.
-   - Ảnh chụp màn hình điện thoại: `design/store/play/vi/light-1.png` ... `light-6.png` (đúng thứ tự tên tệp).
+   - Ảnh chụp màn hình điện thoại: `design/store/play/vi/light-1-la-ban.png` ... `light-6-rieng-tu.png` (đúng thứ tự số).
    - Máy tính bảng 7 / 10 inch, Chromebook, video YouTube: để trống (không bắt buộc).
-   - Ảnh từ WSL: mở `\\wsl.localhost\Ubuntu\home\devtsuitstmy\projects\app-la-ban\design\store` trong hộp chọn tệp Windows.
+   - Ảnh từ WSL: trong hộp chọn tệp Windows, mở thư mục `design\store` của repo qua `\\wsl.localhost\`.
 4. **Bản dịch**: không thêm. Nếu còn bản **en-US** thì **Quản lý bản dịch** -> xoá (chỉ tiếng Việt).
 5. **Lưu** (hoặc **Lưu dưới dạng bản nháp** nếu chưa đủ ảnh). Bước 2 "Bài đánh giá" bỏ qua.
 
@@ -141,6 +142,8 @@ Menu **Kiểm thử và phát hành > Kiểm thử > Thử nghiệm nội bộ**
    `https://play.google.com/apps/internaltest/...`) - mở trên M32 sau B3.
 
 ### B2. Khoá ký ứng dụng của mục app mới (ADR-0005)
+> Đã xong 26/12/2026: Google sinh ba khoá ngay lúc tạo app, đã khai ở `flavor.dart` và `assetlinks.json`. Bỏ qua gói `--goi-dau`; các bước dưới chỉ để tham khảo.
+
 Google sinh khoá ký riêng cho `com.tsumind.laban` sau khi nhận gói đầu tiên, khác khoá của mục app cũ. App tự kiểm chữ ký nên phải biết khoá này trước
 khi tới tay người thử. Làm đúng thứ tự:
 1. Agent dựng gói đầu trên máy có khoá upload: `./tools/build/build-aab.sh --goi-dau` (tệp có đuôi `_CHI-DE-LAY-KHOA`).
@@ -157,7 +160,7 @@ Bản APK tải trực tiếp và bản Play không cập nhật đè lên nhau 
 ### B2b. Trang "Được bảo vệ bằng Play" (biểu tượng khiên, URL `.../app/<id>/protect-with-play`)
 | Khối | Trạng thái 04/11 | Làm gì |
 |---|---|---|
-| Tự động bảo vệ (1/1) | Đang bật | **Giữ bật.** Play chèn kiểm tra nguồn cài vào bản phân phối qua Play; không ảnh hưởng APK tải trực tiếp. |
+| Tự động bảo vệ (1/1) | Mặc định bật | **Tắt.** App còn phát APK ngoài Play; chủ dự án chốt 26/12/2026 (phiếu BG-0037). |
 | API Tính toàn vẹn của Play | Không dùng | Bỏ qua: app không còn kiểm thiết bị (ADR-0004). |
 | Dịch vụ bảo vệ của Cửa hàng Play (6/7) | Gần đủ | Mục còn thiếu thường là "Gói giải mã mã nguồn bị làm rối / ký hiệu gỡ lỗi" - không bắt buộc (cảnh báo vàng). |
 
@@ -235,7 +238,7 @@ Google trả lời trong ~7 ngày. Bị từ chối -> kéo dài thử kín thê
 
 1. **Trang tổng quan**: "Hoàn tất bước thiết lập ứng dụng" đủ 11/11 (Phần A).
 2. **Tổng quan về việc xuất bản**: không còn lỗi đỏ; cảnh báo vàng đọc hết.
-3. **Chính sách quyền riêng tư** mở được: `https://compass.tsumind.com/privacy/`.
+3. **Chính sách quyền riêng tư** mở được: `https://tsumind.com/privacy/compass`.
 4. **Bản AAB** là bản mới nhất agent dựng (versionCode cao hơn mọi bản đã tải), đã có vân tay khoá ký của mục app mới.
 5. **An toàn dữ liệu (A6)** và **Quảng cáo (A3)** khớp bản AAB: không quảng cáo, không mua trong ứng dụng, theo `docs/store/data-safety.md`.
 6. **Thông tin đăng nhập (A2)**: không cần đăng nhập.

@@ -19,10 +19,17 @@ enum Flavor {
   /// tiếp mang [chungChiUpload]. Công khai.
   ///
   /// App mới trên Play có BA khoá: máy Android 17 trở lên kiểm hai khoá, máy
-  /// đời cũ kiểm khoá thứ ba. Thiếu một khoá là khoá app của người dùng. Rỗng
-  /// tới khi có mục app mới trên Play; `build-aab.sh` dừng khi chưa đủ hoặc
-  /// lệch `assetlinks.json`.
-  static const List<String> chungChiPlay = [];
+  /// đời cũ kiểm khoá thứ ba. Thiếu một khoá là khoá app của người dùng;
+  /// `build-aab.sh` dừng khi chưa đủ hoặc lệch `assetlinks.json`. Lấy từ trang
+  /// "Ký ứng dụng" của Play Console ngày 26/12/2026.
+  static const List<String> chungChiPlay = [
+    // Máy Android 17 trở lên, khoá cổ điển.
+    'a969d0094d3301d720da260057cdc0f7c59f1df4f150d365fbf4ba3a9d0e9f8d',
+    // Máy Android 17 trở lên, khoá hậu lượng tử.
+    'b7240b7a68a8b63285eae2327b03cbe514ad2da09588e41c05e84c31ec62e4d5',
+    // Máy Android 16 trở xuống.
+    '41f222f789f4f58026cd3a6b826003b2a2c272292a491bd8f2c5b67da34c729b',
+  ];
 
   /// Mọi chứng chỉ ký hợp lệ của bản release (APK trực tiếp + Play).
   static const List<String> chungChiHopLe = [chungChiUpload, ...chungChiPlay];

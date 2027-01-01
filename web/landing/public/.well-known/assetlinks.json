@@ -7,7 +7,10 @@
       "namespace": "android_app",
       "package_name": "com.tsumind.laban",
       "sha256_cert_fingerprints": [
-        "CF:09:E7:24:3B:CA:9A:B5:D2:9D:C7:88:BB:D3:1B:A7:1E:FA:EB:AB:7D:69:58:3D:98:BB:FC:51:84:A7:F6:BD"
+        "CF:09:E7:24:3B:CA:9A:B5:D2:9D:C7:88:BB:D3:1B:A7:1E:FA:EB:AB:7D:69:58:3D:98:BB:FC:51:84:A7:F6:BD",
+        "A9:69:D0:09:4D:33:01:D7:20:DA:26:00:57:CD:C0:F7:C5:9F:1D:F4:F1:50:D3:65:FB:F4:BA:3A:9D:0E:9F:8D",
+        "B7:24:0B:7A:68:A8:B6:32:85:EA:E2:32:7B:03:CB:E5:14:AD:2D:A0:95:88:E4:1C:05:E8:4C:31:EC:62:E4:D5",
+        "41:F2:22:F7:89:F4:F5:80:26:CD:3A:6B:82:60:03:B2:A2:C2:72:29:2A:49:1B:D8:F2:C5:B6:7D:A3:4C:72:9B"
       ]
     }
   },

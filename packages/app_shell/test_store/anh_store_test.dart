@@ -1,6 +1,6 @@
 // Ảnh chụp màn hình cho Google Play (R2): sinh lại bằng
 // `./tools/build/anh-store.sh` (= flutter test test_store --update-goldens).
-// Nằm ngoài test/ nên cổng không chạy; ảnh ra design/store/play/<vi|en>/.
+// Nằm ngoài test/ nên cổng không chạy; ảnh ra design/store/play/vi/.
 import 'dart:io';
 
 import 'package:app_shell/src/app.dart';
@@ -92,6 +92,16 @@ Widget _app() => ProviderScope(
     _viTri,
     // Như noiDiem của app: tab Điểm đọc vị trí qua location_feature.
     viTriDiemProvider.overrideWith(viTriChoDiem),
+    // Đủ các mục như app thật; hành động không chạy trong lúc chụp.
+    hanhDongRiengTuProvider.overrideWithValue(
+      HanhDongRiengTu(
+        demDiem: () async => _diem().length,
+        xuatDuLieu: () async => true,
+        xuatBaoLoi: () async => true,
+        xoaToanBo: () async {},
+        moCaiDatHeThong: () async {},
+      ),
+    ),
   ],
   child: const LaBanApp(cauHinh: _cauHinh),
 );
