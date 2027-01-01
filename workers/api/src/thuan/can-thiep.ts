@@ -145,7 +145,7 @@ export const SchemaLocThucThi = z.strictObject({
 });
 export type LocThucThi = z.infer<typeof SchemaLocThucThi>;
 
-export function docLocThucThi(q: Record<string, string>): LocThucThi {
+export function docLocThucThi(q: Record<string, string | undefined>): LocThucThi {
   const kq = SchemaLocThucThi.safeParse(q);
   if (!kq.success) throw new LoiApi(400, 'loc-loi', kq.error.issues.map((i) => i.path.join('.')));
   return kq.data;

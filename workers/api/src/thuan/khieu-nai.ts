@@ -74,7 +74,7 @@ export const SchemaLocKhieuNai = z.strictObject({
 });
 export type LocKhieuNai = z.infer<typeof SchemaLocKhieuNai>;
 
-export function docLocKhieuNai(q: Record<string, string>): LocKhieuNai {
+export function docLocKhieuNai(q: Record<string, string | undefined>): LocKhieuNai {
   const kq = SchemaLocKhieuNai.safeParse(q);
   if (!kq.success) throw new LoiApi(400, 'loc-loi', kq.error.issues.map((i) => i.path.join('.')));
   return kq.data;
@@ -100,7 +100,7 @@ export const SchemaLocAudit = z.strictObject({
 });
 export type LocAudit = z.infer<typeof SchemaLocAudit>;
 
-export function docLocAudit(q: Record<string, string>): LocAudit {
+export function docLocAudit(q: Record<string, string | undefined>): LocAudit {
   const kq = SchemaLocAudit.safeParse(q);
   if (!kq.success) throw new LoiApi(400, 'loc-loi', kq.error.issues.map((i) => i.path.join('.')));
   return kq.data;

@@ -26,7 +26,7 @@ export function kiemKhoang(tu: number, den: number, bayGio: number): Khoang | nu
 }
 
 /** Query `?tu=&den=` (ms) của trang tổng hợp; thiếu -> 7 ngày gần nhất. */
-export function docKhoang(q: Record<string, string>, bayGio: number): Khoang | null {
+export function docKhoang(q: Record<string, string | undefined>, bayGio: number): Khoang | null {
   const so = (s: string | undefined) => (s && /^\d{1,15}$/.test(s) ? Number(s) : null);
   const den = so(q.den) ?? bayGio;
   const tu = so(q.tu) ?? den - 7 * 86_400_000;
