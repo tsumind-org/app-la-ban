@@ -44,7 +44,7 @@ const SchemaLoc = z.strictObject({
 
 export type LocQl = { traCuu: TraCuu[] | null; trangThai?: string; nguon?: string; sanPham?: string; thu?: 0 | 1; cursor: Cursor | null; gioiHan: number };
 
-export function docLocQl(query: Record<string, string>): LocQl {
+export function docLocQl(query: Record<string, string | undefined>): LocQl {
   const kq = SchemaLoc.safeParse(query);
   if (!kq.success) throw new LoiApi(400, 'loc-loi');
   const l = kq.data;

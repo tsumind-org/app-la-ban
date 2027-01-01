@@ -47,7 +47,7 @@ export const SchemaLocCanhBao = z.strictObject({
 });
 export type LocCanhBao = z.infer<typeof SchemaLocCanhBao>;
 
-export function docLocCanhBao(q: Record<string, string>): LocCanhBao {
+export function docLocCanhBao(q: Record<string, string | undefined>): LocCanhBao {
   const kq = SchemaLocCanhBao.safeParse(q);
   if (!kq.success) throw new LoiApi(400, 'loc-loi', kq.error.issues.map((i) => i.path.join('.')));
   const n = kq.data.nguoi;

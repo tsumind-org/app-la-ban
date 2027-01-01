@@ -142,7 +142,7 @@ export type LocThietBi = z.infer<typeof SchemaLocThietBi>;
 export const SU_KIEN_CUA_SO_MS = 30 * 24 * 60 * 60_000;
 
 /** Query string -> bộ lọc đã kiểm; khoá lạ / giá trị sai -> 400 `loc-loi`. */
-export function docLocThietBi(q: Record<string, string>): LocThietBi {
+export function docLocThietBi(q: Record<string, string | undefined>): LocThietBi {
   const kq = SchemaLocThietBi.safeParse(q);
   if (!kq.success) throw new LoiApi(400, 'loc-loi', kq.error.issues.map((i) => i.path.join('.')));
   const ip = kq.data.ip;
