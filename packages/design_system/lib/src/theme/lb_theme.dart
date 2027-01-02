@@ -98,6 +98,11 @@ abstract final class LbTheme {
       scrim: c.scrim,
     );
     final chu = _chu(c.text, c.textMuted);
+    // Q75: mọi lớp nổi phẳng, phân tách bằng viền mảnh thay cho bóng.
+    final vien = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(LbRadius.lg),
+      side: BorderSide(color: c.outline),
+    );
     return ThemeData(
       useMaterial3: true,
       brightness: sang,
@@ -114,6 +119,7 @@ abstract final class LbTheme {
         },
       ),
       navigationBarTheme: NavigationBarThemeData(
+        elevation: 0,
         backgroundColor: c.surface,
         indicatorColor: c.primary.withValues(alpha: 0.24),
         labelTextStyle: WidgetStatePropertyAll(chu.labelMedium),
@@ -139,13 +145,31 @@ abstract final class LbTheme {
         scrolledUnderElevation: 0,
         titleTextStyle: chu.titleLarge,
       ),
-      cardTheme: CardThemeData(
-        color: c.surface,
+      cardTheme: CardThemeData(color: c.surface, elevation: 0, shape: vien),
+      dialogTheme: DialogThemeData(elevation: 0, shape: vien),
+      popupMenuTheme: PopupMenuThemeData(elevation: 0, shape: vien),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(
+          elevation: const WidgetStatePropertyAll(0),
+          shape: WidgetStatePropertyAll(vien),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
         elevation: 0,
+        modalElevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(LbRadius.lg),
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(LbRadius.lg),
+          ),
           side: BorderSide(color: c.outline),
         ),
+      ),
+      snackBarTheme: const SnackBarThemeData(elevation: 0),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

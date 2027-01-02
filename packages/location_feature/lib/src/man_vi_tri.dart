@@ -24,16 +24,12 @@ class ManViTri extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // Q60: header mờ khi các thẻ cuộn bên dưới (tắt blur ở máy yếu).
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: LbHeaderMo(
-        title: Text(l10n.locTitle),
-        tatMo: ref.watch(cheDoNheProvider),
-      ),
+      appBar: LbHeader(title: Text(l10n.locTitle)),
       body: SafeArea(
         top: false,
-        // MediaQuery TRONG body (Scaffold đã cộng chiều cao header mờ).
+        // MediaQuery TRONG body (Scaffold đã cộng chiều cao header).
         child: Builder(
           builder: (context) => ListView(
             padding: const EdgeInsets.all(LbSpacing.md)

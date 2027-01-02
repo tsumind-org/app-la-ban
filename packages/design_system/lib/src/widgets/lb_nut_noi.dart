@@ -4,9 +4,9 @@ import 'package:design_system/src/theme/lb_theme.dart';
 // ignore: deprecated_member_use, chờ mọi gói chuyển sang material_ui
 import 'package:flutter/material.dart';
 
-/// Nút nổi KHÔNG nền (Q60): chỉ icon (+ nhãn), vùng chạm >= 48 dp. Đặt trên
-/// bản đồ / nội dung bất kỳ nên có quầng sáng mờ màu nền phía sau icon và
-/// bóng chữ cho nhãn - đủ tương phản mà không thành "nút khối".
+/// Nút nổi phẳng (Q75): icon trên hình tròn một màu có viền mảnh (+ nhãn),
+/// vùng chạm >= 48 dp. Đặt trên bản đồ / nội dung bất kỳ nên nền tròn là màu
+/// đặc và nhãn có viền chữ màu nền - đủ tương phản mà không cần bóng.
 class LbNutNoi extends StatelessWidget {
   const new({
     required this.icon,
@@ -35,11 +35,10 @@ class LbNutNoi extends StatelessWidget {
     final mau = onPressed == null
         ? theme.colorScheme.onSurface.withValues(alpha: 0.38)
         : LbThemeExt.of(context).colors.primaryDeep;
-    final quang = BoxDecoration(
+    final nenTron = BoxDecoration(
       shape: BoxShape.circle,
-      gradient: RadialGradient(
-        colors: [nen.withValues(alpha: 0.95), nen.withValues(alpha: 0)],
-      ),
+      color: nen,
+      border: Border.all(color: theme.colorScheme.outlineVariant),
     );
     final kieu = theme.textTheme.labelMedium?.copyWith(
       fontWeight: FontWeight.w700,
@@ -67,7 +66,7 @@ class LbNutNoi extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   DecoratedBox(
-                    decoration: quang,
+                    decoration: nenTron,
                     child: Padding(
                       padding: const EdgeInsets.all(6),
                       child: LbIcon(icon, size: 28, color: mau),
