@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:i18n/i18n.dart';
-import 'package:sensors/sensors.dart';
 import 'package:waypoint_feature/src/domain/diem_moc.dart';
 import 'package:waypoint_feature/src/domain/tep_diem.dart';
 import 'package:waypoint_feature/src/hien_thi.dart';
@@ -26,12 +25,9 @@ class ManDiem extends ConsumerWidget {
     final l = context.l10n;
     if (ref.watch(khoDiemProvider) == null) return const _XuatAnToan();
     final ds = ref.watch(dsDiemProvider).value ?? const <DiemMoc>[];
-    // Q60: header mờ khi danh sách cuộn bên dưới (tắt blur ở máy yếu).
-    final tatMo = ref.watch(cheDoNheProvider);
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: LbHeaderMo(
-        tatMo: tatMo,
+      appBar: LbHeader(
         title: Text(l.tabWaypoints),
         actions: [
           PopupMenuButton<_Menu>(

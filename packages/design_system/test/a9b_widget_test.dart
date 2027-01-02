@@ -3,17 +3,11 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget _app(Widget w, {bool giam = false}) => MaterialApp(
-  theme: LbTheme.light,
-  home: MediaQuery(
-    data: MediaQueryData(disableAnimations: giam),
-    child: w,
-  ),
-);
+Widget _app(Widget w) => MaterialApp(theme: LbTheme.light, home: w);
 
 void main() {
   group('LbNutNoi', () {
-    testWidgets('không nền, vùng chạm >= 48 dp, nhãn trợ năng, bấm được', (
+    testWidgets('nền tròn phẳng, vùng chạm >= 48 dp, nhãn trợ năng, bấm được', (
       tester,
     ) async {
       var bam = 0;
@@ -75,57 +69,67 @@ void main() {
     });
   });
 
-  group('LbHeaderMo', () {
-    Widget man({bool tatMo = false, bool giam = false}) => _app(
-      Scaffold(
-        extendBodyBehindAppBar: true,
-        appBar: LbHeaderMo(title: const Text('Điểm'), tatMo: tatMo),
-        body: ListView(children: [for (var i = 0; i < 30; i++) Text('$i')]),
-      ),
-      giam: giam,
-    );
-
-    testWidgets('mặc định: kính mờ (BackdropFilter)', (tester) async {
-      await tester.pumpWidget(man());
-      expect(find.byType(BackdropFilter), findsOneWidget);
-      // Lớp kính phủ kín cả header (lỗi M32: DecoratedBox không con co 0x0).
-      final kinh = find.descendant(
-        of: find.byType(BackdropFilter),
-        matching: find.byType(DecoratedBox),
-      );
-      expect(
-        tester.getSize(kinh).height,
-        greaterThanOrEqualTo(kToolbarHeight),
-      );
-      // Chủ đề sáng: icon thanh trạng thái TỐI (lỗi thấy trên M32).
-      expect(
-        tester
-            .widget<AppBar>(find.byType(AppBar))
-            .systemOverlayStyle
-            ?.statusBarIconBrightness,
-        Brightness.dark,
-      );
-      expect(find.text('Điểm'), findsOneWidget);
-    });
-
-    testWidgets('máy yếu hoặc Reduce motion: nền đặc, không blur', (
-      tester,
-    ) async {
-      await tester.pumpWidget(man(tatMo: true));
-      expect(find.byType(BackdropFilter), findsNothing);
-      expect(
-        tester
-            .getSize(
-              find.descendant(
+  group('LbHeader', () {
+    for (final (ten, theme, icon) in [
+      ('sáng', LbTheme.light, Brightness.dark),
+      ('tối', LbTheme.dark, Brightness.light),
+    ]) {
+      testWidgets('phẳng: nền đặc, đường kẻ dưới, không kính mờ ($ten)', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: theme,
+            home: Scaffold(
+              extendBodyBehindAppBar: true,
+              appBar: const LbHeader(title: Text('Điểm')),
+              body: ListView(
+                children: [for (var i = 0; i < 30; i++) Text('$i')],
+              ),
+            ),
+          ),
+        );
+        await tester.drag(find.byType(ListView), const Offset(0, -200));
+        await tester.pumpAndSettle();
+        expect(find.byType(BackdropFilter), findsNothing);
+        final nen = tester.widget<Material>(
+          find
+              .descendant(
                 of: find.byType(AppBar),
-                matching: find.byType(ColoredBox),
-              ).first,
-            )
-            .height,
-        greaterThanOrEqualTo(kToolbarHeight),
-      );
-      await tester.pumpWidget(man(giam: true));
-      expect(find.byType(BackdropFilter), findsNothing);
-    });
+                matching: find.byType(Material),
+              )
+              .first,
+        );
+        expect(nen.color, theme.colorScheme.surface);
+        expect(nen.color!.a, 1);
+        expect(nen.elevation, 0);
+        expect(
+          (nen.shape! as Border).bottom.color,
+          theme.colorScheme.outlineVariant,
+        );
+        // Icon thanh trạng thái ngược màu nền (lỗi thấy trên M32).
+        expect(
+          tester
+              .widget<AppBar>(find.byType(AppBar))
+              .systemOverlayStyle
+              ?.statusBarIconBrightness,
+          icon,
+        );
+        expect(find.text('Điểm'), findsOneWidget);
+      });
+    }
+  });
+
+  test('chủ đề phẳng: mọi lớp nổi không đổ bóng (Q75)', () {
+    for (final t in [LbTheme.light, LbTheme.dark]) {
+      expect(t.cardTheme.elevation, 0);
+      expect(t.dialogTheme.elevation, 0);
+      expect(t.popupMenuTheme.elevation, 0);
+      expect(t.menuTheme.style?.elevation?.resolve({}), 0);
+      expect(t.bottomSheetTheme.modalElevation, 0);
+      expect(t.snackBarTheme.elevation, 0);
+      expect(t.floatingActionButtonTheme.elevation, 0);
+      expect(t.navigationBarTheme.elevation, 0);
+    }
   });
 }
